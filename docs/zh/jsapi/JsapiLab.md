@@ -2,7 +2,7 @@
 layout: doc
 ---
 
-# ayiyoyoyo.api.lab
+# ayiyoyoyo.api.lab <Badge type="tip" text="Since 26.12.12.1" />
 
 试验室，试验性的代码，仅供 ayiyoyoyo 开发测试。
 

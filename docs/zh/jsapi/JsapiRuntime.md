@@ -26,6 +26,10 @@ layout: doc
 |:---|:---|:---|
 | retcode | number | (可选) 进程退出码，默认为 0。 |
 
+| 字段 | 类型 | 说明 |
+|:---|:---|:---|
+|  |  | 无。 |
+
 ```javascript
 await __A.runtime.exit();
 await __A.runtime.exit(1);
@@ -34,6 +38,10 @@ await __A.runtime.exit(1);
 ## getBootTime() <Badge type="tip" text="Since 26.12.12.1" /> {#getBootTime}
 
 获取系统启动时间戳（Unix 时间）。
+
+| 返回值 | 说明 |
+|:---|:---|
+| any | 系统启动时间戳（Unix 时间）；失败时为 null。 |
 
 ```javascript
 const ts = await __A.runtime.getBootTime();
@@ -64,6 +72,10 @@ const physical = await __A.runtime.getCpuCount(false);
 |:---|:---|:---|
 | percpu | boolean | (可选) true 返回每个核心，false 返回总计。默认 false。 |
 
+| 返回值 | 说明 |
+|:---|:---|
+| any | CPU 频率；失败时为 null。 |
+
 ```javascript
 const f = await __A.runtime.getCpuFreq();
 ```
@@ -89,6 +101,10 @@ const per = await __A.runtime.getCpuPercent(true);
 
 获取 CPU 统计信息（上下文切换、中断等）。
 
+| 返回值 | 说明 |
+|:---|:---|
+| any | CPU 统计信息（上下文切换、中断等）；失败时为 null。 |
+
 ```javascript
 const s = await __A.runtime.getCpuStats();
 ```
@@ -101,6 +117,10 @@ const s = await __A.runtime.getCpuStats();
 |:---|:---|:---|
 | percpu | boolean | (可选) true 返回每个核心，false 返回总计。默认 false。 |
 
+| 返回值 | 说明 |
+|:---|:---|
+| any | CPU 时间统计；失败时为 null。 |
+
 ```javascript
 const t = await __A.runtime.getCpuTimes();
 ```
@@ -112,6 +132,10 @@ const t = await __A.runtime.getCpuTimes();
 | 参数 | 类型 | 说明 |
 |:---|:---|:---|
 | percpu | boolean | (可选) true 返回每个核心，false 返回总计。默认 false。 |
+
+| 返回值 | 说明 |
+|:---|:---|
+| any | CPU 时间占比统计（瞬时）；失败时为 null。 |
 
 ```javascript
 const t = await __A.runtime.getCpuTimesPercent();
@@ -126,6 +150,10 @@ const t = await __A.runtime.getCpuTimesPercent();
 | perDisk | boolean | (可选) true 返回每个磁盘，false 返回总计。默认 false。 |
 | nowrap | boolean | (可选) 是否把计数器字段包装成 namedtuple。默认 true。 |
 
+| 返回值 | 说明 |
+|:---|:---|
+| any | 磁盘 IO 统计；失败时为 null。 |
+
 ```javascript
 const io = await __A.runtime.getDiskIoCounters();
 ```
@@ -138,6 +166,10 @@ const io = await __A.runtime.getDiskIoCounters();
 |:---|:---|:---|
 | allDisk | boolean | (可选) true 包含伪文件系统（tmpfs 等），false 只含物理磁盘。默认 false。 |
 
+| 返回值 | 说明 |
+|:---|:---|
+| any | 磁盘分区列表；失败时为 null。 |
+
 ```javascript
 const parts = await __A.runtime.getDiskPartitions();
 ```
@@ -149,6 +181,10 @@ const parts = await __A.runtime.getDiskPartitions();
 | 参数 | 类型 | 说明 |
 |:---|:---|:---|
 | path | string | (可选) 路径。为 null 时用基座数据目录。 |
+
+| 返回值 | 说明 |
+|:---|:---|
+| any | 指定路径所在磁盘的使用情况；失败时为 null。 |
 
 ```javascript
 const u = await __A.runtime.getDiskUsage();
@@ -175,6 +211,10 @@ const [a, b, c] = await __A.runtime.getLoadAvg();
 |:---|:---|:---|
 | kind | string | (可选) 'inet' / 'inet4' / 'inet6' / 'tcp' / 'udp' / 'all' 等。默认 'inet'。 |
 
+| 返回值 | 说明 |
+|:---|:---|
+| any | 当前网络连接；失败时为 null。 |
+
 ```javascript
 const conns = await __A.runtime.getNetConnections();
 ```
@@ -183,6 +223,10 @@ const conns = await __A.runtime.getNetConnections();
 
 获取网卡地址列表。
 
+| 返回值 | 说明 |
+|:---|:---|
+| any | 网卡地址列表；失败时为 null。 |
+
 ```javascript
 const addrs = await __A.runtime.getNetIfAddrs();
 ```
@@ -190,6 +234,10 @@ const addrs = await __A.runtime.getNetIfAddrs();
 ## getNetIfStats() <Badge type="tip" text="Since 26.12.12.1" /> {#getNetIfStats}
 
 获取网卡状态（是否 up、速率等）。
+
+| 返回值 | 说明 |
+|:---|:---|
+| any | 网卡状态（是否 up、速率等）；失败时为 null。 |
 
 ```javascript
 const stats = await __A.runtime.getNetIfStats();
@@ -204,6 +252,10 @@ const stats = await __A.runtime.getNetIfStats();
 | perNic | boolean | (可选) true 返回每个网卡，false 返回总计。默认 false。 |
 | nowrap | boolean | (可选) 是否把计数器字段包装成 namedtuple。默认 true。 |
 
+| 返回值 | 说明 |
+|:---|:---|
+| any | 网络 IO 统计；失败时为 null。 |
+
 ```javascript
 const io = await __A.runtime.getNetIoCounters();
 ```
@@ -211,6 +263,10 @@ const io = await __A.runtime.getNetIoCounters();
 ## getSensorsBattery() <Badge type="tip" text="Since 26.12.12.1" /> {#getSensorsBattery}
 
 获取电池信息。无电池或平台不支持时返回空 dict。
+
+| 返回值 | 说明 |
+|:---|:---|
+| any | 电池信息。无电池或平台不支持时返回空 dict；失败时为 null。 |
 
 ```javascript
 const b = await __A.runtime.getSensorsBattery();
@@ -220,6 +276,10 @@ if (b.percent !== undefined) console.log(b.percent);
 ## getSensorsFans() <Badge type="tip" text="Since 26.12.12.1" /> {#getSensorsFans}
 
 获取风扇转速。平台/硬件不支持时返回空 dict。
+
+| 返回值 | 说明 |
+|:---|:---|
+| any | 风扇转速。平台/硬件不支持时返回空 dict；失败时为 null。 |
 
 ```javascript
 const fans = await __A.runtime.getSensorsFans();
@@ -233,6 +293,10 @@ const fans = await __A.runtime.getSensorsFans();
 |:---|:---|:---|
 | fahrenheit | boolean | (可选) true 返回华氏度。默认 false。 |
 
+| 返回值 | 说明 |
+|:---|:---|
+| any | 温度传感器数据。平台/硬件不支持时返回空 dict；失败时为 null。 |
+
 ```javascript
 const temps = await __A.runtime.getSensorsTemperatures();
 ```
@@ -240,6 +304,10 @@ const temps = await __A.runtime.getSensorsTemperatures();
 ## getSwapMemory() <Badge type="tip" text="Since 26.12.12.1" /> {#getSwapMemory}
 
 获取交换分区信息。
+
+| 返回值 | 说明 |
+|:---|:---|
+| any | 交换分区信息；失败时为 null。 |
 
 ```javascript
 const s = await __A.runtime.getSwapMemory();
@@ -249,6 +317,10 @@ const s = await __A.runtime.getSwapMemory();
 
 获取当前登录用户列表。
 
+| 返回值 | 说明 |
+|:---|:---|
+| any | 当前登录用户列表；失败时为 null。 |
+
 ```javascript
 const users = await __A.runtime.getUsers();
 ```
@@ -256,6 +328,10 @@ const users = await __A.runtime.getUsers();
 ## getVirtualMemory() <Badge type="tip" text="Since 26.12.12.1" /> {#getVirtualMemory}
 
 获取虚拟内存信息。
+
+| 返回值 | 说明 |
+|:---|:---|
+| any | 虚拟内存信息；失败时为 null。 |
 
 ```javascript
 const m = await __A.runtime.getVirtualMemory();
@@ -270,6 +346,10 @@ console.log(m.percent);
 
 - 验证 jsapi 是否正确注册、bridge 是否连通。
 - 作为最小调用的，测量一次 bridge 往返的耗时。
+
+| 字段 | 类型 | 说明 |
+|:---|:---|:---|
+|  |  | 无。 |
 
 ```javascript
 await __A.runtime.noop();

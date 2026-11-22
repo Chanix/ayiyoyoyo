@@ -116,6 +116,10 @@ const y = await __A.mainwin.getY();
 
 隐藏主窗口。
 
+| 字段 | 类型 | 说明 |
+|:---|:---|:---|
+|  |  | 无。 |
+
 ```javascript
 await __A.mainwin.hide();
 ```
@@ -127,6 +131,10 @@ await __A.mainwin.hide();
 | 参数 | 类型 | 说明 |
 |:---|:---|:---|
 | css | string | CSS 源码。 |
+
+| 字段 | 类型 | 说明 |
+|:---|:---|:---|
+|  |  | 无。 |
 
 ```javascript
 await __A.mainwin.loadCss('body { background: #000; }');
@@ -140,6 +148,10 @@ await __A.mainwin.loadCss('body { background: #000; }');
 |:---|:---|:---|
 | htmlcode | string | HTML 源码。 |
 
+| 字段 | 类型 | 说明 |
+|:---|:---|:---|
+|  |  | 无。 |
+
 ```javascript
 await __A.mainwin.loadHtml('<h1>Hello</h1>');
 ```
@@ -152,6 +164,10 @@ await __A.mainwin.loadHtml('<h1>Hello</h1>');
 |:---|:---|:---|
 | url | string | 目标 URL。 |
 
+| 字段 | 类型 | 说明 |
+|:---|:---|:---|
+|  |  | 无。 |
+
 ```javascript
 await __A.mainwin.loadUrl('https://example.com');
 ```
@@ -160,6 +176,10 @@ await __A.mainwin.loadUrl('https://example.com');
 
 最大化窗口。
 
+| 字段 | 类型 | 说明 |
+|:---|:---|:---|
+|  |  | 无。 |
+
 ```javascript
 await __A.mainwin.maximize();
 ```
@@ -167,6 +187,10 @@ await __A.mainwin.maximize();
 ## minimize() <Badge type="tip" text="Since 26.11.11.1" /> {#minimize}
 
 最小化窗口。
+
+| 字段 | 类型 | 说明 |
+|:---|:---|:---|
+|  |  | 无。 |
 
 ```javascript
 await __A.mainwin.minimize();
@@ -181,6 +205,10 @@ await __A.mainwin.minimize();
 | x | number | X 坐标。 |
 | y | number | Y 坐标。 |
 
+| 字段 | 类型 | 说明 |
+|:---|:---|:---|
+|  |  | 无。 |
+
 ```javascript
 await __A.mainwin.move(100, 100);
 ```
@@ -188,6 +216,10 @@ await __A.mainwin.move(100, 100);
 ## reload() <Badge type="tip" text="Since 26.11.11.1" /> {#reload}
 
 刷新当前页面。
+
+| 字段 | 类型 | 说明 |
+|:---|:---|:---|
+|  |  | 无。 |
 
 ```javascript
 await __A.mainwin.reload();
@@ -202,6 +234,10 @@ await __A.mainwin.reload();
 | width | number | 新宽度。 |
 | height | number | 新高度。 |
 
+| 字段 | 类型 | 说明 |
+|:---|:---|:---|
+|  |  | 无。 |
+
 ```javascript
 await __A.mainwin.resize(800, 600);
 ```
@@ -209,6 +245,10 @@ await __A.mainwin.resize(800, 600);
 ## restore() <Badge type="tip" text="Since 26.11.11.1" /> {#restore}
 
 从最大化 / 最小化状态恢复到普通状态。
+
+| 字段 | 类型 | 说明 |
+|:---|:---|:---|
+|  |  | 无。 |
 
 ```javascript
 await __A.mainwin.restore();
@@ -222,6 +262,10 @@ await __A.mainwin.restore();
 |:---|:---|:---|
 | on_top | boolean | 是否置顶，默认 true。 |
 
+| 字段 | 类型 | 说明 |
+|:---|:---|:---|
+|  |  | 无。 |
+
 ```javascript
 await __A.mainwin.setOnTop(true);
 ```
@@ -234,6 +278,10 @@ await __A.mainwin.setOnTop(true);
 |:---|:---|:---|
 | title | string | 新标题。 |
 
+| 字段 | 类型 | 说明 |
+|:---|:---|:---|
+|  |  | 无。 |
+
 ```javascript
 await __A.mainwin.setTitle('我的应用');
 ```
@@ -242,6 +290,10 @@ await __A.mainwin.setTitle('我的应用');
 
 显示主窗口。
 
+| 字段 | 类型 | 说明 |
+|:---|:---|:---|
+|  |  | 无。 |
+
 ```javascript
 await __A.mainwin.show();
 ```
@@ -249,6 +301,10 @@ await __A.mainwin.show();
 ## toggleFullscreen() <Badge type="tip" text="Since 26.11.11.1" /> {#toggleFullscreen}
 
 切换全屏状态。
+
+| 字段 | 类型 | 说明 |
+|:---|:---|:---|
+|  |  | 无。 |
 
 ```javascript
 await __A.mainwin.toggleFullscreen();

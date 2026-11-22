@@ -16,6 +16,10 @@ layout: doc
 
 清空全部键值对，立即写入磁盘。
 
+| 字段 | 类型 | 说明 |
+|:---|:---|:---|
+|  |  | 无。 |
+
 ```javascript
 await __A.storage.clear();
 ```
@@ -80,6 +84,10 @@ const n = await __A.storage.length();
 |:---|:---|:---|
 | key | string | 键。 |
 
+| 字段 | 类型 | 说明 |
+|:---|:---|:---|
+|  |  | 无。 |
+
 ```javascript
 await __A.storage.removeItem('theme');
 ```
@@ -96,6 +104,10 @@ value 会被 str() 转成字符串存储。存结构请先 JSON.stringify。
 |:---|:---|:---|
 | key | string | 键。 |
 | value |  | 值，任意类型，按 str() 转换。 |
+
+| 字段 | 类型 | 说明 |
+|:---|:---|:---|
+|  |  | 无。 |
 
 ```javascript
 await __A.storage.setItem('theme', 'dark');

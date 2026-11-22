@@ -281,6 +281,7 @@ const on = await __A.autostart.isEnabled();
 
 清空剪贴板
 
+- 返回：{无}
 
 ```javascript
 await __A.clipboard.clear();
@@ -313,6 +314,7 @@ text = await __A.clipboard.getText();
 将 base64 编码的图片写入剪贴板
 
 - 参数：`base64_data`（string）base64 编码的图片数据（PNG/JPG 均可，内部会统一转为 RGBA 像素）
+- 返回：{无}
 
 ```javascript
 await __A.clipboard.setImage(base64String);
@@ -323,6 +325,7 @@ await __A.clipboard.setImage(base64String);
 将文本写入剪贴板
 
 - 参数：`text`（string）要复制的文本，默认空字符串
+- 返回：{无}
 
 ```javascript
 await __A.clipboard.setText("this is a text");
@@ -654,6 +657,7 @@ if (ok) console.log('是文件');
 
 拼接路径
 
+- 参数：`parts`（string）路径片段，可变参数
 - 返回：`string` 拼接结果，失败时为空字符串
 - 注意：用系统分隔符拼接，自动处理多余的分隔符；无参数或发生异常时返回空字符串
 
@@ -908,6 +912,7 @@ const y = await __A.mainwin.getY();
 
 隐藏主窗口
 
+- 返回：{无}
 
 ```javascript
 await __A.mainwin.hide();
@@ -918,6 +923,7 @@ await __A.mainwin.hide();
 注入 CSS
 
 - 参数：`css`（string）CSS 源码
+- 返回：{无}
 
 ```javascript
 await __A.mainwin.loadCss('body { background: #000; }');
@@ -928,6 +934,7 @@ await __A.mainwin.loadCss('body { background: #000; }');
 加载 HTML 源码
 
 - 参数：`htmlcode`（string）HTML 源码
+- 返回：{无}
 
 ```javascript
 await __A.mainwin.loadHtml('<h1>Hello</h1>');
@@ -938,6 +945,7 @@ await __A.mainwin.loadHtml('<h1>Hello</h1>');
 加载指定 URL
 
 - 参数：`url`（string）目标 URL
+- 返回：{无}
 
 ```javascript
 await __A.mainwin.loadUrl('https://example.com');
@@ -947,6 +955,7 @@ await __A.mainwin.loadUrl('https://example.com');
 
 最大化窗口
 
+- 返回：{无}
 
 ```javascript
 await __A.mainwin.maximize();
@@ -956,6 +965,7 @@ await __A.mainwin.maximize();
 
 最小化窗口
 
+- 返回：{无}
 
 ```javascript
 await __A.mainwin.minimize();
@@ -966,6 +976,7 @@ await __A.mainwin.minimize();
 移动窗口到指定坐标
 
 - 参数：`x`（number）X 坐标；`y`（number）Y 坐标
+- 返回：{无}
 
 ```javascript
 await __A.mainwin.move(100, 100);
@@ -975,6 +986,7 @@ await __A.mainwin.move(100, 100);
 
 刷新当前页面
 
+- 返回：{无}
 
 ```javascript
 await __A.mainwin.reload();
@@ -985,6 +997,7 @@ await __A.mainwin.reload();
 调整窗口尺寸
 
 - 参数：`width`（number）新宽度；`height`（number）新高度
+- 返回：{无}
 
 ```javascript
 await __A.mainwin.resize(800, 600);
@@ -994,6 +1007,7 @@ await __A.mainwin.resize(800, 600);
 
 从最大化 / 最小化状态恢复到普通状态
 
+- 返回：{无}
 
 ```javascript
 await __A.mainwin.restore();
@@ -1004,6 +1018,7 @@ await __A.mainwin.restore();
 设置窗口是否置顶
 
 - 参数：`on_top`（boolean）是否置顶，默认 true
+- 返回：{无}
 
 ```javascript
 await __A.mainwin.setOnTop(true);
@@ -1014,6 +1029,7 @@ await __A.mainwin.setOnTop(true);
 设置窗口标题
 
 - 参数：`title`（string）新标题
+- 返回：{无}
 
 ```javascript
 await __A.mainwin.setTitle('我的应用');
@@ -1023,6 +1039,7 @@ await __A.mainwin.setTitle('我的应用');
 
 显示主窗口
 
+- 返回：{无}
 
 ```javascript
 await __A.mainwin.show();
@@ -1032,6 +1049,7 @@ await __A.mainwin.show();
 
 切换全屏状态
 
+- 返回：{无}
 
 ```javascript
 await __A.mainwin.toggleFullscreen();
@@ -1062,10 +1080,11 @@ const caps = await __A.notification.getCapabilities();
 if (caps.sound) { /* 可以播放声音 */ }
 ```
 
-### isAvailable()
+### isAvailable() -> boolean
 
 当前环境是否支持桌面通知
 
+- 返回：`boolean` 当前环境是否支持桌面通知；失败时为 null
 
 ```javascript
 const ok = await __A.notification.isAvailable();
@@ -1279,16 +1298,18 @@ await __A.python.execFile("plugins/hello.py");
 退出当前应用
 
 - 参数：`retcode`（number，可选）进程退出码，默认为 0
+- 返回：{无}
 
 ```javascript
 await __A.runtime.exit();
 await __A.runtime.exit(1);
 ```
 
-### getBootTime()
+### getBootTime() -> any
 
 获取系统启动时间戳（Unix 时间）
 
+- 返回：`any` 系统启动时间戳（Unix 时间）；失败时为 null
 
 ```javascript
 const ts = await __A.runtime.getBootTime();
@@ -1306,11 +1327,12 @@ const n = await __A.runtime.getCpuCount();
 const physical = await __A.runtime.getCpuCount(false);
 ```
 
-### getCpuFreq(percpu=false)
+### getCpuFreq(percpu=false) -> any
 
 获取 CPU 频率
 
 - 参数：`percpu`（boolean，可选）true 返回每个核心，false 返回总计。默认 false
+- 返回：`any` CPU 频率；失败时为 null
 
 ```javascript
 const f = await __A.runtime.getCpuFreq();
@@ -1328,60 +1350,66 @@ const p = await __A.runtime.getCpuPercent();
 const per = await __A.runtime.getCpuPercent(true);
 ```
 
-### getCpuStats()
+### getCpuStats() -> any
 
 获取 CPU 统计信息（上下文切换、中断等）
 
+- 返回：`any` CPU 统计信息（上下文切换、中断等）；失败时为 null
 
 ```javascript
 const s = await __A.runtime.getCpuStats();
 ```
 
-### getCpuTimes(percpu=false)
+### getCpuTimes(percpu=false) -> any
 
 获取 CPU 时间统计
 
 - 参数：`percpu`（boolean，可选）true 返回每个核心，false 返回总计。默认 false
+- 返回：`any` CPU 时间统计；失败时为 null
 
 ```javascript
 const t = await __A.runtime.getCpuTimes();
 ```
 
-### getCpuTimesPercent(percpu=false)
+### getCpuTimesPercent(percpu=false) -> any
 
 获取 CPU 时间占比统计（瞬时）
 
 - 参数：`percpu`（boolean，可选）true 返回每个核心，false 返回总计。默认 false
+- 返回：`any` CPU 时间占比统计（瞬时）；失败时为 null
 
 ```javascript
 const t = await __A.runtime.getCpuTimesPercent();
 ```
 
-### getDiskIoCounters(perDisk=false, nowrap=true)
+### getDiskIoCounters(perDisk=false, nowrap=true) -> any
 
 获取磁盘 IO 统计
 
 - 参数：`perDisk`（boolean，可选）true 返回每个磁盘，false 返回总计。默认 false；`nowrap`（boolean，可选）是否把计数器字段包装成 namedtuple。默认 true
+- 返回：`any` 磁盘 IO 统计；失败时为 null
 
 ```javascript
 const io = await __A.runtime.getDiskIoCounters();
 ```
 
-### getDiskPartitions(allDisk=false)
+### getDiskPartitions(allDisk=false) -> any
 
 获取磁盘分区列表
 
 - 参数：`allDisk`（boolean，可选）true 包含伪文件系统（tmpfs 等），false 只含物理磁盘。默认 false
+- 返回：`any` 磁盘分区列表；失败时为 null
 
 ```javascript
 const parts = await __A.runtime.getDiskPartitions();
 ```
 
-### getDiskUsage(path=null)
+### getDiskUsage(path=null) -> any
 
 获取指定路径所在磁盘的使用情况
 
 - 参数：`path`（string，可选）路径。为 null 时用基座数据目录
+- 返回：`any` 指定路径所在磁盘的使用情况；失败时为 null
 
 ```javascript
 const u = await __A.runtime.getDiskUsage();
@@ -1398,95 +1426,105 @@ const u2 = await __A.runtime.getDiskUsage('/home');
 const [a, b, c] = await __A.runtime.getLoadAvg();
 ```
 
-### getNetConnections(kind='inet')
+### getNetConnections(kind='inet') -> any
 
 获取当前网络连接
 
 - 参数：`kind`（string，可选）'inet' / 'inet4' / 'inet6' / 'tcp' / 'udp' / 'all' 等。默认 'inet'
+- 返回：`any` 当前网络连接；失败时为 null
 
 ```javascript
 const conns = await __A.runtime.getNetConnections();
 ```
 
-### getNetIfAddrs()
+### getNetIfAddrs() -> any
 
 获取网卡地址列表
 
+- 返回：`any` 网卡地址列表；失败时为 null
 
 ```javascript
 const addrs = await __A.runtime.getNetIfAddrs();
 ```
 
-### getNetIfStats()
+### getNetIfStats() -> any
 
 获取网卡状态（是否 up、速率等）
 
+- 返回：`any` 网卡状态（是否 up、速率等）；失败时为 null
 
 ```javascript
 const stats = await __A.runtime.getNetIfStats();
 ```
 
-### getNetIoCounters(perNic=false, nowrap=true)
+### getNetIoCounters(perNic=false, nowrap=true) -> any
 
 获取网络 IO 统计
 
 - 参数：`perNic`（boolean，可选）true 返回每个网卡，false 返回总计。默认 false；`nowrap`（boolean，可选）是否把计数器字段包装成 namedtuple。默认 true
+- 返回：`any` 网络 IO 统计；失败时为 null
 
 ```javascript
 const io = await __A.runtime.getNetIoCounters();
 ```
 
-### getSensorsBattery()
+### getSensorsBattery() -> any
 
 获取电池信息。无电池或平台不支持时返回空 dict
 
+- 返回：`any` 电池信息。无电池或平台不支持时返回空 dict；失败时为 null
 
 ```javascript
 const b = await __A.runtime.getSensorsBattery();
 if (b.percent !== undefined) console.log(b.percent);
 ```
 
-### getSensorsFans()
+### getSensorsFans() -> any
 
 获取风扇转速。平台/硬件不支持时返回空 dict
 
+- 返回：`any` 风扇转速。平台/硬件不支持时返回空 dict；失败时为 null
 
 ```javascript
 const fans = await __A.runtime.getSensorsFans();
 ```
 
-### getSensorsTemperatures(fahrenheit=false)
+### getSensorsTemperatures(fahrenheit=false) -> any
 
 获取温度传感器数据。平台/硬件不支持时返回空 dict
 
 - 参数：`fahrenheit`（boolean，可选）true 返回华氏度。默认 false
+- 返回：`any` 温度传感器数据。平台/硬件不支持时返回空 dict；失败时为 null
 
 ```javascript
 const temps = await __A.runtime.getSensorsTemperatures();
 ```
 
-### getSwapMemory()
+### getSwapMemory() -> any
 
 获取交换分区信息
 
+- 返回：`any` 交换分区信息；失败时为 null
 
 ```javascript
 const s = await __A.runtime.getSwapMemory();
 ```
 
-### getUsers()
+### getUsers() -> any
 
 获取当前登录用户列表
 
+- 返回：`any` 当前登录用户列表；失败时为 null
 
 ```javascript
 const users = await __A.runtime.getUsers();
 ```
 
-### getVirtualMemory()
+### getVirtualMemory() -> any
 
 获取虚拟内存信息
 
+- 返回：`any` 虚拟内存信息；失败时为 null
 
 ```javascript
 const m = await __A.runtime.getVirtualMemory();
@@ -1502,6 +1540,7 @@ console.log(m.percent);
 - 验证 jsapi 是否正确注册、bridge 是否连通。
 - 作为最小调用的，测量一次 bridge 往返的耗时
 
+- 返回：{无}
 
 ```javascript
 await __A.runtime.noop();
@@ -1719,6 +1758,7 @@ await __A.sqlite3.rollback(connId);
 
 清空全部键值对，立即写入磁盘
 
+- 返回：{无}
 
 ```javascript
 await __A.storage.clear();
@@ -1762,6 +1802,7 @@ const n = await __A.storage.length();
 删除指定键，立即写入磁盘
 
 - 参数：`key`（string）键
+- 返回：{无}
 - 注意：键不存在视为成功
 
 ```javascript
@@ -1773,6 +1814,7 @@ await __A.storage.removeItem('theme');
 设置键值对，立即写入磁盘
 
 - 参数：`key`（string）键；`value`（any）值，任意类型，按 str() 转换
+- 返回：{无}
 - 注意：value 会被 str() 转成字符串存储。存结构请先 JSON.stringify
 
 ```javascript

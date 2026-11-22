@@ -46,12 +46,19 @@ layout: doc
 | `win_title`                         | string | "$name $version" | 窗口标题                                               | 26.11.11.1 |
 | `win_width`                         | number | 800              | 窗口宽度                                               | 26.11.11.1 |
 | `win_height`                        | number | 600              | 窗口高度                                               | 26.11.11.1 |
+| `win_x`                             | number | null             | 窗口左上角 X 坐标，null 表示居中                        | 26.11.11.1 |
+| `win_y`                             | number | null             | 窗口左上角 Y 坐标，null 表示居中                        | 26.11.11.1 |
+| `win_min_width`                     | number | 0                | 窗口最小宽度，0 表示不限制                              | 26.11.11.1 |
+| `win_min_height`                    | number | 0                | 窗口最小高度，0 表示不限制                              | 26.11.11.1 |
 | `win_hidden`                        | bool   | false            | 启动时隐藏窗口                                         | 26.11.11.1 |
 | `win_confirm_close`                 | bool   | false            | 关闭时弹确认框                                         | 26.11.11.1 |
 | `win_on_top`                        | bool   | false            | 窗口置顶                                               | 26.11.11.1 |
 | `win_resizable`                     | bool   | true             | 窗口可调整大小                                         | 26.11.11.1 |
 | `win_fullscreen`                    | bool   | false            | 全屏启动                                               | 26.11.11.1 |
-| `win_close_to_tray`                 | bool   | false            | 关闭窗口时隐藏到托盘，不退出程序（需 `__A.tray` 可用） | 26.12.12.1 |
+| `win_close_to_tray`                 | bool   | false            | 关闭窗口时隐藏到托盘（需 `__A.tray`） | 26.12.12.1 |
+| `win_transparent`                   | bool   | false            | 窗口透明（背景透明，需页面自己设置透明背景） | 26.12.12.1 |
+| `win_frameless`                     | bool   | false            | 窗口无边框（没有标题栏和边框，拖动/关闭需页面自己处理） | 26.12.12.1 |
+| `win_easy_drag`                     | bool   | false            | 整页可拖动窗口（配合 `win_frameless` 使用） | 26.12.12.1 |
 | `wv_open_external_links_in_browser` | bool   | true             | 用浏览器打开外部链接                                   | 26.11.11.1 |
 | `wv_allow_downloads`                | bool   | true             | 允许下载                                               | 26.11.11.1 |
 | `wv_allow_file_urls`                | bool   | true             | 允许文件链接                                           | 26.11.11.1 |
@@ -62,6 +69,8 @@ layout: doc
 | `port`                              | int    | 0                | 本地服务使用的端口号                                   | 26.11.11.1 |
 | `ssl`                               | bool   | false            | 本地服务使用 ssl                                       | 26.11.11.1 |
 | `user_agent`                        | string | 系统默认         | 指定 UserAgent                                         | 26.11.11.1 |
+| `private_mode`                      | bool   | false            | 游客模式：不保留本地存储等浏览器数据                    | 26.11.11.1 |
+| `proxy_server`                      | string | null             | 代理服务器地址，仅 Windows 生效                         | 26.11.11.1 |
 | `text_select`                       | bol    | true             | 允许选定页面字符                                       | 26.11.11.1 |
 
 ::: danger 注意

@@ -40,6 +40,10 @@ if (caps.sound) { /* 可以播放声音 */ }
 
 当前环境是否支持桌面通知。
 
+| 返回值 | 说明 |
+|:---|:---|
+| boolean | 当前环境是否支持桌面通知；失败时为 null。 |
+
 ```javascript
 const ok = await __A.notification.isAvailable();
 ```
