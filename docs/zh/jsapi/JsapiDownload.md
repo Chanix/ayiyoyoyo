@@ -12,7 +12,7 @@ layout: doc
 - progress() 只读一个加锁的字典，可在 download 阻塞期间被并发调用。
 - cancel() 设置取消标志，下载线程在下一轮读循环检查后中断。
 - 同一时刻只维护一份“当前下载进度”，不支持并发下载（第一版）。
-- 支持 Referer 和 User-Agent，应对需要防盗链的站点。
+- 支持指定 Referer。
 - 文件名来源优先级：显式 file\_name > Content-Disposition > URL 路径。
 - overwrite=True（默认）时覆盖同名文件；overwrite=False 时自动加 (1)、(2) 后缀。
 
@@ -31,7 +31,7 @@ read() 本身阻塞在 socket 上，最多等一个分块读取时间或超时�
 await __A.download.cancel();
 ```
 
-## download(url, file_name, save_dir, referer, user_agent, overwrite) <Badge type="tip" text="Since 26.12.12.1" /> {#download}
+## download(url, file_name, save_dir, referer, overwrite) <Badge type="tip" text="Since 26.12.12.1" /> {#download}
 
 同步下载文件，阻塞到结束才返回。
 
@@ -48,7 +48,6 @@ overwrite=True（默认）时覆盖同名文件；overwrite=False 时自动加 (
 | file_name | string | (可选) 文件名或绝对路径。为空时由服务器或 URL 决定。 |
 | save_dir | string | (可选) 保存目录。为空时用当前工作目录。 |
 | referer | string | (可选) Referer 头，为空时不发送。 |
-| user_agent | string | (可选) User-Agent 头，为空时用内置浏览器 UA。 |
 | overwrite | boolean | (可选) 目标文件已存在时是否覆盖。默认为 true。 |
 
 返回值：`object`

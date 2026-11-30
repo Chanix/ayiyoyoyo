@@ -7,16 +7,16 @@ layout: doc
 运行时信息与控制。
 
 提供当前应用运行时的控制、动态资源信息和系统查询。
-
-平台判断等静态信息请用 window.ayiyoyoyo：
-    window.ayiyoyoyo.osType       'windows' / 'linux' / 'macos' / 'other'
-    window.ayiyoyoyo.osArch       'x86\_64' / 'arm64' / 'x86' / 其他
-    window.ayiyoyoyo.appVersion   基座版本
-    window.ayiyoyoyo.pythonVersion Python 版本
-    window.ayiyoyoyo.pid          当前进程 PID
-
-本模块只提供运行时控制、动态资源信息和系统查询。
 所有返回 psutil 对象的方法均由 @jsonify 序列化。
+
+::: tip 技巧
+平台判断等静态信息请用 window.ayiyoyoyo：
+    window.ayiyoyoyo.osType                 'windows' / 'linux' / 'macos' / 'other'
+    window.ayiyoyoyo.osArch                 'x86\_64' / 'arm64' / 'x86' / 'other'
+    window.ayiyoyoyo.version\_ayiyoyoyo      基座版本
+    window.ayiyoyoyo.version\_python         Python 版本
+    window.ayiyoyoyo.pid                    当前进程 PID
+:::
 
 ## exit(retcode) <Badge type="tip" text="Since 26.11.11.1" /> {#exit}
 
@@ -25,10 +25,6 @@ layout: doc
 | 参数 | 类型 | 说明 |
 |:---|:---|:---|
 | retcode | number | (可选) 进程退出码，默认为 0。 |
-
-| 字段 | 类型 | 说明 |
-|:---|:---|:---|
-|  |  | 无。 |
 
 ```javascript
 await __A.runtime.exit();
@@ -141,13 +137,13 @@ const t = await __A.runtime.getCpuTimes();
 const t = await __A.runtime.getCpuTimesPercent();
 ```
 
-## getDiskIoCounters(perDisk, nowrap) <Badge type="tip" text="Since 26.12.12.1" /> {#getDiskIoCounters}
+## getDiskIoCounters(per_disk, nowrap) <Badge type="tip" text="Since 26.12.12.1" /> {#getDiskIoCounters}
 
 获取磁盘 IO 统计。
 
 | 参数 | 类型 | 说明 |
 |:---|:---|:---|
-| perDisk | boolean | (可选) true 返回每个磁盘，false 返回总计。默认 false。 |
+| per_disk | boolean | (可选) true 返回每个磁盘，false 返回总计。默认 false。 |
 | nowrap | boolean | (可选) 是否把计数器字段包装成 namedtuple。默认 true。 |
 
 | 返回值 | 说明 |
@@ -158,13 +154,13 @@ const t = await __A.runtime.getCpuTimesPercent();
 const io = await __A.runtime.getDiskIoCounters();
 ```
 
-## getDiskPartitions(allDisk) <Badge type="tip" text="Since 26.12.12.1" /> {#getDiskPartitions}
+## getDiskPartitions(all_disk) <Badge type="tip" text="Since 26.12.12.1" /> {#getDiskPartitions}
 
 获取磁盘分区列表。
 
 | 参数 | 类型 | 说明 |
 |:---|:---|:---|
-| allDisk | boolean | (可选) true 包含伪文件系统（tmpfs 等），false 只含物理磁盘。默认 false。 |
+| all_disk | boolean | (可选) true 包含伪文件系统（tmpfs 等），false 只含物理磁盘。默认 false。 |
 
 | 返回值 | 说明 |
 |:---|:---|
@@ -243,13 +239,13 @@ const addrs = await __A.runtime.getNetIfAddrs();
 const stats = await __A.runtime.getNetIfStats();
 ```
 
-## getNetIoCounters(perNic, nowrap) <Badge type="tip" text="Since 26.12.12.1" /> {#getNetIoCounters}
+## getNetIoCounters(per_nic, nowrap) <Badge type="tip" text="Since 26.12.12.1" /> {#getNetIoCounters}
 
 获取网络 IO 统计。
 
 | 参数 | 类型 | 说明 |
 |:---|:---|:---|
-| perNic | boolean | (可选) true 返回每个网卡，false 返回总计。默认 false。 |
+| per_nic | boolean | (可选) true 返回每个网卡，false 返回总计。默认 false。 |
 | nowrap | boolean | (可选) 是否把计数器字段包装成 namedtuple。默认 true。 |
 
 | 返回值 | 说明 |
@@ -347,10 +343,14 @@ console.log(m.percent);
 - 验证 jsapi 是否正确注册、bridge 是否连通。
 - 作为最小调用的，测量一次 bridge 往返的耗时。
 
-| 字段 | 类型 | 说明 |
-|:---|:---|:---|
-|  |  | 无。 |
-
 ```javascript
 await __A.runtime.noop();
+```
+
+```javascript
+var tsStart = new Date().getTime();
+for (var i = 0; i < 100; i++) {
+    await __A.runtime.noop();
+}
+console.log((new Date().getTime()) - tsStart);
 ```

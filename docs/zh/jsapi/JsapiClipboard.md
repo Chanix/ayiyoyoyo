@@ -11,10 +11,6 @@ layout: doc
 
 清空剪贴板。
 
-| 字段 | 类型 | 说明 |
-|:---|:---|:---|
-|  |  | 无。 |
-
 ```javascript
 await __A.clipboard.clear();
 ```
@@ -53,10 +49,6 @@ text = await __A.clipboard.getText();
 |:---|:---|:---|
 | base64_data | string | base64 编码的图片数据（PNG/JPG 均可，内部会统一转为 RGBA 像素） |
 
-| 字段 | 类型 | 说明 |
-|:---|:---|:---|
-|  |  | 无。 |
-
 ```javascript
 await __A.clipboard.setImage(base64String);
 ```
@@ -68,10 +60,6 @@ await __A.clipboard.setImage(base64String);
 | 参数 | 类型 | 说明 |
 |:---|:---|:---|
 | text | string | 要复制的文本，默认空字符串 |
-
-| 字段 | 类型 | 说明 |
-|:---|:---|:---|
-|  |  | 无。 |
 
 ```javascript
 await __A.clipboard.setText("this is a text");

@@ -281,7 +281,6 @@ const on = await __A.autostart.isEnabled();
 
 清空剪贴板
 
-- 返回：{无}
 
 ```javascript
 await __A.clipboard.clear();
@@ -314,7 +313,6 @@ text = await __A.clipboard.getText();
 将 base64 编码的图片写入剪贴板
 
 - 参数：`base64_data`（string）base64 编码的图片数据（PNG/JPG 均可，内部会统一转为 RGBA 像素）
-- 返回：{无}
 
 ```javascript
 await __A.clipboard.setImage(base64String);
@@ -325,7 +323,6 @@ await __A.clipboard.setImage(base64String);
 将文本写入剪贴板
 
 - 参数：`text`（string）要复制的文本，默认空字符串
-- 返回：{无}
 
 ```javascript
 await __A.clipboard.setText("this is a text");
@@ -410,7 +407,7 @@ await __A.dialog.saveFile(null, '所有文件 (*.*) | 文档文件 (*.doc;*.md;*
 - progress() 只读一个加锁的字典，可在 download 阻塞期间被并发调用。
 - cancel() 设置取消标志，下载线程在下一轮读循环检查后中断。
 - 同一时刻只维护一份“当前下载进度”，不支持并发下载（第一版）。
-- 支持 Referer 和 User-Agent，应对需要防盗链的站点。
+- 支持指定 Referer。
 - 文件名来源优先级：显式 file_name > Content-Disposition > URL 路径。
 - overwrite=True（默认）时覆盖同名文件；overwrite=False 时自动加 (1)、(2) 后缀
 
@@ -427,11 +424,11 @@ read() 本身阻塞在 socket 上，最多等一个分块读取时间或超时
 await __A.download.cancel();
 ```
 
-### download(url, file_name='', save_dir='', referer='', user_agent='', overwrite=true) -> object
+### download(url, file_name='', save_dir='', referer='', overwrite=true) -> object
 
 同步下载文件，阻塞到结束才返回
 
-- 参数：`url`（string）下载地址，仅支持 http/https；`file_name`（string，可选）文件名或绝对路径。为空时由服务器或 URL 决定；`save_dir`（string，可选）保存目录。为空时用当前工作目录；`referer`（string，可选）Referer 头，为空时不发送；`user_agent`（string，可选）User-Agent 头，为空时用内置浏览器 UA；`overwrite`（boolean，可选）目标文件已存在时是否覆盖。默认为 true
+- 参数：`url`（string）下载地址，仅支持 http/https；`file_name`（string，可选）文件名或绝对路径。为空时由服务器或 URL 决定；`save_dir`（string，可选）保存目录。为空时用当前工作目录；`referer`（string，可选）Referer 头，为空时不发送；`overwrite`（boolean，可选）目标文件已存在时是否覆盖。默认为 true
 - 返回：`object` {ok(boolean): 是否成功；path(string | null): 实际保存的绝对路径，失败时为 null；size(number | null): 文件字节数，失败时为 null；error(string): 错误信息，成功时为空串；取消时为 'Cancelled by user.'}
 - 注意：文件名来源优先级：显式 file_name > Content-Disposition > URL 路径；保存目录由 save_dir 决定，为空时用当前工作目录；下载过程中先写临时文件，确定最终文件名后再原子重命名；overwrite=True（默认）时覆盖同名文件；overwrite=False 时自动加 (1)、(2) 后缀
 
@@ -912,7 +909,6 @@ const y = await __A.mainwin.getY();
 
 隐藏主窗口
 
-- 返回：{无}
 
 ```javascript
 await __A.mainwin.hide();
@@ -923,7 +919,6 @@ await __A.mainwin.hide();
 注入 CSS
 
 - 参数：`css`（string）CSS 源码
-- 返回：{无}
 
 ```javascript
 await __A.mainwin.loadCss('body { background: #000; }');
@@ -934,7 +929,6 @@ await __A.mainwin.loadCss('body { background: #000; }');
 加载 HTML 源码
 
 - 参数：`htmlcode`（string）HTML 源码
-- 返回：{无}
 
 ```javascript
 await __A.mainwin.loadHtml('<h1>Hello</h1>');
@@ -945,7 +939,6 @@ await __A.mainwin.loadHtml('<h1>Hello</h1>');
 加载指定 URL
 
 - 参数：`url`（string）目标 URL
-- 返回：{无}
 
 ```javascript
 await __A.mainwin.loadUrl('https://example.com');
@@ -955,7 +948,6 @@ await __A.mainwin.loadUrl('https://example.com');
 
 最大化窗口
 
-- 返回：{无}
 
 ```javascript
 await __A.mainwin.maximize();
@@ -965,7 +957,6 @@ await __A.mainwin.maximize();
 
 最小化窗口
 
-- 返回：{无}
 
 ```javascript
 await __A.mainwin.minimize();
@@ -976,7 +967,6 @@ await __A.mainwin.minimize();
 移动窗口到指定坐标
 
 - 参数：`x`（number）X 坐标；`y`（number）Y 坐标
-- 返回：{无}
 
 ```javascript
 await __A.mainwin.move(100, 100);
@@ -986,7 +976,6 @@ await __A.mainwin.move(100, 100);
 
 刷新当前页面
 
-- 返回：{无}
 
 ```javascript
 await __A.mainwin.reload();
@@ -997,7 +986,6 @@ await __A.mainwin.reload();
 调整窗口尺寸
 
 - 参数：`width`（number）新宽度；`height`（number）新高度
-- 返回：{无}
 
 ```javascript
 await __A.mainwin.resize(800, 600);
@@ -1007,7 +995,6 @@ await __A.mainwin.resize(800, 600);
 
 从最大化 / 最小化状态恢复到普通状态
 
-- 返回：{无}
 
 ```javascript
 await __A.mainwin.restore();
@@ -1018,7 +1005,6 @@ await __A.mainwin.restore();
 设置窗口是否置顶
 
 - 参数：`on_top`（boolean）是否置顶，默认 true
-- 返回：{无}
 
 ```javascript
 await __A.mainwin.setOnTop(true);
@@ -1029,7 +1015,6 @@ await __A.mainwin.setOnTop(true);
 设置窗口标题
 
 - 参数：`title`（string）新标题
-- 返回：{无}
 
 ```javascript
 await __A.mainwin.setTitle('我的应用');
@@ -1039,7 +1024,6 @@ await __A.mainwin.setTitle('我的应用');
 
 显示主窗口
 
-- 返回：{无}
 
 ```javascript
 await __A.mainwin.show();
@@ -1049,7 +1033,6 @@ await __A.mainwin.show();
 
 切换全屏状态
 
-- 返回：{无}
 
 ```javascript
 await __A.mainwin.toggleFullscreen();
@@ -1282,23 +1265,15 @@ await __A.python.execFile("plugins/hello.py");
 运行时信息与控制。
 
 提供当前应用运行时的控制、动态资源信息和系统查询。
-
-平台判断等静态信息请用 window.ayiyoyoyo：
-    window.ayiyoyoyo.osType       'windows' / 'linux' / 'macos' / 'other'
-    window.ayiyoyoyo.osArch       'x86_64' / 'arm64' / 'x86' / 其他
-    window.ayiyoyoyo.appVersion   基座版本
-    window.ayiyoyoyo.pythonVersion Python 版本
-    window.ayiyoyoyo.pid          当前进程 PID
-
-本模块只提供运行时控制、动态资源信息和系统查询。
 所有返回 psutil 对象的方法均由 @jsonify 序列化
+
+- 技巧：平台判断等静态信息请用 window.ayiyoyoyo：；window.ayiyoyoyo.osType                 'windows' / 'linux' / 'macos' / 'other'；window.ayiyoyoyo.osArch                 'x86_64' / 'arm64' / 'x86' / 'other'；window.ayiyoyoyo.version_ayiyoyoyo      基座版本；window.ayiyoyoyo.version_python         Python 版本；window.ayiyoyoyo.pid                    当前进程 PID
 
 ### exit(retcode=0)
 
 退出当前应用
 
 - 参数：`retcode`（number，可选）进程退出码，默认为 0
-- 返回：{无}
 
 ```javascript
 await __A.runtime.exit();
@@ -1382,22 +1357,22 @@ const t = await __A.runtime.getCpuTimes();
 const t = await __A.runtime.getCpuTimesPercent();
 ```
 
-### getDiskIoCounters(perDisk=false, nowrap=true) -> any
+### getDiskIoCounters(per_disk=false, nowrap=true) -> any
 
 获取磁盘 IO 统计
 
-- 参数：`perDisk`（boolean，可选）true 返回每个磁盘，false 返回总计。默认 false；`nowrap`（boolean，可选）是否把计数器字段包装成 namedtuple。默认 true
+- 参数：`per_disk`（boolean，可选）true 返回每个磁盘，false 返回总计。默认 false；`nowrap`（boolean，可选）是否把计数器字段包装成 namedtuple。默认 true
 - 返回：`any` 磁盘 IO 统计；失败时为 null
 
 ```javascript
 const io = await __A.runtime.getDiskIoCounters();
 ```
 
-### getDiskPartitions(allDisk=false) -> any
+### getDiskPartitions(all_disk=false) -> any
 
 获取磁盘分区列表
 
-- 参数：`allDisk`（boolean，可选）true 包含伪文件系统（tmpfs 等），false 只含物理磁盘。默认 false
+- 参数：`all_disk`（boolean，可选）true 包含伪文件系统（tmpfs 等），false 只含物理磁盘。默认 false
 - 返回：`any` 磁盘分区列表；失败时为 null
 
 ```javascript
@@ -1457,11 +1432,11 @@ const addrs = await __A.runtime.getNetIfAddrs();
 const stats = await __A.runtime.getNetIfStats();
 ```
 
-### getNetIoCounters(perNic=false, nowrap=true) -> any
+### getNetIoCounters(per_nic=false, nowrap=true) -> any
 
 获取网络 IO 统计
 
-- 参数：`perNic`（boolean，可选）true 返回每个网卡，false 返回总计。默认 false；`nowrap`（boolean，可选）是否把计数器字段包装成 namedtuple。默认 true
+- 参数：`per_nic`（boolean，可选）true 返回每个网卡，false 返回总计。默认 false；`nowrap`（boolean，可选）是否把计数器字段包装成 namedtuple。默认 true
 - 返回：`any` 网络 IO 统计；失败时为 null
 
 ```javascript
@@ -1540,10 +1515,17 @@ console.log(m.percent);
 - 验证 jsapi 是否正确注册、bridge 是否连通。
 - 作为最小调用的，测量一次 bridge 往返的耗时
 
-- 返回：{无}
 
 ```javascript
 await __A.runtime.noop();
+```
+
+```javascript
+var tsStart = new Date().getTime();
+for (var i = 0; i < 100; i++) {
+    await __A.runtime.noop();
+}
+console.log((new Date().getTime()) - tsStart);
 ```
 
 ## shell
@@ -1758,7 +1740,6 @@ await __A.sqlite3.rollback(connId);
 
 清空全部键值对，立即写入磁盘
 
-- 返回：{无}
 
 ```javascript
 await __A.storage.clear();
@@ -1802,7 +1783,6 @@ const n = await __A.storage.length();
 删除指定键，立即写入磁盘
 
 - 参数：`key`（string）键
-- 返回：{无}
 - 注意：键不存在视为成功
 
 ```javascript
@@ -1814,7 +1794,6 @@ await __A.storage.removeItem('theme');
 设置键值对，立即写入磁盘
 
 - 参数：`key`（string）键；`value`（any）值，任意类型，按 str() 转换
-- 返回：{无}
 - 注意：value 会被 str() 转成字符串存储。存结构请先 JSON.stringify
 
 ```javascript
