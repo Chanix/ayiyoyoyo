@@ -251,13 +251,20 @@ export default defineConfig({
                         collapsed: false,
                         items: [
                             {text: '小应用简介', link: '/zh/what-is-appchip'},
-                            {text: '四种运行模式', link: '/zh/run-modes'},
+                            {text: '运行模式', link: '/zh/run-modes'},
                             {text: '开发流程', link: '/zh/workflow'},
                             {text: '调试方法', link: '/zh/debugging'},
                             {text: '打包分发', link: '/zh/packaging'},
                             {text: '常见问题', link: '/zh/faq'},
                         ],
                     },
+                    // {
+                    //     text: '小应用示例',
+                    //     collapsed: false,
+                    //     items: [
+                    //         {text: '数据分隔', link: '/zh/what-is-appchip'},
+                    //     ],
+                    // },
                     {
                         text: 'JS 扩展与 API',
                         collapsed: false,

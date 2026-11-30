@@ -1,2 +1,4 @@
 # ayiyoyoyo
-ayiyoyoyo docs
+ayiyoyoyo docs & website
+
+https://ayiyoyoyo.pages.dev/

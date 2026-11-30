@@ -7,20 +7,10 @@ layout: doc
 运行时信息与控制。
 
 提供当前应用运行时的控制、动态资源信息和系统查询。
-所有返回 psutil 对象的方法均由 @jsonify 序列化。
-
-::: tip 技巧
-平台判断等静态信息请用 window.ayiyoyoyo：
-    window.ayiyoyoyo.osType                 'windows' / 'linux' / 'macos' / 'other'
-    window.ayiyoyoyo.osArch                 'x86\_64' / 'arm64' / 'x86' / 'other'
-    window.ayiyoyoyo.version\_ayiyoyoyo      基座版本
-    window.ayiyoyoyo.version\_python         Python 版本
-    window.ayiyoyoyo.pid                    当前进程 PID
-:::
 
 ## exit(retcode) <Badge type="tip" text="Since 26.11.11.1" /> {#exit}
 
-退出当前应用。
+退出当前小应用。
 
 | 参数 | 类型 | 说明 |
 |:---|:---|:---|
@@ -28,7 +18,10 @@ layout: doc
 
 ```javascript
 await __A.runtime.exit();
-await __A.runtime.exit(1);
+```
+
+```javascript
+await __A.runtime.exit(10);
 ```
 
 ## getBootTime() <Badge type="tip" text="Since 26.12.12.1" /> {#getBootTime}
@@ -37,7 +30,7 @@ await __A.runtime.exit(1);
 
 | 返回值 | 说明 |
 |:---|:---|
-| any | 系统启动时间戳（Unix 时间）；失败时为 null。 |
+| number \| null | 系统启动时间戳（Unix 时间）；失败时为 null。 |
 
 ```javascript
 const ts = await __A.runtime.getBootTime();
@@ -70,7 +63,7 @@ const physical = await __A.runtime.getCpuCount(false);
 
 | 返回值 | 说明 |
 |:---|:---|
-| any | CPU 频率；失败时为 null。 |
+| object \| null | CPU 频率；失败时为 null。 |
 
 ```javascript
 const f = await __A.runtime.getCpuFreq();
@@ -86,7 +79,7 @@ const f = await __A.runtime.getCpuFreq();
 
 | 返回值 | 说明 |
 |:---|:---|
-| number \| array | 使用率百分比。 |
+| number \| object | 使用率百分比。 |
 
 ```javascript
 const p = await __A.runtime.getCpuPercent();
@@ -99,7 +92,7 @@ const per = await __A.runtime.getCpuPercent(true);
 
 | 返回值 | 说明 |
 |:---|:---|
-| any | CPU 统计信息（上下文切换、中断等）；失败时为 null。 |
+| object \| null | CPU 统计信息（上下文切换、中断等）；失败时为 null。 |
 
 ```javascript
 const s = await __A.runtime.getCpuStats();
@@ -115,7 +108,7 @@ const s = await __A.runtime.getCpuStats();
 
 | 返回值 | 说明 |
 |:---|:---|
-| any | CPU 时间统计；失败时为 null。 |
+| object \| null | CPU 时间统计；失败时为 null。 |
 
 ```javascript
 const t = await __A.runtime.getCpuTimes();
@@ -131,7 +124,7 @@ const t = await __A.runtime.getCpuTimes();
 
 | 返回值 | 说明 |
 |:---|:---|
-| any | CPU 时间占比统计（瞬时）；失败时为 null。 |
+| object \| null | CPU 时间占比统计（瞬时）；失败时为 null。 |
 
 ```javascript
 const t = await __A.runtime.getCpuTimesPercent();
@@ -148,7 +141,7 @@ const t = await __A.runtime.getCpuTimesPercent();
 
 | 返回值 | 说明 |
 |:---|:---|
-| any | 磁盘 IO 统计；失败时为 null。 |
+| object \| null | 磁盘 IO 统计；失败时为 null。 |
 
 ```javascript
 const io = await __A.runtime.getDiskIoCounters();
@@ -164,7 +157,7 @@ const io = await __A.runtime.getDiskIoCounters();
 
 | 返回值 | 说明 |
 |:---|:---|
-| any | 磁盘分区列表；失败时为 null。 |
+| object \| null | 磁盘分区列表；失败时为 null。 |
 
 ```javascript
 const parts = await __A.runtime.getDiskPartitions();
@@ -180,7 +173,7 @@ const parts = await __A.runtime.getDiskPartitions();
 
 | 返回值 | 说明 |
 |:---|:---|
-| any | 指定路径所在磁盘的使用情况；失败时为 null。 |
+| object \| null | 指定路径所在磁盘的使用情况；失败时为 null。 |
 
 ```javascript
 const u = await __A.runtime.getDiskUsage();
@@ -193,7 +186,7 @@ const u2 = await __A.runtime.getDiskUsage('/home');
 
 | 返回值 | 说明 |
 |:---|:---|
-| array | (1min, 5min, 15min)；部分平台不支持时返回 null。 |
+| object \| null | (1min, 5min, 15min)；部分平台不支持时返回 null。 |
 
 ```javascript
 const [a, b, c] = await __A.runtime.getLoadAvg();
@@ -209,7 +202,7 @@ const [a, b, c] = await __A.runtime.getLoadAvg();
 
 | 返回值 | 说明 |
 |:---|:---|
-| any | 当前网络连接；失败时为 null。 |
+| object \| null | 当前网络连接；失败时为 null。 |
 
 ```javascript
 const conns = await __A.runtime.getNetConnections();
@@ -221,7 +214,7 @@ const conns = await __A.runtime.getNetConnections();
 
 | 返回值 | 说明 |
 |:---|:---|
-| any | 网卡地址列表；失败时为 null。 |
+| object \| null | 网卡地址列表；失败时为 null。 |
 
 ```javascript
 const addrs = await __A.runtime.getNetIfAddrs();
@@ -233,7 +226,7 @@ const addrs = await __A.runtime.getNetIfAddrs();
 
 | 返回值 | 说明 |
 |:---|:---|
-| any | 网卡状态（是否 up、速率等）；失败时为 null。 |
+| object \| null | 网卡状态（是否 up、速率等）；失败时为 null。 |
 
 ```javascript
 const stats = await __A.runtime.getNetIfStats();
@@ -250,7 +243,7 @@ const stats = await __A.runtime.getNetIfStats();
 
 | 返回值 | 说明 |
 |:---|:---|
-| any | 网络 IO 统计；失败时为 null。 |
+| object \| null | 网络 IO 统计；失败时为 null。 |
 
 ```javascript
 const io = await __A.runtime.getNetIoCounters();
@@ -262,7 +255,7 @@ const io = await __A.runtime.getNetIoCounters();
 
 | 返回值 | 说明 |
 |:---|:---|
-| any | 电池信息。无电池或平台不支持时返回空 dict；失败时为 null。 |
+| object \| null | 电池信息。无电池或平台不支持时返回空 dict；失败时为 null。 |
 
 ```javascript
 const b = await __A.runtime.getSensorsBattery();
@@ -275,7 +268,7 @@ if (b.percent !== undefined) console.log(b.percent);
 
 | 返回值 | 说明 |
 |:---|:---|
-| any | 风扇转速。平台/硬件不支持时返回空 dict；失败时为 null。 |
+| object \| null | 风扇转速。平台/硬件不支持时返回空 dict；失败时为 null。 |
 
 ```javascript
 const fans = await __A.runtime.getSensorsFans();
@@ -291,7 +284,7 @@ const fans = await __A.runtime.getSensorsFans();
 
 | 返回值 | 说明 |
 |:---|:---|
-| any | 温度传感器数据。平台/硬件不支持时返回空 dict；失败时为 null。 |
+| object \| null | 温度传感器数据。平台/硬件不支持时返回空 dict；失败时为 null。 |
 
 ```javascript
 const temps = await __A.runtime.getSensorsTemperatures();
@@ -303,7 +296,7 @@ const temps = await __A.runtime.getSensorsTemperatures();
 
 | 返回值 | 说明 |
 |:---|:---|
-| any | 交换分区信息；失败时为 null。 |
+| object \| null | 交换分区信息；失败时为 null。 |
 
 ```javascript
 const s = await __A.runtime.getSwapMemory();
@@ -315,7 +308,7 @@ const s = await __A.runtime.getSwapMemory();
 
 | 返回值 | 说明 |
 |:---|:---|
-| any | 当前登录用户列表；失败时为 null。 |
+| object \| null | 当前登录用户列表；失败时为 null。 |
 
 ```javascript
 const users = await __A.runtime.getUsers();
@@ -327,7 +320,7 @@ const users = await __A.runtime.getUsers();
 
 | 返回值 | 说明 |
 |:---|:---|
-| any | 虚拟内存信息；失败时为 null。 |
+| object \| null | 虚拟内存信息；失败时为 null。 |
 
 ```javascript
 const m = await __A.runtime.getVirtualMemory();
@@ -338,21 +331,20 @@ console.log(m.percent);
 
 空操作。
 
-不执行任何逻辑，直接返回。主要用途：
-
+无任何逻辑，直接返回。可以用于：
 - 验证 jsapi 是否正确注册、bridge 是否连通。
 - 作为最小调用的，测量一次 bridge 往返的耗时。
 
-```javascript
-await __A.runtime.noop();
-```
-
-运行 100 次，获取平均耗用时间：
+运行 100 次，获取平均耗费时间：
 
 ```javascript
-var tsStart = new Date().getTime();
-for (var i = 0; i < 100; i++) {
-    await __A.runtime.noop();
+const times = 100;
+const start = performance.now();
+
+for (let i = 0; i < times; i++) {
+  await __A.runtime.noop();
 }
-console.log((new Date().getTime()) - tsStart);
+const avgMs = (performance.now() - start) / times;
+
+console.log(`AVG time: ${avgMs.toFixed(4)} ms`);
 ```

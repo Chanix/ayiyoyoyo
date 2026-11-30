@@ -11,6 +11,7 @@ layout: doc
 - 本模块接口与 localStorage 一一对应，但为异步调用；
 - 不提供 storage 事件，多窗口并发写以最后写入者为准；
 - 数据存放于 appdata/data/<appchip\_id>/\_storage.json；
+- 为了确保数据的一致性，每次读都会从文件中重新装载，每次写都会马上写入文件。
 
 ## clear() <Badge type="tip" text="Since 26.12.12.1" /> {#clear}
 

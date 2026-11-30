@@ -14,7 +14,7 @@ layout: doc
 返回 ok=False 而非抛异常。
 :::
 ::: danger 危险
-通过本模块可以终止任意进程，使用风险自担。
+通过本模块可以终止任意进程（用户权限内），使用风险自担。
 :::
 
 ## execute(bin_name, params) <Badge type="tip" text="Since 26.11.11.1" /> {#execute}
