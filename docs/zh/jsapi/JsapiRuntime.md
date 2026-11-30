@@ -347,6 +347,8 @@ console.log(m.percent);
 await __A.runtime.noop();
 ```
 
+运行 100 次，获取平均耗用时间：
+
 ```javascript
 var tsStart = new Date().getTime();
 for (var i = 0; i < 100; i++) {
