@@ -33,7 +33,7 @@ layout: doc
 - 用 Vue / React 等框架，构建后把产物放进 `webroot/`
 - 直接包装已有的网站
 
-入口由 `appchip.json` 的 `url` 字段决定。支持四种运行模式，详见[什么是小应用](/zh/what-is-appchip#运行模式)。
+入口由 `appchip.json` 的 `url` 字段决定。支持四种运行模式，详见[运行模式](/zh/run-modes)。
 
 ## 3. 调用扩展
 
@@ -45,8 +45,8 @@ const r = await __A.python.exec('__result__ = 1 + 1');
 console.log(r.result);
 
 // 读写剪贴板
-const text = await __A.clipboard.get();
-await __A.clipboard.set('Hello');
+const text = await __A.clipboard.getText();
+await __A.clipboard.setText('Hello');
 ```
 
 所有扩展方法都是异步的，需要 `await`。

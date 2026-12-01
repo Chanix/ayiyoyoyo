@@ -255,6 +255,7 @@ export default defineConfig({
                             {text: '开发流程', link: '/zh/workflow'},
                             {text: '调试方法', link: '/zh/debugging'},
                             {text: '打包分发', link: '/zh/packaging'},
+                            {text: '进阶使用', link: '/zh/advanced'},
                             {text: '常见问题', link: '/zh/faq'},
                         ],
                     },
@@ -275,10 +276,17 @@ export default defineConfig({
                                 link: '/zh/jsapi/JsapiAppchip'
                             },
                             {
+                                text: 'autostart&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;开机自启',
+                                link: '/zh/jsapi/JsapiAutostart'
+                            },
+                            {
                                 text: 'clipboard&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;剪贴板',
                                 link: '/zh/jsapi/JsapiClipboard'
                             },
-                            // {text: 'dialog&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;对话框', link: '/zh/jsapi/JsapiDialog'},
+                            {
+                                text: 'dialog&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;对话框',
+                                link: '/zh/jsapi/JsapiDialog'
+                            },
                             {
                                 text: 'download&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;下载',
                                 link: '/zh/jsapi/JsapiDownload'
@@ -292,12 +300,24 @@ export default defineConfig({
                                 link: '/zh/jsapi/JsapiFs'
                             },
                             {
+                                text: 'hotkey&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;全局热键',
+                                link: '/zh/jsapi/JsapiHotkey'
+                            },
+                            {
                                 text: 'Http&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;http',
                                 link: '/zh/jsapi/JsapiHttp'
                             },
                             {
+                                text: 'lab&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;调试工具（仅 Kit）',
+                                link: '/zh/jsapi/JsapiLab'
+                            },
+                            {
                                 text: 'mainwin&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;主窗口',
                                 link: '/zh/jsapi/JsapiMainwin'
+                            },
+                            {
+                                text: 'notification&nbsp;系统通知',
+                                link: '/zh/jsapi/JsapiNotification'
                             },
                             {
                                 text: 'process&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;进程管理',

@@ -20,7 +20,7 @@ layout: doc
     └─ webroot/         网站根目录（可选）
 ```
 
-### appchip.json
+### appchip.json {#appchip-json}
 
 小应用的配置文件，定义小应用的元信息和配置参数。格式如下：
 
@@ -78,7 +78,7 @@ layout: doc
 小应用标识请使用工具生成，以免造成重复。以 `ayiyoyoyo` 或者 `_` 开头的为保留用途，请勿使用。
 :::
 
-### js/
+### js/ {#js}
 
 存放事件处理脚本。
 

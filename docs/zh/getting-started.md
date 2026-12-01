@@ -37,12 +37,12 @@ sudo apt install python3-gi python3-gi-cairo gir1.2-gtk-3.0 gir1.2-webkit2-4.1
 
 ## 启动与运行
 
-打开解压目录，进入其 `bin` 子目录，鼠标双击 ayiyoyoyo 的可执行文件即可。
+双击解压目录里的 `ayiyoyoyo.exe` 即可启动（它是启动器，会自动去 `bin/` 里拉主程序）。
 
 :::tip 提示
-在 Windows 下，为 `bin\ayiyoyoyo.exe`, Linux 和 MacOS 下为 `bin/ayiyoyoyo.bin`。
-
-在 Windows 下，还可以直接双击解压目录下的启动器，名字也是 `ayiyoyoyo.exe`，
+`bin/` 目录下也有一个同名 `ayiyoyoyo.exe`，直接双击它同样能跑；
+两者的区别只是启动器会把工作目录设成顶层目录（语言包按工作目录查找），所以**推荐用顶层的启动器**。
+Linux 下主程序是 `bin/ayiyoyoyo.bin`；macOS 目前没有构建产物。
 :::
 
 运行后会打开“小应用管理器”，显示已安装的小应用。
@@ -74,9 +74,9 @@ sudo apt install python3-gi python3-gi-cairo gir1.2-gtk-3.0 gir1.2-webkit2-4.1
 例如：想卸载标识为 `1234567890ABCDEF` 的小应用：
 
 1. 关闭小应用 `1234567890ABCDEF`
-2. 删除 `ayiyoyoyo/data/appchips/1234567890ABCDEF`
-3. 删除 `ayiyoyoyo/data/data/1234567890ABCDEF`
-4. 删除 `ayiyoyoyo/data/1234567890ABCDEF/1234567890ABCDEF`
+2. 删除 `ayiyoyoyo/appdata/appchips/1234567890ABCDEF`（程序）
+3. 删除 `ayiyoyoyo/appdata/data/1234567890ABCDEF`（数据）
+4. 删除 `ayiyoyoyo/appdata/wvdata/1234567890ABCDEF`（webview 缓存、登录态）
 
 如果想彻底卸载 ayiyoyoyo，删除整个顶层目录即可。 **不留任何垃圾**。
 
