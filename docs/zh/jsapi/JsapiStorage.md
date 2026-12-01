@@ -11,11 +11,11 @@ layout: doc
 - 本模块接口与 localStorage 一一对应，但为异步调用；
 - 不提供 storage 事件，多窗口并发写以最后写入者为准；
 - 数据存放于 appdata/data/<appchip\_id>/\_storage.json；
-- 为了确保数据的一致性，每次读都会从文件中重新装载，每次写都会马上写入文件。
+- 为了确保数据的一致性，每次读写都会文件操作，大批量高频操作可能带来性能问题；
 
 ## clear() <Badge type="tip" text="Since 26.12.12.1" /> {#clear}
 
-清空全部键值对，立即写入磁盘。
+清空全部键值对。
 
 ```javascript
 await __A.storage.clear();
@@ -71,7 +71,7 @@ const n = await __A.storage.length();
 
 ## removeItem(key) <Badge type="tip" text="Since 26.12.12.1" /> {#removeItem}
 
-删除指定键，立即写入磁盘。
+删除指定键。
 
 ::: info 注意
 键不存在视为成功。
@@ -87,7 +87,7 @@ await __A.storage.removeItem('theme');
 
 ## setItem(key, value) <Badge type="tip" text="Since 26.12.12.1" /> {#setItem}
 
-设置键值对，立即写入磁盘。
+设置键值对。
 
 ::: info 注意
 value 会被 str() 转成字符串存储。存结构请先 JSON.stringify。
