@@ -272,79 +272,79 @@ export default defineConfig({
                         items: [
                             {text: '扩展对象概述', link: '/zh/jsapi'},
                             {
-                                text: 'appchip&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;小应用管理',
+                                text: 'appchip&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;小应用管理',
                                 link: '/zh/jsapi/JsapiAppchip'
                             },
                             {
-                                text: 'autostart&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;开机自启',
+                                text: 'autostart&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;开机自启',
                                 link: '/zh/jsapi/JsapiAutostart'
                             },
                             {
-                                text: 'clipboard&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;剪贴板',
+                                text: 'clipboard&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;剪贴板',
                                 link: '/zh/jsapi/JsapiClipboard'
                             },
                             {
-                                text: 'dialog&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;对话框',
+                                text: 'dialog&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;对话框',
                                 link: '/zh/jsapi/JsapiDialog'
                             },
                             {
-                                text: 'download&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;下载',
+                                text: 'download&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;下载',
                                 link: '/zh/jsapi/JsapiDownload'
                             },
                             {
-                                text: 'env&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;环境变量',
+                                text: 'env&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;环境变量',
                                 link: '/zh/jsapi/JsapiEnv'
                             },
                             {
-                                text: 'fs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;文件系统',
+                                text: 'fs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;文件系统',
                                 link: '/zh/jsapi/JsapiFs'
                             },
                             {
-                                text: 'hotkey&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;全局热键',
+                                text: 'hotkey&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;全局热键',
                                 link: '/zh/jsapi/JsapiHotkey'
                             },
                             {
                                 text: 'Http&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;http',
                                 link: '/zh/jsapi/JsapiHttp'
                             },
+                            // {
+                            //     text: 'lab&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;调试工具（仅 Kit）',
+                            //     link: '/zh/jsapi/JsapiLab'
+                            // },
                             {
-                                text: 'lab&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;调试工具（仅 Kit）',
-                                link: '/zh/jsapi/JsapiLab'
-                            },
-                            {
-                                text: 'mainwin&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;主窗口',
+                                text: 'mainwin&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;主窗口',
                                 link: '/zh/jsapi/JsapiMainwin'
                             },
                             {
-                                text: 'notification&nbsp;系统通知',
+                                text: 'notification&nbsp;&nbsp;系统通知',
                                 link: '/zh/jsapi/JsapiNotification'
                             },
                             {
-                                text: 'process&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;进程管理',
+                                text: 'process&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;进程管理',
                                 link: '/zh/jsapi/JsapiProcess'
                             },
                             {
-                                text: 'python&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Python 执行',
+                                text: 'python&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Python 执行',
                                 link: '/zh/jsapi/JsapiPython'
                             },
                             {
-                                text: 'runtime&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;运行时环境',
+                                text: 'runtime&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;运行时环境',
                                 link: '/zh/jsapi/JsapiRuntime'
                             },
                             {
-                                text: 'shell&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Shell 交互',
+                                text: 'shell&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Shell 交互',
                                 link: '/zh/jsapi/JsapiShell'
                             },
                             {
-                                text: 'storage&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;localStorage',
+                                text: 'storage&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;localStorage',
                                 link: '/zh/jsapi/JsapiStorage'
                             },
                             {
-                                text: 'sqlite3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sqlite3 数据库',
+                                text: 'sqlite3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sqlite3 数据库',
                                 link: '/zh/jsapi/JsapiSqlite3'
                             },
                             {
-                                text: 'tray&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;系统托盘',
+                                text: 'tray&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;系统托盘',
                                 link: '/zh/jsapi/JsapiTray'
                             },
                         ],
