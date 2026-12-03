@@ -2,7 +2,7 @@
 
 > 由 tools/make_jsapi_doc.py 从 jsapi_impl 的 docstring 自动生成，请勿手工编辑；如需修改内容请改 docstring。
 > 基座版本 26.12.12
-> 模块 19 ｜ 方法 151
+> 模块 19 ｜ 方法 153
 
 所有接口均为异步：`await __A.<模块>.<方法>(...)`，返回 Promise。参数标注 `=` 者为可选；返回值以 `{字段(类型)}` 表示。
 
@@ -11,6 +11,20 @@
 管理小应用，包括运行、安装、卸载、打包等
 
 - 警告：本模块仅供 ayiyoyoyo 专用，如非必要请不要使用
+
+### checkUpdate(appchip_id=null) -> object
+
+检查指定小应用是否有新版本（只检查，不下载、不安装）
+
+- 参数：`appchip_id`（string，可选）小应用标识。默认为 null（即当前小应用）
+- 返回：检查结果；`object` {ok(boolean): 检查流程是否走完（网络或格式错误时为 false）；appchip_id(string | null): 小应用标识；current(string | null): 本地版本；latest(string | null): 更新源上的版本；has_update(boolean): 是否可以升级；source(string | null): 更新源域名，供界面显示；msg(string): 说明文字}
+
+```javascript
+const r = await __A.appchip.checkUpdate('calc');
+if (r.has_update) {
+    // r.current -> r.latest，来源 r.source
+}
+```
 
 ### createBlank(config) -> object
 
@@ -125,6 +139,18 @@ const res = await __A.appchip.installFromUrl('https://example.com/myapp.zip');
 
 ```javascript
 const res = await __A.appchip.installFromZip('C:/downloads/myapp.zip');
+```
+
+### installUpdate(appchip_id=null, expect_version='') -> object
+
+下载并安装指定小应用的新版本（覆盖程序目录，保留数据目录）
+
+- 参数：`appchip_id`（string，可选）小应用标识。默认为 null（即当前小应用）；`expect_version`（string，可选）用户确认过的目标版本。传入时会与更新源
+- 返回：安装结果；`object` {ok(boolean): 是否安装成功；appchip_id(string | null): 小应用标识；previous(string | null): 升级前的版本；version(string | null): 实际安装的版本；msg(string): 说明文字}
+- 注意：全过程在临时目录完成，任何一步失败都不动现有程序目录：；取 update.json → 下载 zip → 校验 sha256 / 大小 → 校验包内 id 与版本；→ 覆盖安装（旧目录挪开、失败回滚）
+
+```javascript
+const r = await __A.appchip.installUpdate('calc', '26.12.12.2');
 ```
 
 ### isKitAvailable() -> boolean

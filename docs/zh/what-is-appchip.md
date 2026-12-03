@@ -41,6 +41,7 @@ layout: doc
 | `version`                           | string | "0.0.0.1"        | 版本号                                                  | 26.11.11.1 |
 | `description`                       | string | ""               | 小应用描述                                              | 26.11.11.1 |
 | `author`                            | string | ""               | 作者                                                    | 26.11.11.1 |
+| `update_url`                        | string | null             | 更新源地址（update.json），右键菜单出现「检查更新」     | 26.12.12.2 |
 | `url`                               | string | "/"              | 入口地址                                                | 26.11.11.1 |
 | `html`                              | string | null             | HTML 代码，优先于 `url`                                 | 26.11.11.1 |
 | `win_title`                         | string | "$name $version" | 窗口标题                                                | 26.11.11.1 |
@@ -73,6 +74,7 @@ layout: doc
 | `private_mode`                      | bool   | false            | 游客模式：不保留本地存储等浏览器数据                    | 26.11.11.1 |
 | `proxy_server`                      | string | null             | 代理服务器地址，仅 Windows 生效                         | 26.11.11.1 |
 | `text_select`                       | bool   | true             | 允许选定页面字符                                        | 26.11.11.1 |
+| `dataless`                          | bool   | false            | 不创建数据目录，窗口位置等属性不落盘                    | 26.12.12.2 |
 
 ::: danger 注意
 小应用标识请使用工具生成，以免造成重复。以 `ayiyoyoyo` 或者 `_` 开头的为保留用途，请勿使用。

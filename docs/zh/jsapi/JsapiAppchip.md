@@ -10,6 +10,33 @@ layout: doc
 本模块仅供 ayiyoyoyo 专用，如非必要请不要使用。
 :::
 
+## checkUpdate(appchip_id) <Badge type="tip" text="Since 26.12.12.2" /> {#checkUpdate}
+
+检查指定小应用是否有新版本（只检查，不下载、不安装）。
+
+| 参数 | 类型 | 说明 |
+|:---|:---|:---|
+| appchip_id | string | (可选) 小应用标识。默认为 null（即当前小应用）。 |
+
+返回值：`object`
+
+| 字段 | 类型 | 说明 |
+|:---|:---|:---|
+| ok | boolean | 检查流程是否走完（网络或格式错误时为 false）。 |
+| appchip_id | string \| null | 小应用标识。 |
+| current | string \| null | 本地版本。 |
+| latest | string \| null | 更新源上的版本。 |
+| has_update | boolean | 是否可以升级。 |
+| source | string \| null | 更新源域名，供界面显示。 |
+| msg | string | 说明文字。 |
+
+```javascript
+const r = await __A.appchip.checkUpdate('calc');
+if (r.has_update) {
+    // r.current -> r.latest，来源 r.source
+}
+```
+
 ## createBlank(config) <Badge type="tip" text="Since 26.11.11.1" /> {#createBlank}
 
 创建新的小应用（从空白骨架开始）。
@@ -173,6 +200,35 @@ const res = await __A.appchip.installFromUrl('https://example.com/myapp.zip');
 
 ```javascript
 const res = await __A.appchip.installFromZip('C:/downloads/myapp.zip');
+```
+
+## installUpdate(appchip_id, expect_version) <Badge type="tip" text="Since 26.12.12.2" /> {#installUpdate}
+
+下载并安装指定小应用的新版本（覆盖程序目录，保留数据目录）。
+
+::: info 注意
+全过程在临时目录完成，任何一步失败都不动现有程序目录：
+取 update.json → 下载 zip → 校验 sha256 / 大小 → 校验包内 id 与版本
+→ 覆盖安装（旧目录挪开、失败回滚）。
+:::
+
+| 参数 | 类型 | 说明 |
+|:---|:---|:---|
+| appchip_id | string | (可选) 小应用标识。默认为 null（即当前小应用）。 |
+| expect_version | string | (可选) 用户确认过的目标版本。传入时会与更新源 |
+
+返回值：`object`
+
+| 字段 | 类型 | 说明 |
+|:---|:---|:---|
+| ok | boolean | 是否安装成功。 |
+| appchip_id | string \| null | 小应用标识。 |
+| previous | string \| null | 升级前的版本。 |
+| version | string \| null | 实际安装的版本。 |
+| msg | string | 说明文字。 |
+
+```javascript
+const r = await __A.appchip.installUpdate('calc', '26.12.12.2');
 ```
 
 ## isKitAvailable() <Badge type="tip" text="Since 26.11.11.1" /> {#isKitAvailable}
