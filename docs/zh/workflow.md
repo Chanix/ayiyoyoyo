@@ -95,5 +95,7 @@ console.log('mainwin_on_loaded');
 将 zip 分发出去，用户通过两种方式安装：
 
 - **从文件安装**：用户选择本地 zip
-- **从网址安装**：用户填入 zip 的 URL
+- **从链接安装**：用户粘贴 `update.json`（更新清单）地址或 zip 直链
+
+如果配置了 `update_url`，同一个链接还可用于之后的「检查更新」自动升级，详见[发布与升级](/zh/appchip-update)。
 

@@ -42,7 +42,7 @@ if (caps.sound) { /* 可以播放声音 */ }
 
 | 返回值 | 说明 |
 |:---|:---|
-| boolean | 当前环境是否支持桌面通知；失败时为 null。 |
+| boolean | 当前环境是否支持桌面通知（始终返回 true / false，不抛异常）。 |
 
 ```javascript
 const ok = await __A.notification.isAvailable();
@@ -60,6 +60,7 @@ const ok = await __A.notification.isAvailable();
 - icon 为图标路径，仅 Linux 后端支持；其他平台忽略。
 - sound 在 Linux 当前后端不支持，忽略；macOS/Windows 播放默认提示音。
 - timeout 为建议显示秒数，仅 Linux 后端支持。
+- Windows 后端在后台隐藏启动 PowerShell 气泡并立即返回，不阻塞调用方。
 :::
 
 | 参数 | 类型 | 说明 |

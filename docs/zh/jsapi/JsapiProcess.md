@@ -30,7 +30,7 @@ params 按 POSIX shell 规则解析，Windows 路径含空格需自行加引号�
 | 参数 | 类型 | 说明 |
 |:---|:---|:---|
 | bin_name | string | 可执行文件路径或命令名。 |
-| params | string | (可选) 附加命令行参数，按 shell 规则解析。默认为 ""。 |
+| params | string \| array | (可选) 附加命令行参数。字符串按 shell 规则解析 |
 
 返回值：`object`
 
@@ -45,20 +45,24 @@ const res = await __A.process.execute('notepad.exe');
 if (res.ok) console.log('pid:', res.pid);
 ```
 
-## executeWait(bin_name, params) <Badge type="tip" text="Since 26.11.11.1" /> {#executeWait}
+## executeWait(bin_name, params, timeout) <Badge type="tip" text="Since 26.11.11.1" /> {#executeWait}
 
 运行指定可执行文件并等待其结束，返回执行结果。
 
 ::: info 注意
 bin\_name 为命令名（而非绝对路径）时需在 PATH 中；
 cmd 内置命令（如 dir、echo）需自行经 \`cmd /c\` 调用。
-params 按 POSIX shell 规则解析，Windows 路径含空格需自行加引号。
+params 字符串按 shell 规则解析（Windows 上反斜杠按路径字面保留，含空格请加引号），
+也可以直接传字符串数组（不做拆分，推荐）。
+输出按本机编码/UTF-8 自动识别解码（不再硬编码 utf-8）。
+超过 timeout 会杀掉子进程并返回 ok=false（msg 以 'Timeout' 开头）。
 :::
 
 | 参数 | 类型 | 说明 |
 |:---|:---|:---|
 | bin_name | string | 可执行文件路径或命令名。 |
-| params | string | (可选) 附加命令行参数，按 shell 规则解析。默认为 ""。 |
+| params | string \| array | (可选) 附加命令行参数。默认为 ""。 |
+| timeout | number | (可选) 等待超时（秒）。默认 null 表示一直等。 |
 
 返回值：`object`
 
@@ -73,6 +77,7 @@ params 按 POSIX shell 规则解析，Windows 路径含空格需自行加引号�
 ```javascript
 const res = await __A.process.executeWait('python', '--version');
 console.log(res.retcode, res.stdout, res.stderr);
+const res2 = await __A.process.executeWait('git', ['status', '-s'], 10);
 ```
 
 ## exists(pid) <Badge type="tip" text="Since 26.11.11.1" /> {#exists}

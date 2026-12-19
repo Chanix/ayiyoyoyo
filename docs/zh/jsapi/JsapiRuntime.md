@@ -30,7 +30,7 @@ await __A.runtime.exit(10);
 
 | 返回值 | 说明 |
 |:---|:---|
-| number \| null | 系统启动时间戳（Unix 时间）；失败时为 null。 |
+| number | 系统启动时间戳（Unix 时间）；失败时抛异常（Promise 被 reject）。 |
 
 ```javascript
 const ts = await __A.runtime.getBootTime();
@@ -63,7 +63,7 @@ const physical = await __A.runtime.getCpuCount(false);
 
 | 返回值 | 说明 |
 |:---|:---|
-| object \| null | CPU 频率；失败时为 null。 |
+| object | CPU 频率；失败时抛异常（Promise 被 reject）。 |
 
 ```javascript
 const f = await __A.runtime.getCpuFreq();
@@ -92,7 +92,7 @@ const per = await __A.runtime.getCpuPercent(true);
 
 | 返回值 | 说明 |
 |:---|:---|
-| object \| null | CPU 统计信息（上下文切换、中断等）；失败时为 null。 |
+| object | CPU 统计信息（上下文切换、中断等）；失败时抛异常（Promise 被 reject）。 |
 
 ```javascript
 const s = await __A.runtime.getCpuStats();
@@ -108,7 +108,7 @@ const s = await __A.runtime.getCpuStats();
 
 | 返回值 | 说明 |
 |:---|:---|
-| object \| null | CPU 时间统计；失败时为 null。 |
+| object | CPU 时间统计；失败时抛异常（Promise 被 reject）。 |
 
 ```javascript
 const t = await __A.runtime.getCpuTimes();
@@ -124,7 +124,7 @@ const t = await __A.runtime.getCpuTimes();
 
 | 返回值 | 说明 |
 |:---|:---|
-| object \| null | CPU 时间占比统计（瞬时）；失败时为 null。 |
+| object | CPU 时间占比统计（瞬时）；失败时抛异常（Promise 被 reject）。 |
 
 ```javascript
 const t = await __A.runtime.getCpuTimesPercent();
@@ -141,7 +141,7 @@ const t = await __A.runtime.getCpuTimesPercent();
 
 | 返回值 | 说明 |
 |:---|:---|
-| object \| null | 磁盘 IO 统计；失败时为 null。 |
+| object | 磁盘 IO 统计；失败时抛异常（Promise 被 reject）。 |
 
 ```javascript
 const io = await __A.runtime.getDiskIoCounters();
@@ -157,7 +157,7 @@ const io = await __A.runtime.getDiskIoCounters();
 
 | 返回值 | 说明 |
 |:---|:---|
-| object \| null | 磁盘分区列表；失败时为 null。 |
+| object | 磁盘分区列表；失败时抛异常（Promise 被 reject）。 |
 
 ```javascript
 const parts = await __A.runtime.getDiskPartitions();
@@ -173,7 +173,7 @@ const parts = await __A.runtime.getDiskPartitions();
 
 | 返回值 | 说明 |
 |:---|:---|
-| object \| null | 指定路径所在磁盘的使用情况；失败时为 null。 |
+| object | 指定路径所在磁盘的使用情况；失败时抛异常（Promise 被 reject）。 |
 
 ```javascript
 const u = await __A.runtime.getDiskUsage();
@@ -202,7 +202,7 @@ const [a, b, c] = await __A.runtime.getLoadAvg();
 
 | 返回值 | 说明 |
 |:---|:---|
-| object \| null | 当前网络连接；失败时为 null。 |
+| object | 当前网络连接；失败时抛异常（Promise 被 reject）。 |
 
 ```javascript
 const conns = await __A.runtime.getNetConnections();
@@ -214,7 +214,7 @@ const conns = await __A.runtime.getNetConnections();
 
 | 返回值 | 说明 |
 |:---|:---|
-| object \| null | 网卡地址列表；失败时为 null。 |
+| object | 网卡地址列表；失败时抛异常（Promise 被 reject）。 |
 
 ```javascript
 const addrs = await __A.runtime.getNetIfAddrs();
@@ -226,7 +226,7 @@ const addrs = await __A.runtime.getNetIfAddrs();
 
 | 返回值 | 说明 |
 |:---|:---|
-| object \| null | 网卡状态（是否 up、速率等）；失败时为 null。 |
+| object | 网卡状态（是否 up、速率等）；失败时抛异常（Promise 被 reject）。 |
 
 ```javascript
 const stats = await __A.runtime.getNetIfStats();
@@ -243,7 +243,7 @@ const stats = await __A.runtime.getNetIfStats();
 
 | 返回值 | 说明 |
 |:---|:---|
-| object \| null | 网络 IO 统计；失败时为 null。 |
+| object | 网络 IO 统计；失败时抛异常（Promise 被 reject）。 |
 
 ```javascript
 const io = await __A.runtime.getNetIoCounters();
@@ -255,7 +255,7 @@ const io = await __A.runtime.getNetIoCounters();
 
 | 返回值 | 说明 |
 |:---|:---|
-| object \| null | 电池信息。无电池或平台不支持时返回空 dict；失败时为 null。 |
+| object | 电池信息。无电池或平台不支持时返回空 dict。 |
 
 ```javascript
 const b = await __A.runtime.getSensorsBattery();
@@ -268,7 +268,7 @@ if (b.percent !== undefined) console.log(b.percent);
 
 | 返回值 | 说明 |
 |:---|:---|
-| object \| null | 风扇转速。平台/硬件不支持时返回空 dict；失败时为 null。 |
+| object | 风扇转速。平台/硬件不支持时返回空 dict。 |
 
 ```javascript
 const fans = await __A.runtime.getSensorsFans();
@@ -284,7 +284,7 @@ const fans = await __A.runtime.getSensorsFans();
 
 | 返回值 | 说明 |
 |:---|:---|
-| object \| null | 温度传感器数据。平台/硬件不支持时返回空 dict；失败时为 null。 |
+| object | 温度传感器数据。平台/硬件不支持时返回空 dict。 |
 
 ```javascript
 const temps = await __A.runtime.getSensorsTemperatures();
@@ -296,7 +296,7 @@ const temps = await __A.runtime.getSensorsTemperatures();
 
 | 返回值 | 说明 |
 |:---|:---|
-| object \| null | 交换分区信息；失败时为 null。 |
+| object | 交换分区信息；失败时抛异常（Promise 被 reject）。 |
 
 ```javascript
 const s = await __A.runtime.getSwapMemory();
@@ -308,7 +308,7 @@ const s = await __A.runtime.getSwapMemory();
 
 | 返回值 | 说明 |
 |:---|:---|
-| object \| null | 当前登录用户列表；失败时为 null。 |
+| object | 当前登录用户列表；失败时抛异常（Promise 被 reject）。 |
 
 ```javascript
 const users = await __A.runtime.getUsers();
@@ -320,7 +320,7 @@ const users = await __A.runtime.getUsers();
 
 | 返回值 | 说明 |
 |:---|:---|
-| object \| null | 虚拟内存信息；失败时为 null。 |
+| object | 虚拟内存信息；失败时抛异常（Promise 被 reject）。 |
 
 ```javascript
 const m = await __A.runtime.getVirtualMemory();

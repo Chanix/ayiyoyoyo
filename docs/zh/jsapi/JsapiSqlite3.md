@@ -11,9 +11,17 @@ SQLite 数据库操作。
 连接以整数 ID 标识，前端保存这个 ID 即可在后续调用中使用。
 所有方法返回结构化结果，失败时通过 ok 字段区分，不抛异常。
 
+查询结果中的 BLOB（\`bytes\`）以 base64 字符串返回（可用 \`fs.writeBase64\` 还原为文件），
+不会让整次调用报错。
+
+同一连接上的并发调用会在基座内自动串行执行（每连接一把锁），不同连接互不影响。
+
 ::: info 注意
-遵循 SQL 标准事务模型：execute 默认不提交，需要显式调用 commit
-才会落盘。如果希望单条 SQL 执行后立即提交，可传 auto\_commit=True。
+遵循 SQL 标准事务模型：连接处于 autocommit 模式（\`isolation\_level=None\`），
+\`execute\` / \`executeMany\` 默认（\`auto\_commit=False\`）会先开启事务（\`BEGIN\`）再执行，
+需要显式调用 \`commit\` 才会落盘，\`rollback\` 撤销；DDL（建表等）同样在事务内。
+如果希望单条 SQL 执行后立即提交，可传 \`auto\_commit=True\`（此时不自动开事务，语句自身自动提交）。
+注意：\`VACUUM\`、\`PRAGMA journal\_mode=WAL\` 等不允许在事务内执行的语句必须传 \`auto\_commit=True\`。
 :::
 
 ## begin(conn_id) <Badge type="tip" text="Since 26.11.11.1" /> {#begin}
@@ -21,8 +29,8 @@ SQLite 数据库操作。
 显式开始事务。
 
 ::: info 注意
-SQLite 在默认模式下会自动开启事务，通常不需要手动调用。
-此方法用于明确表达事务边界。
+\`execute\` / \`executeMany\`（\`auto\_commit=False\`）已会自动开启事务，通常不需要手动调用。
+此方法用于明确表达事务边界；已在事务中时再次调用会失败并返回 ok=false。
 :::
 
 | 参数 | 类型 | 说明 |
@@ -119,8 +127,9 @@ if (res.ok) console.log(res.connId);
 执行非查询 SQL（INSERT / UPDATE / DELETE / DDL）。
 
 ::: info 注意
-默认不自动提交。执行后需要调用 commit 才会落盘。
-如果希望执行后立即提交，传 auto\_commit=True。
+默认（\`auto\_commit=False\`）先 \`BEGIN\` 开启事务再执行，需要调用 commit 才会落盘；
+如果当前已在事务里则直接执行。传 \`auto\_commit=True\` 时不开启事务、执行后立即提交
+（\`VACUUM\`、\`PRAGMA journal\_mode=WAL\` 等不能放在事务内的语句需用它）。
 :::
 
 | 参数 | 类型 | 说明 |
@@ -153,7 +162,8 @@ await __A.sqlite3.execute(connId, 'INSERT INTO users (name) VALUES (?)', ['Tom']
 批量执行同一条 SQL。
 
 ::: info 注意
-默认不自动提交。执行后需要调用 commit 才会落盘。
+默认（\`auto\_commit=False\`）先 \`BEGIN\` 开启事务再执行（已在事务里则直接执行），
+需要调用 commit 才会落盘；传 \`auto\_commit=True\` 时不开启事务、执行后立即提交。
 :::
 
 | 参数 | 类型 | 说明 |

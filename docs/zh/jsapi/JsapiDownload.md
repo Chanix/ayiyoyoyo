@@ -11,7 +11,7 @@ layout: doc
 - download 在 bridge 工作线程执行，不碰任何 GUI，线程安全。
 - progress() 只读一个加锁的字典，可在 download 阻塞期间被并发调用。
 - cancel() 设置取消标志，下载线程在下一轮读循环检查后中断。
-- 同一时刻只维护一份“当前下载进度”，不支持并发下载（第一版）。
+- 同一时刻只允许一个下载：并发调用 download 会立即返回 error='Another download is in progress.'。
 - 支持指定 Referer。
 - 文件名来源优先级：显式 file\_name > Content-Disposition > URL 路径。
 - overwrite=True（默认）时覆盖同名文件；overwrite=False 时自动加 (1)、(2) 后缀。
@@ -40,6 +40,7 @@ await __A.download.cancel();
 保存目录由 save\_dir 决定，为空时用当前工作目录。
 下载过程中先写临时文件，确定最终文件名后再原子重命名。
 overwrite=True（默认）时覆盖同名文件；overwrite=False 时自动加 (1)、(2) 后缀。
+同一时刻只允许一个下载，已有下载在进行时立即返回 error='Another download is in progress.'。
 :::
 
 | 参数 | 类型 | 说明 |

@@ -255,6 +255,7 @@ export default defineConfig({
                             {text: '开发流程', link: '/zh/workflow'},
                             {text: '调试方法', link: '/zh/debugging'},
                             {text: '打包分发', link: '/zh/packaging'},
+                            {text: '发布与升级', link: '/zh/appchip-update'},
                             {text: '进阶使用', link: '/zh/advanced'},
                             {text: '常见问题', link: '/zh/faq'},
                         ],

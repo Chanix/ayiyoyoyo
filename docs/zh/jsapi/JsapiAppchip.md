@@ -10,7 +10,7 @@ layout: doc
 本模块仅供 ayiyoyoyo 专用，如非必要请不要使用。
 :::
 
-## checkUpdate(appchip_id) <Badge type="tip" text="Since 26.12.12.2" /> {#checkUpdate}
+## checkUpdate(appchip_id) <Badge type="tip" text="Since 26.12.12.1" /> {#checkUpdate}
 
 检查指定小应用是否有新版本（只检查，不下载、不安装）。
 
@@ -172,18 +172,35 @@ await __A.appchip.getDirWebview('default');
 
 ## installFromUrl(url) <Badge type="tip" text="Since 26.11.11.1" /> {#installFromUrl}
 
-从指定网址下载 zip 并安装小应用。
+从指定网址安装小应用（覆盖安装）。链接可以是 zip 直链，也可以是更新清单 update.json。
+
+::: info 注意
+- 自动识别链接内容：下载到的内容是合法更新清单（含 version / url / sha256）时，
+  按清单流程处理——下载清单里 url 指向的 zip，校验 sha256（以及 size，若清单提供），
+  并核对包内 appchip.json 的 version 与清单一致；否则按 zip 直链安装。
+- 更新清单地址就是 appchip.json 的 \`update\_url\`：同一个链接既可用于首次安装，
+  也可用于「检查更新」。
+- 这是显式的安装动作：已安装时允许覆盖重装或装回旧版本（checkUpdate 才只升不降）。
+- 只替换程序目录，小应用的数据目录与 webview 数据目录保留；任何一步失败都不动现有程序目录。
+- GitHub 地址直连失败时会自动尝试加速节点重试。
+:::
 
 | 参数 | 类型 | 说明 |
 |:---|:---|:---|
-| url | string | zip 文件的下载地址。 |
+| url | string | zip 文件的下载地址，或 update.json（更新清单）的地址。 |
 
-| 返回值 | 说明 |
-|:---|:---|
-| object | 安装结果，包含 ok / id / msg。 |
+返回值：`object`
+
+| 字段 | 类型 | 说明 |
+|:---|:---|:---|
+| version | string \| null | 实际安装的版本（包内 appchip.json 的 version）。 |
+| previous | string \| null | 安装前已安装的版本；首次安装为 null。 |
 
 ```javascript
-const res = await __A.appchip.installFromUrl('https://example.com/myapp.zip');
+// zip 直链
+const r1 = await __A.appchip.installFromUrl('https://example.com/myapp-1.0.1.zip');
+// 更新清单链接（与 appchip.json 的 update_url 相同）：首次安装 / 重装 / 降级
+const r2 = await __A.appchip.installFromUrl('https://example.com/appchip/myapp/update.json');
 ```
 
 ## installFromZip(zip_file) <Badge type="tip" text="Since 26.11.11.1" /> {#installFromZip}
@@ -202,7 +219,7 @@ const res = await __A.appchip.installFromUrl('https://example.com/myapp.zip');
 const res = await __A.appchip.installFromZip('C:/downloads/myapp.zip');
 ```
 
-## installUpdate(appchip_id, expect_version) <Badge type="tip" text="Since 26.12.12.2" /> {#installUpdate}
+## installUpdate(appchip_id, expect_version) <Badge type="tip" text="Since 26.12.12.1" /> {#installUpdate}
 
 下载并安装指定小应用的新版本（覆盖程序目录，保留数据目录）。
 

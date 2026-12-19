@@ -21,7 +21,10 @@ layout: doc
 ::: info 注意
 - method 支持 GET/POST/PUT/DELETE/PATCH/HEAD 等，大小写不敏感。
 - body 为字符串时按 UTF-8 编码发送；未指定 Content-Type 时默认 text/plain。
-- 重定向由 urllib 默认跟随。
+- 重定向会跟随，但只允许 http/https，禁止 https 降级到 http；重定向目标同样做下面的地址校验。
+- 只允许访问公网地址：URL 解析到回环/内网/链路本地等非公网地址会被拒绝（防 SSRF）。
+- 响应体上限 8 MiB，超过返回 ok=false 并中止读取。
+- timeout 是整次请求（连接 + 等待 + 读取）的总时长上限。
 - 响应头键名统一转小写。
 - 响应 Content-Type 含 application/json 时，尝试解析到 json 字段。
 :::
@@ -32,7 +35,7 @@ layout: doc
 | url | string | 请求地址，仅支持 http/https。 |
 | headers | object | (可选) 请求头。键值会转成字符串。 |
 | body | string | (可选) 请求体文本。为 null 时不发送 body。 |
-| timeout | number | (可选) 连接与读取超时（秒），默认 30。 |
+| timeout | number | (可选) 整次请求的总超时（秒），默认 30。 |
 
 返回值：`object`
 

@@ -8,10 +8,14 @@ layout: doc
 
 本模块目的为快速平替 localStorage，实现简单的 KV 存储。
 
+::: info 注意
 - 本模块接口与 localStorage 一一对应，但为异步调用；
 - 不提供 storage 事件，多窗口并发写以最后写入者为准；
 - 数据存放于 appdata/data/<appchip\_id>/\_storage.json；
 - 为了确保数据的一致性，每次读写都会文件操作，大批量高频操作可能带来性能问题；
+- \`\_storage.json\` 损坏（非 JSON / 非对象）时不会当成空存储继续写：会先把原文件备份为
+  \`\_storage.json.corrupt.bak\`，并让本次调用报错；之后的调用从空存储继续（旧数据在备份文件里）。
+:::
 
 ## clear() <Badge type="tip" text="Since 26.12.12.1" /> {#clear}
 
@@ -90,13 +94,14 @@ await __A.storage.removeItem('theme');
 设置键值对。
 
 ::: info 注意
-value 会被 str() 转成字符串存储。存结构请先 JSON.stringify。
+value 会被转成字符串存储：字符串原样，\`null\` 存为 \`'null'\`，布尔存为 \`'true'\` / \`'false'\`，
+其余类型按 \`str()\` 转换。存结构请先 JSON.stringify。
 :::
 
 | 参数 | 类型 | 说明 |
 |:---|:---|:---|
 | key | string | 键。 |
-| value |  | 值，任意类型，按 str() 转换。 |
+| value |  | 值，任意类型，见上说明。 |
 
 ```javascript
 await __A.storage.setItem('theme', 'dark');

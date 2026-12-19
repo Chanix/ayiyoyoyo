@@ -17,8 +17,11 @@ layout: doc
 基座会先建一个兜底托盘（显示主窗口 / 退出），所以不调 create() 也能关窗
 到托盘；调了 create() 就复用同一个托盘，换成自己的图标和菜单。
 
-当前仅 Windows 后端可用；其他平台 isAvailable 返回 False，各方法返回
-“不支持”。接口按全功能固定，后端可替换。
+后端：Windows 用 pystray；Linux 用 StatusNotifierItem（org.kde.StatusNotifierItem）
++ DBusMenu（com.canonical.dbusmenu），纯 D-Bus 实现，不依赖 X11/AppIndicator typelib，
+X11 与 Wayland 会话都可用（deepin 23、KDE、带 AppIndicator 扩展的 Ubuntu GNOME 等）。
+两者都不满足（如 macOS、或 Linux 上没有 StatusNotifier 宿主）时 isAvailable 返回 False，
+各方法返回“不支持”。接口按全功能固定，后端可替换。
 
 事件回传有三种方式，优先级从高到低：
 1. 菜单项写 \`action: 'show'|'hide'|'quit'|'reload'\` —— 基座直接在 Python 侧执行，

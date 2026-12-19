@@ -218,12 +218,25 @@ await __A.mainwin.restore();
 
 设置窗口是否置顶。
 
+::: info 注意
+同步生效并返回结果（平台层已做线程安全处理：WinForms 跨线程时 Invoke 到 UI 线程，GTK 走 idle\_add），
+不再用后台线程 fire-and-forget，连续调用顺序与返回值都可靠。
+:::
+
 | 参数 | 类型 | 说明 |
 |:---|:---|:---|
 | on_top | boolean | 是否置顶，默认 true。 |
 
+返回值：`object`
+
+| 字段 | 类型 | 说明 |
+|:---|:---|:---|
+| ok | boolean | 是否成功 |
+| msg | string | 失败原因，成功时为空串 |
+
 ```javascript
-await __A.mainwin.setOnTop(true);
+const r = await __A.mainwin.setOnTop(true);
+if (!r.ok) console.warn(r.msg);
 ```
 
 ## setTitle(title) <Badge type="tip" text="Since 26.11.11.1" /> {#setTitle}
