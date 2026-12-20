@@ -1,7 +1,7 @@
 # ayiyoyoyo JS API 参考
 
 > 由 tools/make_jsapi_doc.py 从 jsapi_impl 的 docstring 自动生成，请勿手工编辑；如需修改内容请改 docstring。
-> 基座版本 26.12.14
+> 基座版本 26.12.20
 > 模块 19 ｜ 方法 155
 
 所有接口均为异步：`await __A.<模块>.<方法>(...)`，返回 Promise。参数标注 `=` 者为可选；返回值以 `{字段(类型)}` 表示。
