@@ -1,8 +1,8 @@
 # ayiyoyoyo JS API 参考
 
 > 由 tools/make_jsapi_doc.py 从 jsapi_impl 的 docstring 自动生成，请勿手工编辑；如需修改内容请改 docstring。
-> 基座版本 26.12.20
-> 模块 19 ｜ 方法 155
+> 基座版本 26.12.26
+> 模块 19 ｜ 方法 156
 
 所有接口均为异步：`await __A.<模块>.<方法>(...)`，返回 Promise。参数标注 `=` 者为可选；返回值以 `{字段(类型)}` 表示。
 
@@ -117,6 +117,24 @@ await __A.appchip.getDirData('default');
 ```javascript
 await __A.appchip.getDirWebview();
 await __A.appchip.getDirWebview('default');
+```
+
+### inspectWebsite(url) -> object
+
+探测远程网站的标题、描述与图标候选（只读，不写文件）。
+
+只抓取静态 HTML/图标，不执行页面 JS；请求与重定向会经过公网地址校验，
+限制超时与响应大小。探测失败不会抛异常，返回值里 ok 为 false；调用方
+仍可用 suggested_name 与 suggested_id 继续创建
+
+- 参数：`url`（string）要探测的网站地址，必须以 http:// 或 https:// 开头
+- 返回：`object` {site_name、icons、suggested_name、suggested_id、warnings、msg；icons 每项包含 url、source、sizes、preview_png（64px PNG 的 data URL）}
+
+```javascript
+const info = await __A.appchip.inspectWebsite('https://example.com');
+if (info.ok) {
+    console.log(info.suggested_name, info.icons[0]?.url);
+}
 ```
 
 ### installFromUrl(url) -> object

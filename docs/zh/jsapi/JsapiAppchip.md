@@ -170,6 +170,32 @@ await __A.appchip.getDirWebview();
 await __A.appchip.getDirWebview('default');
 ```
 
+## inspectWebsite(url) <Badge type="tip" text="Since 26.12.26.1" /> {#inspectWebsite}
+
+探测远程网站的标题、描述与图标候选（只读，不写文件）。
+
+只抓取静态 HTML/图标，不执行页面 JS；请求与重定向会经过公网地址校验，
+限制超时与响应大小。探测失败不会抛异常，返回值里 ok 为 false；调用方
+仍可用 suggested\_name 与 suggested\_id 继续创建。
+
+| 参数 | 类型 | 说明 |
+|:---|:---|:---|
+| url | string | 要探测的网站地址，必须以 http:// 或 https:// 开头。 |
+
+返回值：`object`
+
+| 字段 | 类型 | 说明 |
+|:---|:---|:---|
+|  |  | site_name、icons、suggested_name、suggested_id、warnings、msg； |
+|  |  | icons 每项包含 url、source、sizes、preview_png（64px PNG 的 data URL）。 |
+
+```javascript
+const info = await __A.appchip.inspectWebsite('https://example.com');
+if (info.ok) {
+    console.log(info.suggested_name, info.icons[0]?.url);
+}
+```
+
 ## installFromUrl(url) <Badge type="tip" text="Since 26.11.11.1" /> {#installFromUrl}
 
 从指定网址安装小应用（覆盖安装）。链接可以是 zip 直链，也可以是更新清单 update.json。
