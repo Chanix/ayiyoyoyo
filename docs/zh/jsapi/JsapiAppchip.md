@@ -392,6 +392,23 @@ const result = await __A.appchip.runWait('default');
 console.log(result.retcode, result.stdout, result.stderr);
 ```
 
+## setTags(appchip_id, tags) <Badge type="tip" text="Since 26.12.27" /> {#setTags}
+
+设置小应用的标签并写回 appchip.json。
+
+| 参数 | 类型 | 说明 |
+|:---|:---|:---|
+| appchip_id | string | 小应用标识 |
+| tags | array | 标签列表；自动去空格、去重；最多 8 个，每个不超过 12 个字 |
+
+| 返回值 | 说明 |
+|:---|:---|
+| object | 设置结果，包含 ok / id / tags / msg |
+
+```javascript
+await __A.appchip.setTags('myapp', ['AI', '阅读']);
+```
+
 ## uninstall(appchip_id, purge) <Badge type="tip" text="Since 26.11.11.1" /> {#uninstall}
 
 卸载指定小应用。

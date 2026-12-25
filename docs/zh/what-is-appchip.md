@@ -40,6 +40,7 @@ layout: doc
 | `name`                              | string | $id              | 小应用名称                                              | 26.11.11.1 |
 | `version`                           | string | "0.0.0.1"        | 版本号                                                  | 26.11.11.1 |
 | `description`                       | string | ""               | 小应用描述                                              | 26.11.11.1 |
+| `tags`                              | array  | []               | 标签列表（最多 8 个，每个不超过 12 个字）；管理器按标签分类筛选 | 26.12.27   |
 | `author`                            | string | ""               | 作者                                                    | 26.11.11.1 |
 | `update_url`                        | string | null             | 更新源地址（update.json），右键菜单出现「检查更新」     | 26.12.12.2 |
 | `url`                               | string | "/"              | 入口地址                                                | 26.11.11.1 |
