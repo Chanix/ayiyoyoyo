@@ -1,0 +1,110 @@
+---
+layout: doc
+---
+
+# 開發流程 {#workflow}
+
+本篇介紹小應用從創建到分發的完整開發流程。
+
+## 總覽
+
+```
+创建 → 编写 → 调试 → 打包 → 分发
+```
+
+## 1. 建立小應用
+
+建議使用 **DevKit** 來建立。DevKit 是開發者工具套件，會自動產生：
+
+- 唯一的小應用識別碼 (appchip id)
+- `appchip.json` 設定檔
+- 基本的目錄結構
+- 空的事件處理檔案
+
+開啟 DevKit，選擇「包裝遠端網站」或「包裝本地網站」，依照提示填寫資訊即可。
+
+- **包裝遠端網站**：貼上網址後會自動偵測站點名稱、描述與圖示候選；可以修改名稱、appchip id，切換候選圖示或上傳本地圖示，若未找到圖示則使用文字占位；確認後即可建立並自動啟動。
+- **包裝本地網站 / 從空白開始**：沿用目錄選擇或空白骨架流程。
+- DevKit 是唯一建立入口（管理員 `＋ 添加` → `新建小应用…`）；管理員負責展示、開啟、安裝、更新和編輯標籤。
+
+詳見[快速開始](/zh-hant/getting-started)。
+
+## 2. 撰寫程式碼
+
+小應用的內容都放在 `webroot/` 目錄下。你可以：
+
+- 寫原生 HTML / CSS / JavaScript
+- 使用 Vue / React 等框架，構建後把產物放入 `webroot/`
+- 直接包裝已有的網站
+
+入口由 `appchip.json` 的 `url` 欄位決定。支援四種運行模式，詳見[運行模式](/zh-hant/run-modes)。
+
+## 3. 呼叫擴展
+
+在頁面 JS 裡，透過 `__A` 呼叫基座提供的擴展能力：
+
+```javascript
+// 调用 Python
+const r = await __A.python.exec('__result__ = 1 + 1');
+console.log(r.result);
+
+// 读写剪贴板
+const text = await __A.clipboard.getText();
+await __A.clipboard.setText('Hello');
+```
+
+所有擴展方法都是非同步的，需要 `await`。
+
+詳見[JS 擴展與 API](/zh-hant/jsapi)
+
+## 4. 處理事件
+
+小應用可以回應視窗事件。命名規則：`js/mainwin_on_<事件名>.js`
+
+例如，頁面載入完成時執行：
+
+```javascript
+// js/mainwin_on_loaded.js
+console.log('mainwin_on_loaded');
+```
+
+這些腳本在事件觸發時由框架注入頁面執行，可以存取 `window`，直接操作 DOM。
+
+支援的事件見[什麼是小應用](/zh-hant/what-is-appchip#js)。
+
+## 5. 除錯
+
+使用 **ayiyoyoyoKit** 啟動（Windows 為 `bin/ayiyoyoyoKit.exe`，Linux/macOS 為 `bin/ayiyoyoyoKit.bin`，不要使用正式入口），會進入除錯模式：
+
+- 自動開啟瀏覽器開發工具 (DevTools)
+- 開啟一個終端視窗，顯示執行日誌、錯誤訊息
+
+調試方式與前端程式設計師開發 Web 應用程式完全一致：
+
+- **查看日誌**：在終端視窗中檢視
+- **開啟 DevTools**：啟動時自動開啟；也可以在小應用程式頁面上右鍵，選擇「檢查」
+- **刷新頁面**：在頁面上右鍵，選「刷新」
+- **重新啟動小應用程式**：如果修改了 `appchip.json`，或者做了大面積程式碼改動，需要關閉視窗並重新啟動
+
+## 6. 打包
+
+使用 DevKit 的「打包小應用程式」功能，將 `appchips/<id>/` 打包成 zip。
+
+產品檔案名稱固定為 `<appchip-id>.zip`。
+
+詳見[打包與分發](/zh-hant/packaging)。
+
+## 7. 分發
+
+將 zip 分發出去，使用者透過兩種方式安裝：
+
+- **從檔案安裝**：使用者選擇本地 zip
+- **從連結安裝**：使用者貼上 `update.json`（更新清單）地址或 zip 直鏈
+
+如果已設定 `update_url`，同一個連結還可用於後續在管理員右鍵選單「檢查更新」升級（替換程式檔案，保留應用程式資料），詳見[發佈與升級](/zh-hant/appchip-update)。
+
+## 8. 標籤與分類
+
+在管理員右鍵小應用 →「屬性」可以編輯標籤（最多 8 個，每個不超過 12 個字），儲存後寫回 `appchip.json`。長期分發的標籤請直接寫入小應用程式碼源的 `appchip.json` 的 `tags` 欄位，避免升級時被覆蓋。
+
+

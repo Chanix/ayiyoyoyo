@@ -14,6 +14,9 @@ export default {
     trust: ['MIT 开源', 'Windows / macOS / Linux', '绿色便携', '19 组本地 JSAPI'],
     preview: {
       title: '小应用管理器',
+      search: '搜索小应用…',
+      add: '＋ 添加',
+      footer: '本地数据 · 绿色便携',
       status: 'v26.12.27 · 13 个官方小应用',
       categories: ['全部 13', '固定 2', 'AI 1', '阅读 3', '影音 2', '工具 5'],
       apps: [

@@ -1,7 +1,29 @@
 <script setup>
-import copy from '../copy/zh.js'
+import {computed} from 'vue'
+import zh from '../copy/zh.js'
+import zhHant from '../copy/zh-hant.js'
+import en from '../copy/en.js'
+import ja from '../copy/ja.js'
+import ko from '../copy/ko.js'
+import de from '../copy/de.js'
+import fr from '../copy/fr.js'
+import ru from '../copy/ru.js'
 
-const c = copy
+const props = defineProps({
+  lang: {type: String, default: 'zh'},
+})
+
+const copies = {
+  zh,
+  'zh-hant': zhHant,
+  en,
+  ja,
+  ko,
+  de,
+  fr,
+  ru,
+}
+const c = computed(() => copies[props.lang] || copies.zh)
 const ext = href => /^https?:\/\//.test(href || '')
 const extAttrs = href => (ext(href) ? {target: '_blank', rel: 'noopener noreferrer'} : {})
 </script>
@@ -39,7 +61,7 @@ const extAttrs = href => (ext(href) ? {target: '_blank', rel: 'noopener noreferr
                 <span class="pv-brand">ayiyoyoyo</span>
                 <span class="pv-search">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-                  搜索小应用…
+                  {{ c.hero.preview.search }}
                 </span>
                 <span class="pv-ic">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 4v16"/><path d="m4 8 4-4 4 4"/><path d="M16 20V4"/><path d="m12 16 4 4 4-4"/></svg>
@@ -47,7 +69,7 @@ const extAttrs = href => (ext(href) ? {target: '_blank', rel: 'noopener noreferr
                 <span class="pv-ic">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11A8 8 0 0 0 6.3 6.3L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 13.7 4.7L20 16"/><path d="M20 20v-4h-4"/></svg>
                 </span>
-                <span class="pv-add">＋ 添加</span>
+                <span class="pv-add">{{ c.hero.preview.add }}</span>
               </div>
               <div class="pv-cats">
                 <span v-for="(cat, i) in c.hero.preview.categories" :key="cat" class="pv-cat" :class="{on: i === 0}">
@@ -61,7 +83,7 @@ const extAttrs = href => (ext(href) ? {target: '_blank', rel: 'noopener noreferr
                 </span>
               </div>
               <div class="pv-status">
-                <span>本地数据 · 绿色便携</span>
+                <span>{{ c.hero.preview.footer }}</span>
                 <span>{{ c.hero.preview.status }}</span>
               </div>
             </div>

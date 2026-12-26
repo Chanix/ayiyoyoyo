@@ -1,0 +1,63 @@
+---
+layout: doc
+title: "Sélection et comparaison : Pake vs ayiyoyoyo"
+description: "ayiyoyoyo et Pake / PakePlus / Nativefier / WebCatalog : quelle est la différence, et quand choisir l’un ou l’autre ?"
+---
+
+# Choix et comparaison {#compare}
+
+ayiyoyoyo n’est pas un « Pake plus petit ». Les problèmes qu’ils résolvent se chevauchent, mais leur orientation est différente :
+
+- **Pake / PakePlus / Nativefier** : compiler une page web en un environnement de bureau indépendant ; l’accent est mis sur la packaging rapide et la petite taille.
+- **ayiyoyoyo** : base pour petites applications locales ; outre le packaging de pages web, elle permet aux petites applications d’accéder à des fichiers locaux, à Python, à SQLite, et propose des fonctionnalités d’installation, de mise à jour, de rollback, de création via DevKit ainsi que des canaux de création par IA (en développement).
+
+Lorsqu’il suffit d’une petite coque web minimale, Pake / PakePlus sont souvent plus adaptés ; lorsqu’on a besoin de capacités locales ou de gestion à long terme de petites applications, ayiyoyoyo est plus approprié.
+
+## Jugement rapide
+
+| Vos besoins | Choix le plus adapté |
+|---|---|
+| Besoin uniquement d’une coque web minimale, recherche de petite taille | Pake / PakePlus |
+| Besoin d’un bureau web avec plusieurs comptes et espaces | WebCatalog, etc. |
+| Besoin d’accès à des fichiers locaux, Python, SQLite | **ayiyoyoyo** |
+| Nécessite l’installation, la mise à jour et le rollback de mini- applications | **ayiyoyoyo** |
+| Vouloir transformer des pages web ou des outils IA en applications de bureau gérées | **ayiyoyoyo** |
+| Le système est très ancien (par exemple macOS 12 Intel) ou nécessite une version verte hors ligne et portable | **ayiyoyoyo** (testé dans la liste des fonctionnalités) |
+
+## Différence fondamentale
+
+| Dimensions | Outils de packaging de type Pake | ayiyoyoyo |
+|---|---|---|
+| Positionnement | Wrapper web à compilation | Lancement local des mini- applications + gestionnaire de plateforme |
+| Produit créé | Une application de bureau indépendante | Base + mini-application installable (appchip) |
+| Capacités locales | Principalement coquille WebView et options navigateur | JSAPI directe vers Python, fichiers, SQLite, processus, clavier, barre des tâches, raccourcis rapides, etc. |
+| Installation et mise à jour | Reconstruction/remplacement de l'application | Installation dans le gestionnaire, vérification des mises à jour, rollback, conservation des données |
+| Méthode de création | Commande linéaire / configuration bureau | Emballage intelligent DevKit ; canal de création par IA (en développement) |
+| Mode d'exécution | Principalement via URL distante | Serveur distant / serveur local / fichiers / HTML intégré |
+| Nature du projet | CLI de Pake est open source sous GPL-3.0, version bureau payante ; PakePlus est open source sous MIT | Open source sous MIT, plateforme gratuite ; services optionnels comme livraison d'applications indépendantes |
+| Scénarios adaptés | Un seul point d'accès web léger suffit | Outils miniatures nécessitant une logique locale, des données, la gestion des mises à jour ou la génération par IA |
+
+> Les fonctionnalités et tarifs de Pake / PakePlus / WebCatalog peuvent varier ; se référer aux sites officiels respectifs et aux dépôts pour plus de précisions.
+
+## Relation avec d'autres solutions
+
+- **Nativefier** : outil classique de conversion web vers bureau, dépôt archivé ; si vous avez besoin d'une alternative en maintenance, Pake ou ayiyoyoyo peuvent être envisagés.
+- **WebCatalog** : station de travail orientée multi-comptes et multi-espace, avec client bureau sous abonnement ; s'il faut des capacités Python/fichiers locales, il ne les couvre pas.
+- **Electron / Tauri** : ce sont des frameworks de développement, pas des produits terminaux. ayiyoyoyo utilise la WebView du système ; Electron intègre Chromium, Tauri utilise la WebView du système + Rust. Le choix du framework et le choix de la plateforme pour les mini-applications ne sont pas la même question.
+- **Mode PWA / application de Chrome / Edge** : gratuit, sans installation, adapté à un point d'accès purement web ; mais il ne permet pas d'écrire ou lire des fichiers locaux, d'exécuter Python ou de gérer centralement les mises à jour des mini-applications.
+
+## Quand choisir ayiyoyoyo
+
+- Les outils miniatures nécessitent d'écrire ou lire des fichiers locaux, SQLite, CSV ou d'appeler Python/PyPI ;
+- Il faut intégrer plusieurs mini-applications dans un gestionnaire capable de les installer, mettre à jour, rétrograder et conserver les données ;
+- Utiliser le DevKit pour créer rapidement des mini-applications depuis un URL, ou permettre à l’IA de les créer directement à l’avenir ;
+- Besoin d’une version verte et portable, compatible avec les anciens systèmes ou utilisable hors ligne sur le réseau interne (dans la plage des systèmes/architecture prises en charge).
+
+## Quand ne pas choisir ayiyoyoyo
+
+- Un seul shell de bureau web aussi petit que possible ;
+- Besoin de capacités SaaS telles que un bureau multi-comptes, espace d’équipe, synchronisation cloud, etc. ;
+- Besoin d’un support officiel pour ARM64, d’une signature de code officielle ou d’un pack d’installation en un clic (actuellement encore en planification/version ultérieure).
+
+Références : [Qu’est-ce que ayiyoyoyo](/fr/what-is-ayiyoyoyo) · [Démarrage rapide](/fr/getting-started) · [Canal de création par l’IA (en développement)](/fr/ai-create)
+
