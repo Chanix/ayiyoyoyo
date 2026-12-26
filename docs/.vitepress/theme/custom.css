@@ -119,3 +119,32 @@
 .avatar-img {
     border-radius: 10px !important;
 }
+
+/* 首页 landing 使用整宽布局，去掉 VitePress 默认文档页内边距 */
+.VPPage:has(.home-zh) {
+    padding: 0 !important;
+    max-width: none !important;
+}
+
+.VPPage:has(.home-zh) .vp-doc {
+    padding: 0 !important;
+    max-width: none !important;
+}
+
+/* 首页不显示文档页的“菜单 / 回到顶部”条、侧边栏和侧边栏留白 */
+body:has(.home-zh) .VPLocalNav,
+body:has(.home-zh) .VPSidebar {
+    display: none !important;
+}
+
+body:has(.home-zh) .VPContent.has-sidebar {
+    padding-left: 0 !important;
+}
+
+body:has(.home-zh) .VPFooter.has-sidebar {
+    padding-left: 0 !important;
+}
+
+body:has(.home-zh) .VPNavBarTitle.has-sidebar .title {
+    border-bottom: none;
+}

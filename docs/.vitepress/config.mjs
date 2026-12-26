@@ -5,8 +5,8 @@ const SITE_URL = 'https://ayiyoyoyo.pages.dev'
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
-    title: "ayiyoyoyo",
-    description: 'Package Web/Vue/React/HTML projects into Desktop Apps in minutes, 打包网页/Vue/React/HTML 项目为桌面应用只需几分钟',
+    title: 'ayiyoyoyo',
+    description: 'ayiyoyoyo 是本地小应用基座：把网页和 AI 小工具变成能读文件、跑 Python、连 SQLite，可安装可升级的桌面小应用。',
 
     // vite: {
     //     server: {
@@ -27,8 +27,7 @@ export default defineConfig({
     },
 
     head: [
-        ['link', {rel: 'icon', href: '/icon.svg'}],
-        ['link', {rel: 'canonical', href: SITE_URL}],
+        ['link', {rel: 'icon', href: '/ayiyoyoyo.svg'}],
 
 
         // Open Graph
@@ -89,7 +88,7 @@ export default defineConfig({
                 name: 'ayiyoyoyo',
                 url: SITE_URL,
                 description:
-                    'Package HTML/Web/Vue/React projects into Desktop Apps in minutes. Open source free packaging tool.',
+                    'ayiyoyoyo 是本地小应用基座：把网页和 AI 小工具变成能读文件、跑 Python、连 SQLite，可安装可升级的桌面小应用。',
                 applicationCategory: 'DeveloperApplication',
                 operatingSystem: 'Windows, macOS, Linux',
                 offers: {
@@ -107,7 +106,7 @@ export default defineConfig({
                     name: 'ayiyoyoyo',
                     logo: {
                         '@type': 'ImageObject',
-                        url: 'https://ayiyoyoyo.pages.dev/app.svg',
+                        url: 'https://ayiyoyoyo.pages.dev/ayiyoyoyo.svg',
                     },
                 },
             }),
@@ -121,12 +120,10 @@ export default defineConfig({
             .replace(/index\.md$/, '')
             .replace(/\.md$/, '.html')
         const title =
-            pageData.frontmatter.title || (isZh ? 'PakePlus' : 'PakePlus')
+            pageData.frontmatter.title || 'ayiyoyoyo — 本地小应用基座'
         const description =
             pageData.frontmatter.description ||
-            (isZh
-                ? '打包HTML/网页/Vue/React项目为桌面应用只需几分钟，官方开源免费打包工具'
-                : 'Package HTML/Web/Vue/React projects into Desktop Apps in minutes, open source free packaging tool')
+            'ayiyoyoyo 是本地小应用基座：把网页和 AI 小工具变成能读文件、跑 Python、连 SQLite，可安装可升级的桌面小应用。'
         pageData.frontmatter.head = [
             ...(pageData.frontmatter.head || []),
             ['link', {rel: 'canonical', href: canonicalUrl}],
@@ -210,7 +207,10 @@ export default defineConfig({
                 skipToContentLabel: '跳转到内容',
 
                 nav: [
-                    {text: '回首页', link: '/zh/'},
+                    {text: '首页', link: '/zh/'},
+                    {text: '下载', link: 'https://github.com/Chanix/ayiyoyoyo-release/releases/latest'},
+                    {text: '文档', link: '/zh/getting-started'},
+                    {text: '小应用', link: '/zh/what-is-appchip'},
                 ],
 
                 docFooter: {
@@ -352,7 +352,7 @@ export default defineConfig({
                     },
                 ],
                 socialLinks: [
-                    {icon: 'github', link: 'https://Chanix.github.io/'}
+                    {icon: 'github', link: 'https://github.com/Chanix/ayiyoyoyo'}
                 ]
             },
         }
