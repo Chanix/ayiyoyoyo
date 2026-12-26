@@ -58,23 +58,13 @@ Beschreibung der Felder:
 | `win_resizable`                     | bool   | true             | Fenster können angepasst werden                                          | 26.11.11.1 |
 | `win_fullscreen`                    | bool   | false            | Vollbildstart                                                | 26.11.11.1 |
 | `win_close_to_tray`                 | bool   | false            | Beim Schließen des Fensters in den Tray verstecken (erfordert `__A.tray`)                   | 26.12.12.1 |
-| `win_transparent`                   | bool   | false            | Transparentes Fenster (Hintergrund transparent, muss vom Seitenlayout selbst eingestellt werden)            | 26.12.12.1 |
 | `win_frameless`                     | bool   | false            | Fenster ohne Rahmen (keine Titelleiste und Rahmen, Ziehen/Schließen muss vom Seitenlayout selbst verarbeitet werden) | 26.12.12.1 |
-| `win_easy_drag`                     | bool   | false            | Fenster auf ganzer Seite ziehen (verwendet zusammen mit `win_frameless`)             | 26.12.12.1 |
 | `win_url_timeout`                   | number | 30               | Zeit in Sekunden, bis die Remote-Seite auf Wartestellung wartet; 0: Direkter Navigationsschritt deaktivieren                  | 26.12.12.1 |
-| `wv_open_external_links_in_browser` | bool   | true             | Öffnen Sie den externen Link mit dem Browser                                    | 26.11.11.1 |
-| `wv_allow_downloads`                | bool   | true             | Download erlauben                                                | 26.11.11.1 |
-| `wv_allow_file_urls`                | bool   | true             | Dateilinks erlauben                                            | 26.11.11.1 |
-| `wv_open_devtools_in_debug`         | bool   | true             | Debug-Fenster automatisch im Debug-Modus öffnen                              | 26.11.11.1 |
-| `wv_remote_debugging_port`          | int    | null             | Remote-Debugging-Port                                            | 26.11.11.1 |
-| `wv_drag_region_direct_target_only` | bool   | false            | Ziehen und Platzieren für Bereichsabgleich                                        | 26.11.11.1 |
 | `wv_webview2_runtime_path`          | string | null             | Webview2-Komponentenpfad                                       | 26.11.11.1 |
 | `port`                              | int    | 0                | Portnummer, die von lokalen Diensten verwendet wird                                    | 26.11.11.1 |
 | `ssl`                               | bool   | false            | lokale Dienste nutzen SSL                                        | 26.11.11.1 |
 | `user_agent`                        | string | Systemstandard         | Benennen Sie UserAgent                                          | 26.11.11.1 |
-| `private_mode`                      | bool   | false            | Tour-Modus: Browserdaten wie lokale Speicherung werden nicht gespeichert                    | 26.11.11.1 |
 | `proxy_server`                      | string | null             | Proxy-Server-Adresse, nur für Windows gültig                         | 26.11.11.1 |
-| `text_select`                       | bool   | true             | Zulassen der ausgewählten Sechzeichen                                        | 26.11.11.1 |
 | `dataless`                          | bool   | false            | Keine Datendatei wird erstellt; Eigenschaften wie Fensterposition werden nicht auf dem Festplatten gespeichert                    | 26.12.12.2 |
 
 ::: danger Hinweis

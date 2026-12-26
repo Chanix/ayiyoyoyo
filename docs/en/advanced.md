@@ -46,5 +46,5 @@ Please use these capabilities only on mini-apps/sites you trust and comply with 
 - [Runtime Mode](/en/run-modes): remote / local server / file / inline HTML
 - [Development Process](/en/workflow): from creation to distribution
 - [JS Extensions and APIs](/en/jsapi): 19 sets of JSAPI references
-- [Debugging Methods](/en/debugging): logs, DevTools, remote debugging
+- [Debugging Methods](/en/debugging): logs, DevTools
 

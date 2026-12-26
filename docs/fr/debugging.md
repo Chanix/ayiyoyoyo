@@ -37,28 +37,6 @@ DevTools est l'outil principal pour le débogage du code front-end, identique au
 
 Pour plus de conseils, veuillez consulter la [documentation de Chrome DevTools](https://developer.chrome.com/docs/devtools?hl=zh-cn).
 
-## Débogage à distance
-
-Dans `appchip.json`, configurez `wv_remote_debugging_port` pour ouvrir un port de débogage distant :
-
-```json
-{
-  "wv_remote_debugging_port": 9222
-}
-```
-
-Ce champ est applicable à **les deux types d'exe** (le code ne fait pas de distinction entre mode de débogage et mode normal), après spécification du port, les méthodes de débogage sont identiques à celles utilisées pour le débogage des applications Web ordinaires.
-
-::: warning La version professionnelle n'a pas besoin de conserver ce champ.
-`ayiyoyoyoKit.exe` et `ayiyoyoyo.exe` utilisent le même ensemble de code, tous deux ouvrent le port de débogage de WebView2.
-Après avoir terminé le débogage, n'oubliez pas de supprimer ce champ ; sinon, cela équivaut à donner à un programme externe un accès pour prendre le contrôle de la page.
-:::
-
-Cette fonctionnalité convient à :
-
-- l'écriture de tests automatisés (Playwright, Selenium)
-- le connexion et le débogage avec des outils externes
-
 ## la mise à jour et la redémarrage
 
 - **Mettre à jour la page** : clic droit sur la page, sélectionner « Mettre à jour »

@@ -46,5 +46,5 @@ Web 的拖曳、捲動、特殊點擊可以用 JS 控制即可（`dragstart` / `
 - [運行模式](/zh-hant/run-modes)：遠端 / 本地伺服器 / 檔案 / 內嵌 HTML
 - [開發流程](/zh-hant/workflow)：從建立到分發
 - [JS 擴充與 API](/zh-hant/jsapi)：19 組 JSAPI 參考
-- [調試方法](/zh-hant/debugging)：日誌、DevTools、遠端調試
+- [調試方法](/zh-hant/debugging)：日誌、DevTools
 

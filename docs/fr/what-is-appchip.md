@@ -58,23 +58,13 @@ Description des champs :
 | `win_resizable`                     | bool   | true             | Fenêtre réglable en taille                                          | 26.11.11.1 |
 | `win_fullscreen`                    | bool   | false            | Démarrer en plein écran                                                | 26.11.11.1 |
 | `win_close_to_tray`                 | bool   | false            | Masquer la fenêtre dans le menu de démarrage à la fermeture (requiert `__A.tray`)                   | 26.12.12.1 |
-| `win_transparent`                   | bool   | false            | Fenêtre transparente (arrière-plan transparent, requiert que la page configure elle-même un arrière-plan transparent)            | 26.12.12.1 |
 | `win_frameless`                     | bool   | false            | Fenêtre sans bordure (sans barre de titre et sans bordure, déplacement/fermeture à gérer par la page) | 26.12.12.1 |
-| `win_easy_drag`                     | bool   | false            | Fenêtre pouvant être déplacée sur toute la page (à utiliser avec `win_frameless`)             | 26.12.12.1 |
 | `win_url_timeout`                   | number | 30               | Nombre de secondes d'attente de la page de site distant, 0 : navigation directe désactivée                  | 26.12.12.1 |
-| `wv_open_external_links_in_browser` | bool   | true             | Ouvrir un lien externe via le navigateur                                    | 26.11.11.1 |
-| `wv_allow_downloads`                | bool   | true             | Autoriser le téléchargement                                                | 26.11.11.1 |
-| `wv_allow_file_urls`                | bool   | true             | Autoriser les liens de fichiers                                            | 26.11.11.1 |
-| `wv_open_devtools_in_debug`         | bool   | true             | Ouvrir la fenêtre de débogage automatiquement en mode débogage                              | 26.11.11.1 |
-| `wv_remote_debugging_port`          | int    | null             | Port de débogage distant                                            | 26.11.11.1 |
-| `wv_drag_region_direct_target_only` | bool   | false            | Mode de correspondance de zone par glissement                                        | 26.11.11.1 |
 | `wv_webview2_runtime_path`          | string | null             | Chemin du composant webview2                                       | 26.11.11.1 |
 | `port`                              | int    | 0                | Numéro de port utilisé par le service local                                    | 26.11.11.1 |
 | `ssl`                               | bool   | false            | Le service local utilise SSL                                        | 26.11.11.1 |
 | `user_agent`                        | string | Par défaut du système         | Spécifier UserAgent                                          | 26.11.11.1 |
-| `private_mode`                      | bool   | false            | Mode visiteur : pas de stockage local ni autres données du navigateur conservées                    | 26.11.11.1 |
 | `proxy_server`                      | string | null             | Adresse du serveur proxy, valable uniquement sur Windows                         | 26.11.11.1 |
-| `text_select`                       | bool   | true             | Autorise les caractères de la page sélectionnée                                        | 26.11.11.1 |
 | `dataless`                          | bool   | false            | Ne crée pas de répertoire de données ; les attributs tels que la position de la fenêtre ne sont pas enregistrés sur le disque                    | 26.12.12.2 |
 
 ::: danger Remarque

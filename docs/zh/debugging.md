@@ -37,28 +37,6 @@ DevTools 是调试前端代码的主要工具，和 Chrome 的开发者工具一
 
 更多技巧请参阅 [Chrome DevTools 文档](https://developer.chrome.com/docs/devtools?hl=zh-cn)。
 
-## 远程调试
-
-在 `appchip.json` 里设置 `wv_remote_debugging_port`，可以开放一个远程调试端口：
-
-```json
-{
-  "wv_remote_debugging_port": 9222
-}
-```
-
-该字段**两种 exe 都会生效**（代码里没有按调试模式做判断），指定端口后调试方法和调试普通 Web 应用完全一致。
-
-::: warning 生产版不要留这个字段
-`ayiyoyoyoKit.exe` 与 `ayiyoyoyo.exe` 用的是同一套代码，都会把 WebView2 的调试端口打开。
-调试完记得把这个字段删掉，否则等于给了外部程序一个接管页面的入口。
-:::
-
-这个功能适合：
-
-- 编写自动化测试（Playwright、Selenium）
-- 用外部工具连接调试
-
 ## 刷新与重启
 
 - **刷新页面**：在页面上右键，选「刷新」

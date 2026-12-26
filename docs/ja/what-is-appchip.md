@@ -58,23 +58,13 @@ layout: doc
 | `win_resizable`                     | bool   | true             | ウィンドウはサイズ調整可能                                          | 26.11.11.1 |
 | `win_fullscreen`                    | bool   | false            | フルスクリーン起動                                                | 26.11.11.1 |
 | `win_close_to_tray`                 | bool   | false            | ウィンドウ閉じるとトレイに隠れる（`__A.tray`が必要）                   | 26.12.12.1 |
-| `win_transparent`                   | bool   | false            | ウィンドウ透明（背景透明、ページ側で透明背景を設定する必要あり）            | 26.12.12.1 |
 | `win_frameless`                     | bool   | false            | ウィンドウに枠なし（タイトルバーと枠なし、ドラッグ/閉じるはページ側で処理する必要あり） | 26.12.12.1 |
-| `win_easy_drag`                     | bool   | false            | ページ全体をドラッグ可能なウィンドウ（`win_frameless`と併用）             | 26.12.12.1 |
 | `win_url_timeout`                   | number | 30               | リモートサイト待機ページのタイムアウト秒数、0は直接ナビゲートを停止                  | 26.12.12.1 |
-| `wv_open_external_links_in_browser` | bool   | true             | ブラウザで外部リンクを開く                                    | 26.11.11.1 |
-| `wv_allow_downloads`                | bool   | true             | ダウンロードを許可                                                | 26.11.11.1 |
-| `wv_allow_file_urls`                | bool   | true             | ファイルリンクを許可                                            | 26.11.11.1 |
-| `wv_open_devtools_in_debug`         | bool   | true             | デバッグモードではデバッグウィンドウを自動開く                              | 26.11.11.1 |
-| `wv_remote_debugging_port`          | int    | null             | リモートデバッグポート                                            | 26.11.11.1 |
-| `wv_drag_region_direct_target_only` | bool   | false            | ドラッグ領域マッチングモード                                        | 26.11.11.1 |
 | `wv_webview2_runtime_path`          | string | null             | webview2 コンポーネントパス                                       | 26.11.11.1 |
 | `port`                              | int    | 0                | ローカルサービスで使用するポート番号                                    | 26.11.11.1 |
 | `ssl`                               | bool   | false            | ローカルサービスはsslを使用                                        | 26.11.11.1 |
 | `user_agent`                        | string | システムデフォルト         | 指定UserAgent                                          | 26.11.11.1 |
-| `private_mode`                      | bool   | false            | 訪問者モード：ローカルストレージなどのブラウザデータは保持しない                    | 26.11.11.1 |
 | `proxy_server`                      | string | null             | プロキシモールドアドレス、Windowsのみ有効                         | 26.11.11.1 |
-| `text_select`                       | bool   | true             | 選択したページの文字を許可                                        | 26.11.11.1 |
 | `dataless`                          | bool   | false            | データディレクトリは作成せず、ウィンドウ位置などの属性は保存されない                    | 26.12.12.2 |
 
 ::: danger 注意

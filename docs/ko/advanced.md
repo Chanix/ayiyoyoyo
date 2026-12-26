@@ -46,5 +46,5 @@ WebView(JavaScript)과 베이스 간 호출에는 비용이 발생합니다(한 
 - [실행 모드](/ko/run-modes): 원격 / 로컬 서버 / 파일 / 인라인 HTML
 - [개발 프로세스](/ko/workflow): 생성부터 배포까지
 - [JS 확장 및 API](/ko/jsapi): 19개 JSAPI 참고
-- [디버깅 방법](/ko/debugging): 로그, DevTools, 원격 디버깅
+- [디버깅 방법](/ko/debugging): 로그, DevTools
 

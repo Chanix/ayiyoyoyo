@@ -46,5 +46,5 @@ Webのドラッグ、スクロール、特殊クリックはJSで制御可能（
 - [実行モード](/ja/run-modes)：リモート / ローカルサーバー / ファイル / インラインHTML
 - [開発プロセス](/ja/workflow)：作成から配布まで
 - [JS拡張とAPI](/ja/jsapi)：19組のJSAPIリファレンス
-- [デバッグ方法](/ja/debugging)：ログ、DevTools、リモートデバッグ
+- [デバッグ方法](/ja/debugging)：ログ、DevTools
 
