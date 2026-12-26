@@ -24,7 +24,7 @@ isAvailable retourne False lorsque ni l'un ni l'autre ne sont satisfaits (par ex
 Chaque méthode retourne "non pris en charge". L'interface est fixe pour une fonctionnalité complète, le backend peut être remplacé.
 
 Il existe trois façons de renvoyer des événements, de la plus haute à la plus basse priorité :
-1. Écriture d'élément menu \`action: 'show'\|'hide'\|'quit'\|'reload'\` —— Le backend exécute directement côté Python,
+1. Les éléments de menu sont écrits avec \`action: 'show'\|'hide'\|'quit'\|'reload'\` — le support exécute directement,
 0 délai, fonctionne même en cas de problème sur la page ;
 2. Écriture d'élément menu \`onClick: function\` —— Le backend renvoie immédiatement la page pour exécution lors du clic, sans polling ;
 3. Aucune écriture —— L'événement de clic est ajouté à la file et pollue par le frontend via pollEvents
@@ -164,7 +164,7 @@ await __A.tray.setIcon(normalB64);
 Mettre à jour le menu de la barre des tâches de la mini-application actuelle.
 
 Mode de réponse après clic (de la plus haute à la plus basse priorité) :
-1. \`action\` : action intégrée, exécution directe côté Python, 0 délai, fonctionne même en cas de problème sur la page.
+1. \`action\` : action intégrée, exécutée directement côté support, 0 délai, utilisable même en cas de problème sur la page.
 Options : 'show' \| 'hide' \| 'quit' \| 'reload'.
 2. \`onClick\` : écrire une fonction qui, lors du clic, repousse immédiatement l'événement vers la page depuis le socle (sans polling).
 Après mise à jour de la page, la réponse en callback devient automatiquement invalide et retourne dans la file d'événements.

@@ -75,7 +75,7 @@ params 문자열은 셸 규칙에 따라 해석되며(Windows에서 백슬래시
 | msg | string | 결과 설명 |
 
 ```javascript
-const res = await __A.process.executeWait('python', '--version');
+const res = await __A.process.executeWait('git', '--version');
 console.log(res.retcode, res.stdout, res.stderr);
 const res2 = await __A.process.executeWait('git', ['status', '-s'], 10);
 ```

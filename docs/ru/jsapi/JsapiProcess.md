@@ -75,7 +75,7 @@ if (res.ok) console.log('pid:', res.pid);
 | msg | string | Описание результата |
 
 ```javascript
-const res = await __A.process.executeWait('python', '--version');
+const res = await __A.process.executeWait('git', '--version');
 console.log(res.retcode, res.stdout, res.stderr);
 const res2 = await __A.process.executeWait('git', ['status', '-s'], 10);
 ```

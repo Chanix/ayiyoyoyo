@@ -10,7 +10,7 @@ Designmerkmale:
 - request blockiert synchron, bis die Antwort erhalten ist; {ok, status, headers, text, json, error} zurückgegeben.
 - ok=True bedeutet, dass die Anfrage abgeschlossen und die Antwort erhalten wurde (bedeutet nicht, dass status 2xx ist).
 - ok=False bedeutet Fälle wie Verbindungsfehler, Zeitüberschreitung, DNS/SSL-Fehler usw., bei denen keine Antwort erhalten wird.
-- Anfrage auf der Python-Seite ausgeführt, um die CORS/Ortsbeschränkungen des Frontends im inline HTML-Modus durch fetch zu umgehen.
+- Anforderungen werden auf der Basisseite gestellt, um die CORS/Origin-Beschränkungen des Frontends im inline HTML-Modus zu umgehen.
 - Keine neuen Abhängigkeiten, basierend auf urllib.
 - Fortschritt und Abbruch werden nicht unterstützt; für große Dateiübertragungen verwenden Sie JsapiDownload.
 

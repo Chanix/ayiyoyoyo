@@ -71,7 +71,7 @@ layout: doc
 - **使用基座儲存庫提供的工具**（推薦）：在 ayiyoyoyo-core 儲存庫根目錄執行
 
   ```
-  python tools/make_update_json.py myapp-1.0.1.zip --version 1.0.1
+  uv run tools/make_update_json.py myapp-1.0.1.zip --version 1.0.1
   ```
 
 腳本會讀取你手上的這個 zip 計算 `sha256` / `size`，並在 `update.json` 裡把 `url` 寫成 zip 的檔名（相對地址，適合 zip 與 `update.json` 放在同一目錄）。zip 在其他地址時加 `--url https://...`。它還會自檢包內清單能否解析、包內 `version` 是否等於 `--version`、是否有 `id`。

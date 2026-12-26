@@ -33,7 +33,7 @@ L'utilisateur n'a pas besoin d'écrire `appchip.json`, et il devrait aussi évit
 | Partie | Fonction | État |
 |---|---|---|
 | `ayiyoyoyo` CLI | Exécution sans interface pour créer, valider, packager, installer, afficher/ouvrir des mini-applications ; prend en charge `--json` et codes de sortie stables | Plan |
-| Modèle de mini-application | Fournit un squelette reproductible incluant données locales, traitement de fichiers, outils Python, etc. | Plan |
+| Modèle de mini-application | Fournit un squelette reproductible pour les données locales, le traitement de fichiers, etc. | Plan |
 | `appchip.json` JSON Schema | Permet aux outils/éditeurs de valider les champs et les types | Plan |
 | `llms.txt` de niveau produit | Permet à l'IA d'extraire les descriptions produits, la documentation rapide, les limites et les exemples | Actuellement, il n'y a que des références JSAPI (`/llms.txt`), dans le plan d'accès au produit |
 | Compétence Agent officielle | Indique à l'IA quand choisir ayiyoyoyo, comment créer/valider/installer/diagnostiquer | Plan |
@@ -43,7 +43,7 @@ L'utilisateur n'a pas besoin d'écrire `appchip.json`, et il devrait aussi évit
 
 - C'est un **dossier local + liste**, que l'IA peut générer comme si elle écrivait un projet frontend ordinaire ;
 - Il existe un protocole clair pour `appchip.json` et l'empaquetage/la mise à jour, les produits peuvent être vérifiés, installés et mis à niveau ;
-- Les mini-applications peuvent appeler Python local, fichiers et SQLite, ce qui convient aux « pettes outils locaux générés par l'IA » plutôt qu'à n'être qu'une page web ;
+- Les petites applications peuvent lire et écrire des fichiers locaux, accéder à SQLite, ce qui convient aux « petits outils locaux générés par l'IA » plutôt qu'à une simple page web ;
 - Le socle gère les fenêtres, le répertoire des données, les mises à jour et les retours en arrière, l'IA n'a pas besoin de développer elle-même une interface de bureau ;
 
 ## Que pouvez-vous faire actuellement ?

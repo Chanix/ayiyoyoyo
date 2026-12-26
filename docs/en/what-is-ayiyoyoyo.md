@@ -1,12 +1,12 @@
 ---
 layout: doc
 title: "What is ayiyoyoyo?"
-description: "ayiyoyoyo is a local mini-app base: turning web pages and AI tools into desktop mini-applications that can read files, run Python, connect to SQLite, and be installed and upgraded."
+description: "ayiyoyoyo is a local mini-app base: turning web pages and AI tools into desktop mini-applications that can read/write files, connect to SQLite, and be installed and upgraded."
 ---
 
 # What is ayiyoyoyo? {#what-is-ayiyoyoyo}
 
-**ayiyoyoyo is a local mini-app base**: turning web pages and AI tools into desktop mini-applications that can read local files, run Python, connect to SQLite, and be installed and upgraded.
+**ayiyoyoyo is a local mini-app base**: turning web pages and AI tools into desktop mini-applications that can read/write local files, connect to SQLite, and be installed and upgraded.
 
 In one sentence: **It's not just about packaging web pages—it's also the runtime, creation, and management platform for local mini-apps.**
 
@@ -14,7 +14,7 @@ In one sentence: **It's not just about packaging web pages—it's also the runti
 
 ## What it consists of
 
-- **Base (runtime)**: Uses the system WebView to host the interface, with 19 sets of JSAPIs (157 methods) built-in, allowing the frontend to directly call local capabilities such as Python, files, SQLite, processes, clipboard, tray, hotkeys, etc.
+- **Base (runtime)**: using the system WebView to host the interface, with 19 sets of JSAPIs (157 methods) built-in, allowing the frontend to directly call local capabilities such as files, SQLite, processes, clipboard, tray, hotkeys, etc.
 - **Mini-app (appchip)**: The core runtime unit on the base. Each mini-app has its own `appchip.json`, program directory, data directory, and browser data directory.
 - **Mini-app Manager**: The default mini-app. Searching, sorting, pinning, categorizing by tags, installing, checking updates, editing attributes—all are handled here.
 - **DevKit**: A mini-app toolset that supports intelligent packaging from URLs, packaging local websites, or creating mini-apps from blank templates.
@@ -22,7 +22,7 @@ In one sentence: **It's not just about packaging web pages—it's also the runti
 
 ## Key Capabilities
 
-- **Local Capabilities**: JavaScript calls Python/PyPI, reads/writes files, accesses SQLite, executes subprocesses, invokes system APIs via `__A`; it can do everything a web page can, as well as local tasks that a web page cannot.
+- **Local capabilities**: JavaScript reads/write files, accesses SQLite, executes child processes, and calls system APIs via `__A`; it can do everything a web page can, as well as local tasks that a web page cannot handle.
 - **Four Runtime Modes**: Remote server mode, local server mode, file mode, inline HTML mode—see [Runtime Modes](/en/run-modes) for details.
 - **Mini-app Lifecycle**: Installation (zip / link), checking updates, failure without destroying existing files, upgrades preserving data; see [Release and Upgrade](/en/appchip-update) for update protocols.
 - **Green Portability**: Unzip and use immediately—no registry writes, no installer dependency; migration or backup only requires copying the entire directory.
@@ -33,7 +33,7 @@ In one sentence: **It's not just about packaging web pages—it's also the runti
 ## Who is it for
 
 - Users who want to package their favorite websites into desktop mini-applications while retaining login data and local data;
-- Developers who need to turn local HTML / Python tools into installable, updatable mini-apps;
+- Developers who need to turn local HTML/local tools into installable and updatable mini-applications;
 - Efficiency users who need to manage multiple mini-apps and want controllable installation and upgrade processes;
 - People who want to generate local tools with AI instead of adding another web tab (the AI channel is in development).
 

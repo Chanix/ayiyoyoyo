@@ -41,7 +41,7 @@ Requires Windows 10 and above, relying on the system's built-in WebView2. Some s
 The system must have built-in WebKit2 version 2.22 or later in the GTK. For example, on Debian/Ubuntu systems:
 
 ```bash
-sudo apt install python3-gi python3-gi-cairo gir1.2-gtk-3.0 gir1.2-webkit2-4.1
+sudo apt install gir1.2-gtk-3.0 gir1.2-webkit2-4.1
 ```
 
 Other distributions use their respective package managers; please refer to the relevant documentation for details.

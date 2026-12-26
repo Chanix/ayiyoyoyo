@@ -35,7 +35,7 @@ window.addEventListener('ayiyoyoyoReady', function () {
 | `sep_path`         | string | Символ разделения путей к директориям       | 26.11.11.1 |
 | `token`            | string | Токен                 | 26.11.11.1 |
 | `version_ayiyoyoyo` | string | Версия базовой платформы          | 26.12.12.1 |
-| `version_python`   | string | Встроенная версия Python     | 26.12.12.1 |
+
 
 [//]: # (\| `os_type`            \| строка \| операционная система \| в планах \|)
 

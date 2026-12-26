@@ -75,7 +75,7 @@ params 文字列はシェル規則に従って解析される（Windows上では
 | msg | string | 結果説明 |
 
 ```javascript
-const res = await __A.process.executeWait('python', '--version');
+const res = await __A.process.executeWait('git', '--version');
 console.log(res.retcode, res.stdout, res.stderr);
 const res2 = await __A.process.executeWait('git', ['status', '-s'], 10);
 ```

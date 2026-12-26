@@ -10,7 +10,7 @@ layout: doc
 - request은 응답을 받을 때까지 동기적으로 블로킹하며, {ok, status, headers, text, json, error}을 반환.
 - ok=True는 요청이 완료되어 응답을 받았음을 의미하지만 (status가 2xx라는 것을 의미하지는 않음).
 - ok=False는 연결 실패, 타임아웃, DNS/SSL 오류 등 "응답을 받지 못한" 상황을 의미함.
-- Python 측에서 요청을 보내며, 인라인 HTML 모드에서 프론트엔드 fetch의 CORS/Origin 제한을 우회함.
+- 기반 측에서 요청을 보내며, 인라인 HTML 모드에서 프론트엔드 fetch의 CORS/Origin 제한을 우회함.
 - 새로운 의존성은 없음, urllib 기반.
 - 진행률 및 취소 기능은 지원되지 않음; 대용량 파일 전송 시 JsapiDownload를 사용할 것.
 

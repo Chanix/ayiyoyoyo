@@ -403,7 +403,7 @@ r.ok && r.sha256 === item.sha256;
 取得路徑的元資訊。
 
 ::: info 注意
-一般路徑會追蹤符號連結（與 Python \`stat\` 一致）；懸空符號連結不視為「不存在」——
+普通路徑跟隨符號連結（與基座 \`stat\` 一致）；懸空符號連結不算「不存在」——
 返回 ok=True，info 為該連結本身的資訊（is\_symlink=True、is\_file/is\_dir=False）。
 :::
 

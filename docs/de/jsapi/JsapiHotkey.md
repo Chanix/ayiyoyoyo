@@ -11,7 +11,7 @@ Linux (Wayland) und macOS unterstützen derzeit nicht, \`isAvailable()\` gibt de
 
 Auslösen der Verteilung entspricht dem Tray-Workflow, dreistufige Priorität:
 
-1. \`action\`: integrierte Aktionen (show / hide / toggle / quit / reload), Ausführung auf Python-Seite, 0 Verzögerung;
+1. \`action\`: Eingebaute Aktionen (show / hide / toggle / quit / reload), auf der Basisseite ausgeführt, 0 Verzögerung;
 2. \`onClick\`: Funktionen-Rückrufe, Basis sendet die Seite zurück (Funktionen in der Seite werden automatisch durch id ersetzt und an die Basis übergeben);
 3. Keine gibt es: Ereignisse werden in die Warteschlange gelegt, \`pollEvents()\` wird von der Frontend-Seite genutzt, um sie abzurufen.
 
@@ -75,7 +75,7 @@ Registriere eine globale Hotkey.
 Option-Feld:
 - \`id\` (str): Hotkey-ID; Wiederholte Registrierung derselben id löscht zuerst die alte.
 - \`combo\` (str): Kombinierte Taste, z. B. \`Ctrl+Alt+K\`, Modifikatortaste + eine Haupttaste.
-- \`action\` (str, optional): eingebaute Aktionen: show / hide / toggle / quit / reload, die auf der Python-Seite ausgeführt werden.
+- \`action\` (str, optional): Eingebaute Aktionen, show / hide / toggle / quit / reload, auf der Basisseite ausgeführt.
 - \`onClick\` (Funktion, optional): Seitenfunktion, die beim Auslösen aufgerufen wird; wenn sie gleichzeitig mit action aufgerufen wird, hat action Vorrang.
 - \`callback\` (str, optional): Intern verwendet, Callback-ID, das nach dem Übergang durch die Seitenfunktion entsteht.
 :::

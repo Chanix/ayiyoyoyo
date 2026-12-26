@@ -403,7 +403,7 @@ r.ok && r.sha256 === item.sha256;
 Obtain metadata for the path.
 
 ::: info Note
-Normal paths follow symbolic links (consistent with Python \`stat\`); dangling symbolic links are not considered "non-existent" —
+Normal path follows symbolic links (consistent with the base \`stat\`); floating symbolic links are not considered "non-existent" —
 Return ok=True, info being the information about the link itself (is_symlink=True, is_file/is_dir=False).
 :::
 

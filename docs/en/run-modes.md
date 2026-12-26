@@ -41,7 +41,7 @@ So in this mode, the base will:
 2. Backgroundly probe whether the site is reachable (HEAD request, 5-second timeout):
    - If reachable → automatically navigate to the actual site; the title bar temporarily displays "Loading…";
    - Domain name resolution failure / connection denied / connection timeout → the waiting page becomes a failure state, states the reason, and provides a "Retry" button;
-   - Just the certificate chain doesn't match (the certificate libraries used by Python and the browser kernel are different) → still navigate; let the kernel decide on its own.
+   - It's just that the certificate chain doesn't match (the certificate libraries used by the host and browser kernel are different) → navigation still proceeds, leaving it to the kernel to decide.
 
 If navigation exceeds `win_url_timeout` seconds (default 30) without completion, switch to an error page instead of waiting indefinitely.
 Setting this field to `0` can turn off the entire wait page and return to the old behavior of "direct navigation."

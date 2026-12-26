@@ -11,7 +11,7 @@ Linux(Wayland)とmacOSは現時点ではサポートしておらず、\`isAvaila
 
 配布はトレイと一致し、3層の優先順位：
 
-1. \`action\`：内蔵アクション（show / hide / toggle / quit / reload）、Python側で実行、0遅延；
+1. \`action\`：内蔵アクション（show / hide / toggle / quit / reload）、ベース側で実行、0遅延；
 2. \`onClick\`：関数コールバック、ベースからページをプッシュ返す（ページ内の関数は自動的にidに変換され、ベースに渡される）；
 3. どちらも提供しない：イベントはキューに入れられ、フロントエンドは\`pollEvents()\`で取得する。
 
@@ -75,7 +75,7 @@ setInterval(async () => {
 options フィールド：
 - \`id\` (str)：ホットキー識別子、同じ id を重複登録すると古いものは先にキャンセルされる。
 - \`combo\` (str)：コンボキー、例：\`Ctrl+Alt+K\`、修飾キー + 1つの主キー。
-- \`action\` (str, optional)：組み込みアクション、show / hide / toggle / quit / reload、Python側で実行される。
+- \`action\` (str, optional)：内蔵アクション、show / hide / toggle / quit / reload、ベース側で実行。
 - \`onClick\` (function, optional)：トリガー時に呼び出されるページ関数；action と同時に指定された場合は action が優先される。
 - \`callback\` (str, optional)：内部使用、ページ関数のブリッジ後に生成されるコールバック id。
 :::

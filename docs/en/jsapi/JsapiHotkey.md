@@ -11,7 +11,7 @@ Currently not supported on Linux (Wayland) or macOS; \`isAvailable()\` will prov
 
 Trigger distribution matches the tray; three-level priority:
 
-1. \`action\`: built-in actions (show / hide / toggle / quit / reload), executed on Python side, 0 delay;
+1. \`action\`: built-in actions (show / hide / toggle / quit / reload), executed on the base side, 0 delay;
 2. \`onClick\`: function callbacks, base pushes back the page (functions within the page will automatically be replaced with id and passed to the base);
 3. None provided: events enter the queue; frontend uses \`pollEvents()\` to retrieve them.
 
@@ -75,7 +75,7 @@ Register a global hotkey.
 options field:
 - \`id\` (str): hotkey identifier; duplicate registration of the same id will first cancel the old one.
 - \`combo\` (str): Combo key, such as \`Ctrl+Alt+K\`, modifier key + primary key.
-- \`action\` (str, optional): Built-in action: show / hide / toggle / quit / reload, executed on the Python side.
+- \`action\` (str, optional): built-in action, show / hide / toggle / quit / reload, executed on the base side.
 - \`onClick\` (function, optional): Page function called when triggered; if provided alongside action, action takes precedence.
 - \`callback\` (str, optional): Internal use; callback id generated after the page function bridge.
 :::

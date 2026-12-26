@@ -7,7 +7,7 @@ export default {
       "Les pages web et les outils IA,",
       "en petites applications de bureau fonctionnelles"
     ],
-    "subtitle": "ayiyoyoyo transforme les outils générés par les pages web et l'IA en véritables applications de bureau : lisent les fichiers locaux, exécutent Python, se connectent à SQLite ; permettent l'installation et la mise à jour, les données restent sur votre ordinateur.",
+    "subtitle": "ayiyoyoyo transforme les pages web et les outils générés par l'IA en véritables applications de bureau : ils peuvent lire et écrire des fichiers locaux, se connecter à SQLite, appeler les capacités système ; ils peuvent être installés et mis à jour, et les données restent sur votre propre ordinateur.",
     "primary": {
       "label": "Télécharger ayiyoyoyo",
       "href": "https://github.com/Chanix/ayiyoyoyo-release/releases/latest"
@@ -96,7 +96,7 @@ export default {
       {
         "tag": "Capacités locales",
         "title": "Pas seulement une coque web",
-        "body": "L'appel frontal direct à Python, l'écriture et l'lecture de fichiers locaux, la connexion à SQLite, l'intégration au PyPI et aux capacités du système. La page web peut faire tout ce qu'elle peut, et elle peut aussi gérer les tâches locales que la page web ne peut pas faire."
+        "body": "L'interface utilisateur appelle directement les capacités locales : lire et écrire des fichiers, se connecter à SQLite, exécuter des sous-processus, appeler les interfaces système. La page web peut faire tout ce qu'elle fait, et elle peut aussi gérer les tâches locales qu'elle ne peut pas faire."
       },
       {
         "tag": "Cycle de vie",
@@ -162,7 +162,7 @@ export default {
       },
       {
         "title": "Fichiers et traitement par lots",
-        "body": "Renommer, organiser et convertir des fichiers en lots, appeler directement Python pour le traitement."
+        "body": "Renommer, organiser et convertir des fichiers en lots, manipuler directement les fichiers locaux et les données."
       },
       {
         "title": "Connaissances personnelles et notes",
@@ -197,7 +197,7 @@ export default {
         "fit": "WebCatalog, etc."
       },
       {
-        "need": "Besoin d’accès à des fichiers locaux, Python, SQLite",
+        "need": "Nécessite des capacités locales telles que des fichiers locaux, SQLite, etc.",
         "fit": "ayiyoyoyo",
         "ours": true
       },
@@ -259,11 +259,11 @@ export default {
     "items": [
       {
         "q": "ayiyoyoyo et Pake / Nativefier, quelle est la différence ?",
-        "a": "Pake et Nativefier servent principalement à compiler des pages web en boîtiers de bureau ; ayiyoyoyo, en plus de wrapper les pages web, permet également aux mini-applications d'appeler des fichiers locaux, Python et SQLite, ainsi que de gérer l'installation, les mises à jour et les rollbacks du système. Pour un minimum de boîtier web, Pake / PakePlus sont plus adaptés ; pour des capacités locales et une gestion à long terme, choisissez ayiyoyoyo."
+        "a": "Pake et Nativefier servent principalement à compiler les pages web en boîtes de bureau ; outre le packaging des pages web, ayiyoyoyo permet également aux mini-applications de lire et d'écrire des fichiers locaux, de se connecter à SQLite, et de gérer l'installation, les mises à jour et les rétrogradations du système. Pour un minimum de boîte de bureau, Pake / PakePlus sont plus adaptés ; pour des capacités locales et une gestion à long terme, choisissez ayiyoyoyo."
       },
       {
         "q": "Faut-il savoir écrire du code ?",
-        "a": "Pas nécessairement. DevKit permet de créer des mini-applications depuis une adresse web, le gestionnaire peut installer, mettre à jour et modifier les attributs ; pour utiliser des capacités avancées comme Python local ou fichiers, ou faire écrire par l’IA, il faut alors écrire du code."
+        "a": "Pas nécessairement. DevKit peut créer une mini-application depuis un URL, et le gestionnaire peut installer, mettre à jour, modifier les propriétés ; pour utiliser des capacités avancées telles que des fichiers locaux ou une base de données, ou permettre à l’IA de rédiger du code, il faudra écrire un code supplémentaire."
       },
       {
         "q": "Où sont stockés les données des mini-applications ?",

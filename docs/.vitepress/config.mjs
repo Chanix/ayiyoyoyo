@@ -61,7 +61,6 @@ function makeSidebar(prefix, t) {
                 {text: t.js_mainwin, link: L('jsapi/JsapiMainwin')},
                 {text: t.js_notification, link: L('jsapi/JsapiNotification')},
                 {text: t.js_process, link: L('jsapi/JsapiProcess')},
-                {text: t.js_python, link: L('jsapi/JsapiPython')},
                 {text: t.js_runtime, link: L('jsapi/JsapiRuntime')},
                 {text: t.js_shell, link: L('jsapi/JsapiShell')},
                 {text: t.js_storage, link: L('jsapi/JsapiStorage')},

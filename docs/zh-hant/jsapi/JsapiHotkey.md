@@ -11,7 +11,7 @@ Linux(Wayland) 與 macOS 目前不支持，\`isAvailable()\` 會提供原因。
 
 觸發分發與佇列一致，三層優先順序：
 
-1. \`action\`：內建動作（show / hide / toggle / quit / reload），Python 側執行，0 延遲；
+1. \`action\`：內建動作（show / hide / toggle / quit / reload），在基座側執行，0 延遲；
 2. \`onClick\`：函數回調，基座推回頁面（頁面上的函數會自動換成 id 傳給基座）；
 3. 都不給：事件進佇列，前端用 \`pollEvents()\` 取。
 
@@ -75,7 +75,7 @@ setInterval(async () => {
 options 欄位：
 - \`id\` (str)：熱鍵識別，重複註冊同一個 id 會先取消舊的。
 - \`combo\` (str)：組合鍵，如 \`Ctrl+Alt+K\`，修飾鍵 + 一個主鍵。
-- \`action\` (str, optional)：內建動作，show / hide / toggle / quit / reload，在 Python 側執行。
+- \`action\` (str, optional)：內建動作，show / hide / toggle / quit / reload，在基座側執行。
 - \`onClick\` (function, 選用)：觸發時呼叫的頁面函數；與 action 同時提供時，action 優先。
 - \`callback\` (str, 選用)：內部使用，頁面函數過橋後產生的回調 id。
 :::

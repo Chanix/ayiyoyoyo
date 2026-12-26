@@ -1,12 +1,12 @@
 ---
 layout: doc
 title: "Was ist ayiyoyoyo?"
-description: "ayiyoyoyo ist die Basis für lokale Mini-Apps: Webseiten und AI-Tools in Desktop-Mini-Apps umwandeln, die Dateien lesen können, Python ausführen, SQLite verbinden und installier- und aktualisierbar sind."
+description: "ayiyoyoyo ist die lokale Basis für Mini-Apps: Webseiten und KI-Tools in Desktop-Mini-Apps umwandeln, die Dateien lesen und schreiben können, SQLite verbinden und installier- und aktualisierbar sind."
 ---
 
 # Was ist ayiyoyoyo? {#what-is-ayiyoyoyo}
 
-**ayiyoyoyo ist die Basis für lokale Mini-Apps**: Webseiten und AI-Tools in Desktop-Mini-Apps umwandeln, die lokale Dateien lesen können, Python ausführen, SQLite verbinden und installier- und aktualisierbar sind.
+**ayiyoyoyo ist die lokale Basis für Mini-Apps**: Webseiten und KI-Tools in Desktop-Mini-Apps umwandeln, die lokale Dateien lesen und schreiben können, SQLite verbinden und installier- sowie aktualisierbar sind.
 
 In einem Satz: **Es verpackt nicht nur Webseiten, sondern ist auch eine Plattform für den Betrieb, die Erstellung und Verwaltung lokaler Mini-Apps.**
 
@@ -14,7 +14,7 @@ In einem Satz: **Es verpackt nicht nur Webseiten, sondern ist auch eine Plattfor
 
 ## Woraus besteht es?
 
-- **Basis (Runtime)**: Nutzt die System-WebView als Interface; enthält 19 JSAPI-Gruppen (157 Methoden), sodass die Frontend-Seite direkt Python, Dateien, SQLite, Prozesse, Clipboard, Taskleiste, Hotkeys und andere lokale Funktionen aufrufen kann.
+- **Basis (Runtime)**: Die Benutzeroberfläche wird über den System-WebView bereitgestellt; es sind 19 Gruppen JSAPIs (157 Methoden) integriert, sodass die Frontend-Komponente direkt lokale Funktionen wie Dateien, SQLite, Prozesse, Clipboard, Taskleiste und Hotkeys aufrufen kann.
 - **Mini-App (appchip)**: Kernbetriebseinheit auf der Basis. Jede Mini-App verfügt über eigene `appchip.json`, Programmdirectory, Datendirectory und Browser-Datendirectory.
 - **Mini-App-Manager**: Standard-Mini-Apps. Suche, Sortierung, Festlegen, Kategorisierung nach Tags, Installation, Überprüfung von Updates, Bearbeitung von Eigenschaften erfolgen hier.
 - **DevKit**: Werkzeugset für Mini-Apps; unterstützt intelligente Verpackung aus URLs, Verpackung lokaler Websites oder Erstellung von Mini-Apps aus leerem Speicher.
@@ -22,7 +22,7 @@ In einem Satz: **Es verpackt nicht nur Webseiten, sondern ist auch eine Plattfor
 
 ## Hauptfunktionen
 
-- **Lokale Funktionen**: JavaScript ruft über `__A` Python/PyPI, Dateien lesen/schreiben, SQLite, Unterprozesse aus und System-APIs auf; alles, was eine Webseite kann, kann auch eine lokale Webseite tun – und lokale Aufgaben, die eine Webseite nicht erledigen kann.
+- **Lokale Funktionen**: JavaScript liest und schreibt über `__A` Dateien, greift auf SQLite zu, führt Unterprozesse aus und ruft System-APIs auf; alles, was eine Webseite kann, kann auch eine Webseite tun, und lokale Aufgaben, die eine Webseite nicht erledigen kann, können ebenfalls abgewickelt werden.
 - **Vier Betriebsmodi**: Remote-Server-Modus, lokaler Server-Modus, Dateimodus, Inline-HTML-Modus; siehe [Betriebsmodi](/de/run-modes).
 - **Lebenszyklus von Mini-Apps**: Installation (zip / Link), Überprüfung von Updates, Fehler ohne Beschädigung bestehender Dateien, Upgrades behalten Daten bei; das Update-Protokoll siehe [Veröffentlichung und Upgrade](/de/appchip-update).
 - **Grüne Mobilität**: Sofort einsatzbereit nach Entpacken, keine Registry-Einträge, kein Abhängigkeitsinstaller; Migration oder Backup erfordert nur Kopieren des gesamten Verzeichnisses.
@@ -33,7 +33,7 @@ In einem Satz: **Es verpackt nicht nur Webseiten, sondern ist auch eine Plattfor
 ## Für wen geeignet
 
 - Nutzer, die häufig genutzte Websites in Mini-Apps umwandeln möchten und gleichzeitig ihre Login-Daten sowie lokale Daten behalten wollen;
-- Entwickler, die lokale HTML-/Python-Tools in installierbare, aktualisierbare Mini-Apps verwandeln möchten;
+- Entwickler, die lokale HTML-/lokale Tools in installierbare und aktualisierbare Mini-Apps umwandeln müssen;
 - Nutzer, die effiziente Werkzeuge für das Verwalten mehrerer Mini-Apps und die kontrollierte Installation und Aktualisierung wünschen;
 - Personen, die lokale Tools mit AI erstellen möchten, anstatt eine weitere Web-Tab-Fenster zu haben (Entwicklung des AI-Kanals).
 

@@ -24,7 +24,7 @@ X11 与 Wayland 会话都可用（deepin 23、KDE、带 AppIndicator 扩展的 U
 各方法返回“不支持”。接口按全功能固定，后端可替换。
 
 事件回传有三种方式，优先级从高到低：
-1. 菜单项写 \`action: 'show'|'hide'|'quit'|'reload'\` —— 基座直接在 Python 侧执行，
+1. 菜单项写 \`action: 'show'|'hide'|'quit'|'reload'\` —— 基座直接执行，
    0 延迟，页面出问题也能用；
 2. 菜单项写 \`onClick: function\` —— 点击时基座立刻推回页面执行，不走轮询；
 3. 都不写 —— 点击事件进队列，由前端 pollEvents 轮询取
@@ -164,7 +164,7 @@ await __A.tray.setIcon(normalB64);
 更新当前小应用的托盘菜单。
 
 点击后的响应方式（优先级从高到低）：
-1. \`action\`：内置动作，Python 侧直接执行，0 延迟，页面出问题也能用。
+1. \`action\`：内置动作，基座侧直接执行，0 延迟，页面出问题也能用。
    可选 'show' | 'hide' | 'quit' | 'reload'。
 2. \`onClick\`：写一个函数，点击时由基座立刻推回页面执行（不走轮询）。
    页面刷新后回调会自动失效并退回事件队列。

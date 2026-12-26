@@ -9,7 +9,7 @@ description: "What are the differences between ayiyoyoyo and Pake / PakePlus / N
 ayiyoyoyo is not a "smaller Pake". The problems they solve overlap, but their focus differs:
 
 - **Pake / PakePlus / Nativefier**: Compile web pages into an independent desktop application shell; the emphasis is on rapid packaging and small size.
-- **ayiyoyoyo**: A local mini-app base; in addition to packaging web pages, it allows mini-apps to access local files, Python, SQLite, and provides installation, updates, rollbacks, DevKit creation, and (in development) AI creation channels.
+- **ayiyoyoyo**: Local mini-app base; in addition to wrapping web pages, it enables mini-apps to read/write local files, connect to SQLite, and provides installation, update, rollback, DevKit creation, and (in development) AI creation channels.
 
 When you only need a minimal web shell, Pake / PakePlus are often more suitable; when you need local capabilities or long-term management of mini-apps, ayiyoyoyo is better.
 
@@ -19,7 +19,7 @@ When you only need a minimal web shell, Pake / PakePlus are often more suitable;
 |---|---|
 | Only need a minimal web shell, aiming for minimum size | Pake / PakePlus |
 | Web workspace requiring multiple accounts and spaces | WebCatalog, etc. |
-| Requires local files, Python, SQLite capabilities | **ayiyoyoyo** |
+| Requires local capabilities such as local files and SQLite | **ayiyoyoyo** |
 | Requires mini-app installation, updates, rollback | **ayiyoyoyo** |
 | Want to turn web pages or AI tools into manageable desktop apps | **ayiyoyoyo** |
 | System is very old (e.g., macOS 12 Intel) or requires offline green portability | **ayiyoyoyo** (tested within support list) |
@@ -30,7 +30,7 @@ When you only need a minimal web shell, Pake / PakePlus are often more suitable;
 |---|---|---|
 | Positioning | Compile-time web wrapper | Local mini-app runtime + management platform |
 | Creation output | A standalone desktop application | Base + installable mini-app (appchip) |
-| Local capabilities | Primarily WebView shell and browser options | JSAPI direct access to Python, files, SQLite, processes, clipboard, tray, hotkeys, etc. |
+| Local capabilities | Primarily WebView shell and browser options | JSAPI provides direct access to local capabilities such as files, SQLite, processes, clipboard, tray, hotkeys, etc. |
 | Installation and upgrades | Rebuild/replace the application | Install within the manager, check for updates, roll back, preserve data |
 | Creation method | Command-line / desktop configuration | DevKit intelligent packaging; AI creation channel (in development) |
 | Runtime mode | Primarily based on remote URL | Remote/local server/files/inline HTML |
@@ -42,13 +42,13 @@ When you only need a minimal web shell, Pake / PakePlus are often more suitable;
 ## Relationship with other solutions
 
 - **Nativefier**: a classic web-to-desktop tool, its repository is archived; when considering alternative options that require maintenance, Pake or ayiyoyoyo can be considered.
-- **WebCatalog**: a workspace and subscription desktop client oriented toward multi-accounts and multi-spaces; if you need local Python/file capabilities, it does not cover those needs.
+- **WebCatalog**: A workstation with multiple accounts and spaces, and a subscription-based desktop client; if you need local file/database capabilities, it does not cover them.
 - **Electron / Tauri**: they are development frameworks, not terminal products. ayiyoyoyo uses the system WebView; Electron has Chromium built-in, while Tauri uses the system WebView + Rust. Choosing a framework and choosing a mini-app platform are not the same issue.
-- **Chrome / Edge's PWA / app mode**: free, zero installation, suitable for pure web entry points; but it cannot read/write local files, run Python, or manage mini-app updates centrally.
+- **Chrome / Edge's PWA / app mode**: Free, zero installation, suitable as a pure web entry point; but it cannot read/write local files, access local databases, or manage mini-app updates centrally.
 
 ## When to choose ayiyoyoyo
 
-- Small tools that need to read/write local files, SQLite, CSV, or call Python/PyPI;
+- Mini-tools need to read/write local files, SQLite, CSV, or invoke local system capabilities;
 - Need to install multiple mini-apps into a manager that can install, update, rollback, and retain data;
 - Want to quickly create with DevKit from a URL, or let AI directly create mini-apps in the future;
 - Needs green portability, compatibility with older systems, or offline intranet use (within supported systems/architecture).

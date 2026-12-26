@@ -9,7 +9,7 @@ description: "ayiyoyoyo et Pake / PakePlus / Nativefier / WebCatalog : quelle es
 ayiyoyoyo n’est pas un « Pake plus petit ». Les problèmes qu’ils résolvent se chevauchent, mais leur orientation est différente :
 
 - **Pake / PakePlus / Nativefier** : compiler une page web en un environnement de bureau indépendant ; l’accent est mis sur la packaging rapide et la petite taille.
-- **ayiyoyoyo** : base pour petites applications locales ; outre le packaging de pages web, elle permet aux petites applications d’accéder à des fichiers locaux, à Python, à SQLite, et propose des fonctionnalités d’installation, de mise à jour, de rollback, de création via DevKit ainsi que des canaux de création par IA (en développement).
+- **ayiyoyoyo** : base de petites applications locales ; en plus d'envelopper des pages web, elle permet également aux petites applications de lire et d'écrire des fichiers locaux, de se connecter à SQLite, et fournit des fonctionnalités d'installation, de mise à jour, de rollback, de création via DevKit et de création par IA (en cours de développement).
 
 Lorsqu’il suffit d’une petite coque web minimale, Pake / PakePlus sont souvent plus adaptés ; lorsqu’on a besoin de capacités locales ou de gestion à long terme de petites applications, ayiyoyoyo est plus approprié.
 
@@ -19,7 +19,7 @@ Lorsqu’il suffit d’une petite coque web minimale, Pake / PakePlus sont souve
 |---|---|
 | Besoin uniquement d’une coque web minimale, recherche de petite taille | Pake / PakePlus |
 | Besoin d’un bureau web avec plusieurs comptes et espaces | WebCatalog, etc. |
-| Besoin d’accès à des fichiers locaux, Python, SQLite | **ayiyoyoyo** |
+| Nécessite des capacités locales telles que des fichiers locaux, SQLite, etc. | **ayiyoyoyo** |
 | Nécessite l’installation, la mise à jour et le rollback de mini- applications | **ayiyoyoyo** |
 | Vouloir transformer des pages web ou des outils IA en applications de bureau gérées | **ayiyoyoyo** |
 | Le système est très ancien (par exemple macOS 12 Intel) ou nécessite une version verte hors ligne et portable | **ayiyoyoyo** (testé dans la liste des fonctionnalités) |
@@ -30,7 +30,7 @@ Lorsqu’il suffit d’une petite coque web minimale, Pake / PakePlus sont souve
 |---|---|---|
 | Positionnement | Wrapper web à compilation | Lancement local des mini- applications + gestionnaire de plateforme |
 | Produit créé | Une application de bureau indépendante | Base + mini-application installable (appchip) |
-| Capacités locales | Principalement coquille WebView et options navigateur | JSAPI directe vers Python, fichiers, SQLite, processus, clavier, barre des tâches, raccourcis rapides, etc. |
+| Capacités locales | Principalement coquille WebView et options navigateur | JSAPI permet d'accéder directement à des capacités locales comme fichiers, SQLite, processus, clavier, barre de titre, raccourcis rapides, etc. |
 | Installation et mise à jour | Reconstruction/remplacement de l'application | Installation dans le gestionnaire, vérification des mises à jour, rollback, conservation des données |
 | Méthode de création | Commande linéaire / configuration bureau | Emballage intelligent DevKit ; canal de création par IA (en développement) |
 | Mode d'exécution | Principalement via URL distante | Serveur distant / serveur local / fichiers / HTML intégré |
@@ -42,13 +42,13 @@ Lorsqu’il suffit d’une petite coque web minimale, Pake / PakePlus sont souve
 ## Relation avec d'autres solutions
 
 - **Nativefier** : outil classique de conversion web vers bureau, dépôt archivé ; si vous avez besoin d'une alternative en maintenance, Pake ou ayiyoyoyo peuvent être envisagés.
-- **WebCatalog** : station de travail orientée multi-comptes et multi-espace, avec client bureau sous abonnement ; s'il faut des capacités Python/fichiers locales, il ne les couvre pas.
+- **WebCatalog** : une station de travail orientée multi-comptes et multi-espace avec un client de bureau par abonnement ; s'il faut des capacités de fichiers/database locaux, il ne les couvre pas.
 - **Electron / Tauri** : ce sont des frameworks de développement, pas des produits terminaux. ayiyoyoyo utilise la WebView du système ; Electron intègre Chromium, Tauri utilise la WebView du système + Rust. Le choix du framework et le choix de la plateforme pour les mini-applications ne sont pas la même question.
-- **Mode PWA / application de Chrome / Edge** : gratuit, sans installation, adapté à un point d'accès purement web ; mais il ne permet pas d'écrire ou lire des fichiers locaux, d'exécuter Python ou de gérer centralement les mises à jour des mini-applications.
+- **Mode PWA/Application de Chrome / Edge** : gratuit, sans installation, idéal pour une entrée purement web ; mais il ne permet pas de lire ou d'écrire des fichiers locaux, d'accéder à des bases de données locales ou de gérer centralement les mises à jour des petites applications.
 
 ## Quand choisir ayiyoyoyo
 
-- Les outils miniatures nécessitent d'écrire ou lire des fichiers locaux, SQLite, CSV ou d'appeler Python/PyPI ;
+- Les petits outils doivent pouvoir lire et écrire des fichiers locaux, SQLite, CSV ou appeler des capacités système locales ;
 - Il faut intégrer plusieurs mini-applications dans un gestionnaire capable de les installer, mettre à jour, rétrograder et conserver les données ;
 - Utiliser le DevKit pour créer rapidement des mini-applications depuis un URL, ou permettre à l’IA de les créer directement à l’avenir ;
 - Besoin d’une version verte et portable, compatible avec les anciens systèmes ou utilisable hors ligne sur le réseau interne (dans la plage des systèmes/architecture prises en charge).

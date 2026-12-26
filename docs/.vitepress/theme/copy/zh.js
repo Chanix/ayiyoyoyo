@@ -5,7 +5,7 @@ export default {
     title: '把网页和 AI 小工具，变成能干活的桌面小应用',
     titleLines: ['把网页和 AI 小工具，', '变成能干活的桌面小应用'],
     subtitle:
-      'ayiyoyoyo 让网页和 AI 生成的小工具变成真正的桌面应用：能读本地文件、运行 Python、连接 SQLite；能安装、能升级，数据留在自己电脑。',
+      'ayiyoyoyo 让网页和 AI 生成的小工具变成真正的桌面应用：能读写本地文件、连接 SQLite、调用系统能力；能安装、能升级，数据留在自己电脑。',
     primary: {
       label: '下载 ayiyoyoyo',
       href: 'https://github.com/Chanix/ayiyoyoyo-release/releases/latest',
@@ -43,7 +43,7 @@ export default {
       {
         tag: '本地能力',
         title: '不只网页壳',
-        body: '前端直接调用 Python、读写本地文件、连接 SQLite，接入 PyPI 和系统能力。网页能做的它都能做，网页做不到的本地活也能干。',
+        body: '前端直接调用本地能力：读写文件、连接 SQLite、执行子进程、调用系统接口。网页能做的它都能做，网页做不到的本地活也能干。',
       },
       {
         tag: '生命周期',
@@ -93,7 +93,7 @@ export default {
       },
       {
         title: '文件与批处理',
-        body: '批量重命名、整理、转换文件，直接调用 Python 处理。',
+        body: '批量重命名、整理、转换文件，直接操作本地文件与数据。',
       },
       {
         title: '个人知识与笔记',
@@ -121,7 +121,7 @@ export default {
     rows: [
       {need: '只需要最小网页壳，追求最小体积', fit: 'Pake / PakePlus'},
       {need: '需要多账号、多空间的 Web 工作台', fit: 'WebCatalog 等'},
-      {need: '需要本地文件、Python、SQLite 能力', fit: 'ayiyoyoyo', ours: true},
+      {need: '需要本地文件、SQLite 等本地能力', fit: 'ayiyoyoyo', ours: true},
       {need: '需要小应用安装、更新、回滚', fit: 'ayiyoyoyo', ours: true},
       {need: '想把网页或 AI 工具变成可管理的桌面应用', fit: 'ayiyoyoyo', ours: true},
     ],
@@ -163,11 +163,11 @@ export default {
     items: [
       {
         q: 'ayiyoyoyo 和 Pake / Nativefier 有什么区别？',
-        a: 'Pake、Nativefier 主要是把网页编译成桌面壳；ayiyoyoyo 除了包装网页，还能让小应用调用本地文件、Python 和 SQLite，并管理系统安装、更新和回滚。只需要最小网页壳时，Pake / PakePlus 更合适；需要本地能力和长期管理时选 ayiyoyoyo。',
+        a: 'Pake、Nativefier 主要是把网页编译成桌面壳；ayiyoyoyo 除了包装网页，还能让小应用读写本地文件、连接 SQLite，并管理系统安装、更新和回滚。只需要最小网页壳时，Pake / PakePlus 更合适；需要本地能力和长期管理时选 ayiyoyoyo。',
       },
       {
         q: '必须会写代码吗？',
-        a: '不一定。DevKit 可以从网址创建小应用，管理器可以安装、更新、编辑属性；要使用本地 Python、文件等高级能力，或让 AI 代写时可以再写代码。',
+        a: '不一定。DevKit 可以从网址创建小应用，管理器可以安装、更新、编辑属性；要使用本地文件、数据库等高级能力，或让 AI 代写时可以再写代码。',
       },
       {
         q: '小应用的数据保存在哪里？',

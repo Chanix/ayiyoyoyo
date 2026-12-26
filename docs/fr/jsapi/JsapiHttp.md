@@ -10,7 +10,7 @@ Points clés de conception :
 - request bloque en synchronie jusqu'à obtention de la réponse, renvoyant {ok, status, headers, text, json, error}.
 - ok=True indique que la demande est terminée et qu'une réponse a été obtenue (ce qui ne signifie pas que status soit 2xx).
 - ok=False indique des situations où la connexion échoue, le timeout se produit, ou il y a des erreurs DNS/SSL, etc., entraînant l'absence de réponse.
-- Envoyer une demande côté Python, contournant les restrictions CORS/Origin du fetch côté frontend en mode HTML inline.
+- Envoi de requête côté support, contournant les restrictions CORS/Origin du fetch côté frontend en mode HTML inline.
 - Aucune nouvelle dépendance, basée sur urllib.
 - Pas de support pour progression ni annulation ; pour la transmission de gros fichiers, utiliser JsapiDownload.
 

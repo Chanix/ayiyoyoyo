@@ -24,7 +24,7 @@ Wenn keines von beiden erfüllt ist (z. B. macOS oder ohne StatusNotifier-Host a
 Jede Methode gibt „Unterstützt nicht“ zurück. Die Schnittstelle ist voll funktionsfähig, der Backend kann ersetzt werden.
 
 Es gibt drei Möglichkeiten, Ereignisse zurückzugeben, mit Priorität von hoch nach niedrig:
-1. Menüelement schreiben \`action: 'show'\|'hide'\|'quit'\|'reload'\` – Die Basis führt direkt auf der Python-Seite aus,
+1. Menüeinträge werden mit \`action: 'show'\|'hide'\|'quit'\|'reload'\` geschrieben – die Basisseite führt sie direkt aus,
 0 Verzögerung; auch bei Problemen auf der Seite funktioniert es;
 2. Menüelement schreiben \`onClick: function\` – Bei Klick wird die Basis sofort die Seite zurückgeben und ausführen, ohne Polling;
 3. Nichts schreiben – Das Ereignis wird in die Warteschlange gelegt und von der Frontend-Seite mit pollEvents gepollt,
@@ -164,7 +164,7 @@ await __A.tray.setIcon(normalB64);
 Aktuelles Mini-App-Tray-Menü aktualisieren.
 
 Reaktionsmöglichkeiten nach Klick (Priorität von hoch nach niedrig):
-1. \`action\`: Integrierte Aktion, direkte Ausführung auf Python-Seite, 0 Verzögerung, auch bei Problemen auf der Seite verfügbar.
+1. \`action\`: Eingebaute Aktion, direkt auf der Basisseite ausgeführt, 0 Verzögerung, auch bei Problemen auf der Seite verwendbar.
 Optional: 'show' \| 'hide' \| 'quit' \| 'reload'.
 2. \`onClick\`: Erstellen Sie eine Funktion, die beim Klick vom Basisteil sofort zur Ausführung auf der Seite zurückkehrt (ohne Polling).
 Nach dem Neuladen der Seite wird die Rückruf-Funktion automatisch ungültig und der Event-Queue zugeführt.

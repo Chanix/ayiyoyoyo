@@ -35,7 +35,7 @@ window.addEventListener('ayiyoyoyoReady', function () {
 | `sep_path`         | string | 目錄路徑分隔符       | 26.11.11.1 |
 | `token`            | string | 令牌                 | 26.11.11.1 |
 | `version_ayiyoyoyo` | string | 基座版本號          | 26.12.12.1 |
-| `version_python`   | string | 內建 Python 版本     | 26.12.12.1 |
+
 
 [//]: # (\| `os_type`            \| string \| 作業系統 \| 計畫中 \|)
 

@@ -35,7 +35,7 @@ window.addEventListener('ayiyoyoyoReady', function () {
 | `sep_path`         | string | 디렉터리 경로 구분자       | 26.11.11.1 |
 | `token`            | string | 토큰                 | 26.11.11.1 |
 | `version_ayiyoyoyo` | string | 기반 버전 번호          | 26.12.12.1 |
-| `version_python`   | string | 내장 Python 버전     | 26.12.12.1 |
+
 
 [//]: # (\| `os_type`            \| string \| 운영 체제 \| 계획 중 \|)
 

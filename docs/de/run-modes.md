@@ -26,7 +26,7 @@ Das Feld `html` bestimmt dies.
 
 Seite komplett von einem entfernten Webseiten, ayiyoyoyo ist nur für das Bereitstellen von Fenstern und lokalen Fähigkeiten verantwortlich.
 
-- Login-Zustand, Cookies, IndexedDB werden alle in `appdata/wvdata/<小应用id>/` gespeichert, jeweils für jede Mini-App, ohne gegenseitige Beeinträchtigung – wenn man dieselbe Webseite doppelt installiert, erhält man zwei unabhängige Accounts.
+- Login-Zustand, Cookies, IndexedDB werden alle in `appdata/wvdata/<mini-app-id>/` gespeichert, jeweils für jede Mini-App, ohne gegenseitige Beeinträchtigung – wenn man dieselbe Webseite doppelt installiert, erhält man zwei unabhängige Accounts.
 - Wenn du Funktionen für die Webseite hinzufügen möchtest, injiziere mit `js/mainwin_on_loaded.js` Skripte: DOM-Operationen, Aufrufe von `__A` sind möglich.
 - `webroot/` ist nicht erforderlich.
 
@@ -41,7 +41,7 @@ Daher verhält sich die Basis in diesem Modus wie folgt:
 2. Im Hintergrund wird geprüft, ob die Seite erreichbar ist (HEAD-Anfrage, 5 Sekunden Timeout):
    - Erreichbar → Automatische Navigation zur tatsächlichen Seite, in der Titelleiste wird vorübergehend „Lädt…“ angezeigt;
    - Domain-Resolver-Fehler / Verbindungsverweigerung / Verbindungszeitüberschreitung → Die Warte-Seite wird in einen Fehlerzustand umgewandelt, die Ursache wird angegeben und es gibt eine Schaltfläche „Wiederholen“;
-   - Es liegt nur ein Missverhältnis in der Zertifikatskette vor (Python und das Browser-Betriebssystem verwenden unterschiedliche Zertifikatsbibliotheken) → Navigation erfolgt weiter, die Entscheidung liegt beim Betriebssystem selbst.
+   - Es liegt nur an der fehlenden Übereinstimmung der Zertifikatskette (die Zertifikatsbibliotheken für Host und Browser-Kern sind unterschiedlich) → Navigation erfolgt weiterhin, die Kernarchitektur entscheidet selbst.
 
 Wenn die Navigation mehr als `win_url_timeout` Sekunden (Standard 30) dauert und nicht abgeschlossen ist, wird stattdessen eine Fehlermeldung angezeigt, und es wartet nicht endlos.
 Diesen Feldwert auf `0` setzen, um das gesamte Wartungsfenster zu deaktivieren und zur alten Funktion „Direct Navigation“ zurückzukehren.

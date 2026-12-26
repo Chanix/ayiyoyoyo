@@ -35,7 +35,7 @@ Nach Auslösung des `ayiyoyoyoReady`-Events wird außerdem der Event onloaded au
 | `sep_path`         | string | Verzeichnispfad-Trennzeichen       | 26.11.11.1 |
 | `token`            | string | Token                 | 26.11.11.1 |
 | `version_ayiyoyoyo` | string | Basisversionnummer          | 26.12.12.1 |
-| `version_python`   | string | Integrierte Python-Version     | 26.12.12.1 |
+
 
 [//]: # (\| `os_type`            \| string \| Betriebssystem \| geplant \|)
 

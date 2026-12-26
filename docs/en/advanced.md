@@ -8,13 +8,13 @@ description: "ayiyoyoyo performance recommendations, styling and JS injection, s
 
 ## Performance and cross-process calls
 
-ayiyoyoyo runs on system WebView + Python, suitable for development efficiency tools, internal tools, and local mini-apps; not suitable for systems with extreme real-time requirements.
+ayiyoyoyo runs on system WebView + native host, suitable for development efficiency tools, internal tools, and local mini-apps; not suitable for systems that demand extreme real-time performance.
 
-The call between WebView (JavaScript) and the base (Python) incurs a cost (approximately 1.5–2 milliseconds per cross-process call). When pursuing efficiency, minimize round trips:
+Calls between the WebView (JavaScript) and the base incur a cost (approximately 1.5–2 milliseconds per cross-domain call). When efficiency is prioritized, minimize round trips:
 
-- To read 20 small files: do not loop calling `__A.fs.readText` 20 times; instead, use `__A.python.exec` once on the Python side to finish reading before returning;
+- To read 20 small files: try to merge them into batch operations to reduce cross-domain calls within loops;
 - To follow window size layout: do not use `setInterval` polling, but write `js/mainwin_on_resized.js`, and let the base notify once after the action is completed;
-- Operations that can be merged into a single call should be merged, and re-computation should be placed in Python or a subprocess.
+- Merge operations that can be combined into a single call; re-calculations are placed in child processes (`__A.process`).
 
 ## Rewriting page styling
 
@@ -32,7 +32,7 @@ Events after page loading are writeable in `js/mainwin_on_loaded.js`; note that 
 
 Web's drag-and-drop, scrolling, and special clicks can be controlled with JS (browser events such as `dragstart` / `wheel` / `pointerdown` work normally in WebView).
 
-When you need to simulate system-level input like "operating other software," the base currently **does not** have built-in automation modules; you can first use `__A.process` to call external tools, or invoke system APIs in `__A.python`.
+When simulating system-level inputs such as "operating other software," the base currently **does not have** built-in automation modules; you can first use `__A.process` to invoke external tools or system commands.
 
 ## Script development
 

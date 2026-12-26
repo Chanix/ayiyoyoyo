@@ -41,7 +41,7 @@ Donc, dans ce mode, la base devient :
 2. En arrière-plan, elle vérifie si le site est connectable (requête HEAD, timeout de 5 secondes) :
    - Si c'est connectable → navigation automatique vers le vrai site, la barre de titre affiche temporairement « Chargement en cours… » ;
    - Erreur de résolution DNS / refus de connexion / timeout de connexion → la page d'attente devient une version échouée, indique la raison et propose un bouton « Réessayer » ;
-   - Seulement si la chaîne de certificats ne correspond pas (les bases de certificats utilisées par Python et le noyau du navigateur sont différentes) → la navigation continue, le noyau décide lui-même.
+   - Ce n’est qu’un problème de chaîne de certificats (les bases de certificats utilisées par le hôte et le noyau du navigateur sont différentes) → la navigation se poursuit, le noyau décidera lui-même.
 
 Si la navigation dépasse `win_url_timeout` secondes (par défaut 30) sans aboutir, elle passe à une page d'erreur et cesse de attendre indéfiniment.
 Définir ce champ sur `0` permet d'arrêter l'ensemble des pages de rétention et de revenir à l'ancienne fonctionnalité « navigation directe ».

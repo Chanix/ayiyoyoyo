@@ -44,9 +44,9 @@ L'entrée est déterminée par le champ `url` de `appchip.json`. Quatre modes d'
 Dans le JS de la page, appeler les capacités d'extension fournies par la base via `__A` :
 
 ```javascript
-// 调用 Python
-const r = await __A.python.exec('__result__ = 1 + 1');
-console.log(r.result);
+// 读取本地文件信息
+const info = await __A.fs.stat('data.json');
+console.log(info);
 
 // 读写剪贴板
 const text = await __A.clipboard.getText();

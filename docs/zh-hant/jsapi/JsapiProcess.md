@@ -75,7 +75,7 @@ params 字串依 shell 規則解析（Windows 上反斜杠按路徑字面保留�
 | msg | string | 結果描述 |
 
 ```javascript
-const res = await __A.process.executeWait('python', '--version');
+const res = await __A.process.executeWait('git', '--version');
 console.log(res.retcode, res.stdout, res.stderr);
 const res2 = await __A.process.executeWait('git', ['status', '-s'], 10);
 ```

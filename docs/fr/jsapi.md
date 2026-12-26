@@ -35,7 +35,7 @@ Après le déclenchement de l'événement `ayiyoyoyoReady`, l'événement onload
 | `sep_path`         | string | Séparateur de chemin de dossier       | 26.11.11.1 |
 | `token`            | string | Jeton                 | 26.11.11.1 |
 | `version_ayiyoyoyo` | string | Version du support          | 26.12.12.1 |
-| `version_python`   | string | Version Python intégrée     | 26.12.12.1 |
+
 
 [//]: # (\| `os_type`            \| chaîne \| système d'exploitation \| en plan \|)
 

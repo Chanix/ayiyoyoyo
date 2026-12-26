@@ -11,7 +11,7 @@ Linux (Wayland) et macOS ne le supportent pas actuellement, \`isAvailable()\` in
 
 Le déclenchement de distribution est identique à celui du panneau, avec trois niveaux de priorité :
 
-1. \`action\` : actions intégrées (show / hide / toggle / quit / reload), exécution côté Python, 0 délai ;
+1. \`action\` : actions intégrées (show / hide / toggle / quit / reload), exécutées côté support, 0 délai ;
 2. \`onClick\` : appel de fonction en callback, base renvoie la page (les fonctions dans la page seront automatiquement remplacées par id et transmises à la base) ;
 3. Pas de réponse : les événements sont ajoutés à la file, le frontend utilise \`pollEvents()\` pour les récupérer.
 
@@ -75,7 +75,7 @@ Enregistrer un raccourci global.
 Champ options :
 - \`id\` (str) : identifiant du raccourci ; en enregistrant à nouveau le même id, l'ancien sera d'abord désactivé.
 - \`combo\` (str) : combinaison de touches, comme \`Ctrl+Alt+K\`, touche modificatrice + une touche principale.
-- \`action\` (str, optionnel) : action intégrée, show / hide / toggle / quit / reload, exécutée côté Python.
+- \`action\` (str, optionnel) : action intégrée, show / hide / toggle / quit / reload, exécutée côté support.
 - \`onClick\` (fonction, optionnelle) : fonction de page appelée lors du déclenchement ; si elle est donnée en même temps que action, action prévaut.
 - \`callback\` (chaîne, optionnelle) : utilisé en interne, identifiant de callback généré après le pontage par la fonction de page.
 :::

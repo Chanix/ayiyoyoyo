@@ -1,12 +1,12 @@
 ---
 layout: doc
 title: "Qu'est-ce qu'ayiyoyoyo ?"
-description: "ayiyoyoyo est une base de mini-application locale : transforme des pages web et des outils IA en mini-applications de bureau capables de lire des fichiers, exécuter Python, se connecter à SQLite, pouvant être installées et mises à jour."
+description: "ayiyoyoyo est une base de mini-application locale : transforme les pages web et les outils IA en mini-applications de bureau capables de lire/écrire des fichiers, de se connecter à SQLite, et pouvant être installées et mises à jour."
 ---
 
 # Qu'est-ce qu'ayiyoyoyo ? {#what-is-ayiyoyoyo}
 
-**ayiyoyoyo est une base de mini-application locale** : transforme des pages web et des outils IA en mini-applications de bureau capables de lire des fichiers locaux, d'exécuter Python, de se connecter à SQLite, pouvant être installées et mises à jour.
+**ayiyoyoyo est une base de mini-application locale** : transforme les pages web et les outils IA en mini-applications de bureau capables de lire/écrire des fichiers locaux, de se connecter à SQLite, pouvant être installées et mises à jour.
 
 En une phrase : **Ce n'est pas seulement l'empaquetage de pages web, mais aussi une plateforme d'exécution, de création et de gestion de mini-applications locales.**
 
@@ -14,7 +14,7 @@ En une phrase : **Ce n'est pas seulement l'empaquetage de pages web, mais aussi 
 
 ## Elle se compose de quoi ?
 
-- **Base (en temps réel)** : Interface hébergée par WebView du système, intégrant 19 groupes de JSAPI (157 méthodes) permettant au frontend d'appeler directement des capacités locales telles que Python, fichiers, SQLite, processus, clavier, barre de tâches, raccourcis rapides, etc.
+- **Base (en temps réel)** : utilise le WebView du système pour porter l’interface, avec 19 groupes de JSAPI intégrés (157 méthodes), permettant au frontend d’appeler directement les capacités locales telles que les fichiers, SQLite, processus, clavier, barre des tâches, raccourcis rapides, etc.
 - **Appchip** : Unité de fonctionnement centrale sur la base. Chaque petite application possède ses propres `appchip.json`, répertoire programme, répertoire données et répertoire données navigateur.
 - **Gestionnaire de mini-applications** : Petite application par défaut. Recherche, tri, fixation, classification par étiquettes, installation, vérification des mises à jour, modification des attributs se font ici.
 - **DevKit** : Suite d'outils pour petites applications, permettant l'empaquetage intelligent depuis un URL, l'empaquetage de sites locaux ou la création de petites applications à partir de zéro.
@@ -22,7 +22,7 @@ En une phrase : **Ce n'est pas seulement l'empaquetage de pages web, mais aussi 
 
 ## Capacités principales
 
-- **Capacités locales** : Le JavaScript appelle Python/PyPI via `__A`, lit et écrit des fichiers, accède à SQLite, exécute des sous-processus, appelle les API système ; il peut faire tout ce qu'une page web peut faire, ainsi que des tâches locales que la page web ne peut pas accomplir.
+- **Capacités locales** : JavaScript lit/écrit des fichiers via `__A`, accède à SQLite, exécute des sous-processus, appelle les API système ; il peut faire tout ce qu’une page web peut faire, et effectuer des tâches locales que la page web ne peut pas faire.
 - **Quatre modes de fonctionnement** : Mode serveur distant, mode serveur local, mode fichier, mode HTML inline, voir [Modes de fonctionnement](/fr/run-modes).
 - **Cycle de vie des petites applications** : Installation (zip / lien), vérification des mises à jour, tolérance aux pannes sans destruction des fichiers existants, mise à niveau conservant les données ; le protocole de mise à jour se trouve dans [Publication et mise à niveau](/fr/appchip-update).
 - **Portabilité verte** : Décompresser et utiliser immédiatement, sans écrire dans le registre, sans dépendre d'un installateur ; la migration ou la sauvegarde nécessitent simplement de copier l'intégralité du répertoire.
@@ -33,7 +33,7 @@ En une phrase : **Ce n'est pas seulement l'empaquetage de pages web, mais aussi 
 ## Pour qui est-ce adapté
 
 - Mini-application pour encapsuler les sites web fréquemment utilisés, tout en conservant les données d'authentification et les données locales pour l'utilisateur ;
-- Développeurs souhaitant transformer des outils locaux en HTML / Python en mini-application installables et évolutives ;
+- Les développeurs qui doivent transformer du HTML local / des outils locaux en mini-applications installables et mises à jour ;
 - Utilisateurs cherchant un outil efficace permettant de gérer plusieurs mini-applications et de contrôler l'installation et les mises à jour ;
 - Personnes souhaitant générer des outils locaux avec l'IA plutôt qu'en ajoutant une nouvelle fenêtre web (développement du canal IA).
 

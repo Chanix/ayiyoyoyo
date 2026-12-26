@@ -11,7 +11,7 @@ Linux(Wayland) 与 macOS 当前不支持，\`isAvailable()\` 会给出原因。
 
 触发分发与托盘一致，三层优先级：
 
-1. \`action\`：内置动作（show / hide / toggle / quit / reload），Python 侧执行，0 延迟；
+1. \`action\`：内置动作（show / hide / toggle / quit / reload），基座侧执行，0 延迟；
 2. \`onClick\`：函数回调，基座推回页面（页面里的函数会自动换成 id 传给基座）；
 3. 都不给：事件进队列，前端用 \`pollEvents()\` 取。
 
@@ -75,7 +75,7 @@ setInterval(async () => {
 options 字段：
 - \`id\` (str)：热键标识，重复注册同一个 id 会先注销旧的。
 - \`combo\` (str)：组合键，如 \`Ctrl+Alt+K\`，修饰键 + 一个主键。
-- \`action\` (str, optional)：内置动作，show / hide / toggle / quit / reload，在 Python 侧执行。
+- \`action\` (str, optional)：内置动作，show / hide / toggle / quit / reload，在基座侧执行。
 - \`onClick\` (function, optional)：触发时调用的页面函数；与 action 同时给时 action 优先。
 - \`callback\` (str, optional)：内部用，页面函数过桥后产生的回调 id。
 :::

@@ -10,7 +10,7 @@ Design considerations:
 - request synchronously blocks until the response is obtained, returning {ok, status, headers, text, json, error}.
 - ok=True indicates the request is completed and a response has been obtained (this does not mean that status is 2xx).
 - ok=False indicates connection failure, timeout, DNS/SSL errors, or other "no response obtained" scenarios.
-- Making requests on the Python side, bypassing CORS/Origin restrictions of the frontend fetch in inline HTML mode.
+- Request sent on the base side, bypassing CORS/Origin restrictions from inline HTML mode frontend fetch.
 - Zero new dependencies, based on urllib.
 - Does not support progress and cancellation; for large file transfers, use JsapiDownload.
 

@@ -10,11 +10,11 @@ description: "Questions fréquentes sur le produit ayiyoyoyo : différences avec
 
 ### ayiyoyoyo et Pake / Nativefier, quelle est la différence ?
 
-Pake et Nativefier servent principalement à compiler des pages web en environnement de bureau ; ayiyoyoyo, en plus d’emballer des pages web, permet aux mini-applications d’accéder à des fichiers locaux, à Python et à SQLite, et gère l’installation, les mises à jour et les rollbacks du système. Pour un minimum d’enveloppe web, Pake / PakePlus est plus adapté ; pour des capacités locales et une gestion à long terme, on choisit ayiyoyoyo. Une comparaison complète se trouve dans [Choix et comparaison](/fr/compare).
+Pake et Nativefier servent principalement à compiler des pages web en environnement de bureau ; en plus d'envelopper des pages web, ayiyoyoyo permet également aux petites applications de lire et d'écrire des fichiers locaux, de se connecter à SQLite, et de gérer les installations, mises à jour et rollbacks du système. Pour un environnement web minimal, Pake / PakePlus sont plus adaptés ; pour des capacités locales et une gestion à long terme, optez pour ayiyoyoyo. Une comparaison complète est disponible dans [choix et comparaison](/fr/compare).
 
 ### Faut-il savoir écrire du code ?
 
-Pas nécessairement. DevKit permet de créer des mini-applications depuis une adresse web, le gestionnaire peut installer, mettre à jour et modifier les attributs ; pour utiliser des capacités avancées comme Python local ou fichiers, ou faire écrire par l’IA, il faut alors écrire du code.
+Pas nécessairement. DevKit peut créer une mini-application depuis un URL, et le gestionnaire peut installer, mettre à jour, modifier les propriétés ; pour utiliser des capacités avancées telles que des fichiers locaux ou une base de données, ou permettre à l’IA de rédiger du code, il faudra écrire un code supplémentaire.
 
 ### Est-ce gratuit ?
 

@@ -10,11 +10,11 @@ description: "Häufige Fragen zu ayiyoyoyo Produkten und Entwicklung: Unterschie
 
 ### ayiyoyoyo und Pake / Nativefier unterscheiden sich wie?
 
-Pake und Nativefier konvertieren hauptsächlich Webseiten in Desktop-Hüllen; ayiyoyoyo verpackt Webseiten und ermöglicht es Mini-Apps, lokale Dateien, Python und SQLite zu nutzen sowie das System für Installationen, Updates und Rollbacks zu verwalten. Bei minimaler Web-Hülle sind Pake / PakePlus besser geeignet; bei Bedarf an lokalen Fähigkeiten und langfristiger Verwaltung wählt man ayiyoyoyo. Eine vollständige Vergleichstabelle finden Sie unter [Wahl und Vergleich](/de/compare).
+Pake und Nativefier konvertieren hauptsächlich Webseiten in Desktop-Hüllen; neben der Verpackung von Webseiten ermöglicht ayiyoyoyo es Mini-Apps, lokale Dateien zu lesen und zu schreiben, SQLite zu verbinden und die Verwaltung von Installationen, Aktualisierungen und Rollbacks zu steuern. Bei minimaler Webseiten-Hülle sind Pake/PakePlus besser geeignet; bei Bedarf an lokalen Fähigkeiten und langfristiger Verwaltung wählen Sie ayiyoyoyo. Eine vollständige Gegenüberstellung finden Sie in [Wahl und Vergleich](/de/compare).
 
 ### Muss man Programmieren können?
 
-Nicht unbedingt. DevKit kann Mini-Apps über eine Webadresse erstellen, der Manager kann Installationen, Updates und Eigenschaften bearbeiten; um fortgeschrittene Funktionen wie lokales Python oder Dateien zu nutzen oder bei AI-Hilfe zur Textverfassung Code zu schreiben, ist dies möglich.
+Nicht unbedingt. DevKit kann über eine Webadresse Mini-Apps erstellen, der Manager kann installieren, aktualisieren und Eigenschaften bearbeiten; um erweiterte Funktionen wie lokale Dateien oder Datenbanken zu nutzen oder Code nachträglich zu schreiben, wenn ein KI-Tool schreibt.
 
 ### Ist es kostenlos?
 

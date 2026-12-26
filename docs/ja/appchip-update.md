@@ -71,7 +71,7 @@ layout: doc
 - **ベースリポジトリが提供するツールを使用**（推奨）：ayiyoyoyo-coreリポジトリのルートディレクトリで実行
 
   ```
-  python tools/make_update_json.py myapp-1.0.1.zip --version 1.0.1
+  uv run tools/make_update_json.py myapp-1.0.1.zip --version 1.0.1
   ```
 
 スクリプトはあなたが持っているこのzipを読み取り、`sha256` / `size`を計算し、`update.json`内で`url`をzipファイル名として書き出す（相対アドレス、zipと`update.json`を同じディレクトリに配置するのに適している）。zipが他のアドレスにある場合は`--url https://...`を付ける。また、パッケージ内のリストが解析可能かどうか、パッケージ内の`version`が`--version`と等しいかどうか、`id`があるかどうかも自動チェックする。

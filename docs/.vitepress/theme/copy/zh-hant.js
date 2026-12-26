@@ -7,7 +7,7 @@ export default {
       "將網頁和 AI 小工具，",
       "變成能運作的桌面小應用"
     ],
-    "subtitle": "ayiyoyoyo 讓網頁和 AI 生成的小工具變成真正的桌面應用：能讀取本地檔案、執行 Python、連接 SQLite；能安裝、能升級，資料留在自己電腦上。",
+    "subtitle": "ayiyoyoyo 將網頁及 AI 生成的小工具變成真正的桌面應用程式：能讀寫本地檔案、連接 SQLite、呼叫系統功能；能安裝、能升級，資料留在自己電腦上。",
     "primary": {
       "label": "下載 ayiyoyoyo",
       "href": "https://github.com/Chanix/ayiyoyoyo-release/releases/latest"
@@ -96,7 +96,7 @@ export default {
       {
         "tag": "本地功能",
         "title": "不僅是網頁殼",
-        "body": "前端直接呼叫 Python、讀寫本地檔案、連接 SQLite，接入 PyPI 及系統能力。網頁能做的事它都能做，網頁做不到的本地功能也能處理。"
+        "body": "前端直接呼叫本地功能：讀寫檔案、連接 SQLite、執行子進程、呼叫系統介面。網頁能做到的它都能做到，網頁做不到的本地工作也能處理。"
       },
       {
         "tag": "生命週期",
@@ -162,7 +162,7 @@ export default {
       },
       {
         "title": "檔案與批次處理",
-        "body": "批量重命名、整理、轉換檔案，直接呼叫 Python 處理。"
+        "body": "批量重命名、整理、轉換檔案，直接操作本地檔案與資料。"
       },
       {
         "title": "個人知識與筆記",
@@ -197,7 +197,7 @@ export default {
         "fit": "WebCatalog 等"
       },
       {
-        "need": "需要本地檔案、Python、SQLite 能力",
+        "need": "需要本地檔案、SQLite 等本地能力",
         "fit": "ayiyoyoyo",
         "ours": true
       },
@@ -259,11 +259,11 @@ export default {
     "items": [
       {
         "q": "ayiyoyoyo 同 Pake / Nativefier 有什麼區別？",
-        "a": "Pake、Nativefier 主要是將網頁編譯成桌面殼；ayiyoyoyo 除了包裝網頁，還能讓小應用程式呼叫本地檔案、Python 和 SQLite，並管理系統安裝、更新和回滾。只需要最小的網頁殼時，Pake / PakePlus 更合適；需要本地能力與長期管理時選 ayiyoyoyo。"
+        "a": "Pake、Nativefier 主要是將網頁編譯成桌面殼；ayiyoyoyo 除了包裝網頁，還能讓小應用程式讀寫本地檔案、連接 SQLite，並管理系統安裝、更新和回滾。只需要最小網頁殼時，Pake / PakePlus 更合適；需要本地功能和長期管理時選 ayiyoyoyo。"
       },
       {
         "q": "一定要會寫程式嗎？",
-        "a": "不一定。DevKit 可以從網址建立小應用，管理器可以安裝、更新、編輯屬性；若要使用本地 Python、檔案等進階能力，或讓 AI 代寫時可以再寫程式。"
+        "a": "不一定。DevKit 可以從網址建立小應用，管理員可以安裝、更新、編輯屬性；若要使用本地檔案、資料庫等進階功能，或讓 AI 代寫時可以再寫程式碼。"
       },
       {
         "q": "小應用的資料保存在哪裡？",

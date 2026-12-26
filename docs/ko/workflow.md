@@ -44,9 +44,9 @@ DevKit를 열고 '원격 웹사이트 패키징' 또는 '로컬 웹사이트 패
 페이지 JS 내에서 `__A`를 통해 베이스가 제공하는 확장 기능을 호출합니다:
 
 ```javascript
-// 调用 Python
-const r = await __A.python.exec('__result__ = 1 + 1');
-console.log(r.result);
+// 读取本地文件信息
+const info = await __A.fs.stat('data.json');
+console.log(info);
 
 // 读写剪贴板
 const text = await __A.clipboard.getText();

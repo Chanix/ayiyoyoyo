@@ -7,7 +7,7 @@ export default {
       "Webseiten und AI-Tools,",
       "in funktionierende Desktop-Mini-Apps verwandeln"
     ],
-    "subtitle": "ayiyoyoyo verwandelt Webseiten und von AI generierte Tools in echte Desktop-Anwendungen: Lesen lokaler Dateien, Python ausführen, SQLite verbinden; Installation und Upgrade möglich, Daten bleiben auf dem eigenen Computer.",
+    "subtitle": "ayiyoyoyo macht Webseiten und von KI generierte Mini-Tools zu echten Desktop-Anwendungen: können lokale Dateien lesen und schreiben, SQLite verbinden, Systemfunktionen aufrufen; können installiert und aktualisiert werden, Daten bleiben auf dem eigenen Computer.",
     "primary": {
       "label": "Download von ayiyoyoyo",
       "href": "https://github.com/Chanix/ayiyoyoyo-release/releases/latest"
@@ -96,7 +96,7 @@ export default {
       {
         "tag": "Lokale Funktionen",
         "title": "Nicht nur Web-Hülle",
-        "body": "Die Frontend-Seite ruft direkt Python auf, liest und schreibt in lokale Dateien, verbindet sich mit SQLite und steuert PyPI sowie Systemfunktionen an. Was eine Webseite kann, kann sie auch; was eine Webseite nicht kann, das lokale Leben kann sie ebenfalls erledigen."
+        "body": "Frontend ruft direkt lokale Funktionen auf: Dateien lesen und schreiben, SQLite verbinden, Subprozesse ausführen, System-Schnittstellen aufrufen. Was eine Webseite kann, kann sie auch tun; was eine Webseite nicht kann, kann auch lokal erledigt werden."
       },
       {
         "tag": "Lebenszyklus",
@@ -162,7 +162,7 @@ export default {
       },
       {
         "title": "Dateien und Batchverarbeitung",
-        "body": "Batch-Überschreibungen, Organisation, Dateikonvertierung – direkte Aufruf von Python zur Verarbeitung."
+        "body": "In Massen umbenennen, organisieren, Dateien konvertieren, direkt mit lokalen Dateien und Daten arbeiten."
       },
       {
         "title": "Persönliche Kenntnisse und Notizen",
@@ -197,7 +197,7 @@ export default {
         "fit": "WebCatalog usw."
       },
       {
-        "need": "Benötigung von Fähigkeiten für lokale Dateien, Python, SQLite",
+        "need": "Benötigt lokale Fähigkeiten wie lokale Dateien und SQLite",
         "fit": "ayiyoyoyo",
         "ours": true
       },
@@ -259,11 +259,11 @@ export default {
     "items": [
       {
         "q": "ayiyoyoyo und Pake / Nativefier unterscheiden sich wie?",
-        "a": "Pake und Nativefier konvertieren hauptsächlich Webseiten in Desktop-Hüllen; ayiyoyoyo verpackt nicht nur Webseiten, sondern ermöglicht es auch kleinen Anwendungen, lokale Dateien, Python und SQLite zu nutzen sowie das System für Installationen, Updates und Rollbacks zu verwalten. Bei minimaler Webseiten-Hülle sind Pake / PakePlus besser geeignet; bei Bedarf an lokalen Fähigkeiten und langfristiger Verwaltung wählen Sie ayiyoyoyo."
+        "a": "Pake und Nativefier kompilieren hauptsächlich Webseiten in Desktop-Hüllen; außer dem Verpacken von Webseiten kann ayiyoyoyo auch Mini-Anwendungen dazu bringen, lokale Dateien zu lesen und zu schreiben, SQLite zu verbinden sowie Systeminstallationen, Updates und Rollbacks zu verwalten. Bei minimaler Webseiten-Hülle sind Pake / PakePlus besser geeignet; bei Bedarf an lokalen Funktionen und langfristiger Verwaltung wählen Sie ayiyoyoyo."
       },
       {
         "q": "Muss man Programmieren können?",
-        "a": "Nicht unbedingt. DevKit kann Mini-Apps über eine Webadresse erstellen, der Manager kann Installationen, Updates und Eigenschaften bearbeiten; um fortgeschrittene Funktionen wie lokales Python oder Dateien zu nutzen oder bei AI-Hilfe zur Textverfassung Code zu schreiben, ist dies möglich."
+        "a": "Nicht unbedingt. DevKit kann über eine Webadresse Mini-Apps erstellen, der Manager kann installieren, aktualisieren und Eigenschaften bearbeiten; um erweiterte Funktionen wie lokale Dateien oder Datenbanken zu nutzen oder Code nachträglich zu schreiben, wenn ein KI-Tool schreibt."
       },
       {
         "q": "Wo werden die Daten von Mini-Apps gespeichert?",

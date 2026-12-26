@@ -403,7 +403,7 @@ r.ok && r.sha256 === item.sha256;
 Obtenir les métadonnées de la path.
 
 ::: info Remarque
-Path ordinaire suit les symboles de lien (conforme à Python \`stat\`) ; les symboles de lien suspendus ne sont pas considérés comme « inexistants » —
+Symbole de chemin normal suivant les liens symboliques (conforme au support \`stat\`) ; les liens symboliques suspendus ne sont pas considérés comme « inexistants » —
 Renvoie ok=True, info contenant les informations propres au lien (is_symlink=True, is_file/is_dir=False).
 :::
 

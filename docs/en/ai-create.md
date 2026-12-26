@@ -33,7 +33,7 @@ Users do not need to type `appchip.json` by hand, and should also try to avoid c
 | Component | Function | Status |
 |---|---|---|
 | `ayiyoyoyo` CLI | Executes creation, validation, packaging, installation, listing/opening of mini-apps without an interface; supports `--json` and stable exit codes | Planned |
-| Mini-app templates | Provides a replicable skeleton for local data, file processing, Python tools, etc. | Planned |
+| Mini-app templates | Provides a replicable skeleton for local data, file processing, etc. | Planned |
 | `appchip.json` JSON Schema | Enables tools/ editors to validate fields and types | Planned |
 | Product-level `llms.txt` | Enables AI to extract product descriptions, quick starts, limitations, and examples | Currently only JSAPI reference (`/llms.txt`) is available; product entry plan |
 | Official Agent Skill | Tells AI when to choose ayiyoyoyo, how to create/validate/install/troubleshoot | Planned |
@@ -43,7 +43,7 @@ Users do not need to type `appchip.json` by hand, and should also try to avoid c
 
 - It is a **local directory + manifest**; AI can generate it like writing a regular frontend project
 - There are clear `appchip.json` and packaging/updating protocols; the product can be verified, installed, and upgraded;
-- Mini-apps can call local Python, files, and SQLite, making them suitable for "AI-generated local tools" rather than just web pages;
+- Mini-apps can read/write local files, access SQLite, and are suitable for "AI-generated local mini-tools" rather than just web pages;
 - The base handles windows, data directories, updates, and rollbacks; AI does not need to write its own desktop shell.
 
 ## What can be done first right now

@@ -41,7 +41,7 @@ ayiyoyoyo максимально упаковал среду запуска; п�
 Требуется встроенный WebKit2 версии 2.22 или выше GTK в системе. Например, в Debian/Ubuntu:
 
 ```bash
-sudo apt install python3-gi python3-gi-cairo gir1.2-gtk-3.0 gir1.2-webkit2-4.1
+sudo apt install gir1.2-gtk-3.0 gir1.2-webkit2-4.1
 ```
 
 Другие дистрибутивы используют собственные менеджеры пакетов; подробности см. в соответствующих документах.

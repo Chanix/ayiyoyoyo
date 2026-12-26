@@ -35,7 +35,7 @@ After the `ayiyoyoyoReady` event is triggered, the onloaded event will continue 
 | `sep_path`         | string | Directory path delimiter       | 26.11.11.1 |
 | `token`            | string | Token                 | 26.11.11.1 |
 | `version_ayiyoyoyo` | string | Base version number          | 26.12.12.1 |
-| `version_python`   | string | Built-in Python version     | 26.12.12.1 |
+
 
 [//]: # (\| `os_type`            \| string \| Operating system \| Planned \|)
 

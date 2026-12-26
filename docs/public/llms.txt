@@ -853,7 +853,7 @@ r.ok && r.sha256 === item.sha256;
 
 - 参数：`path`（string）路径
 - 返回：`object` {ok(boolean): 是否成功；msg(string): 结果描述；info(object | null): 元信息，含 size / mtime / ctime / is_file / is_dir / is_symlink / mode}
-- 注意：普通路径跟随符号链接（与 Python `stat` 一致）；悬空符号链接不算「不存在」——；返回 ok=True，info 为该链接自身的信息（is_symlink=True、is_file/is_dir=False）
+- 注意：普通路径跟随符号链接（与 基座 `stat` 一致）；悬空符号链接不算「不存在」——；返回 ok=True，info 为该链接自身的信息（is_symlink=True、is_file/is_dir=False）
 
 ```javascript
 const res = await __A.fs.stat('C:/a.txt');
@@ -894,7 +894,7 @@ Linux(Wayland) 与 macOS 当前不支持，`isAvailable()` 会给出原因。
 
 触发分发与托盘一致，三层优先级：
 
-1. `action`：内置动作（show / hide / toggle / quit / reload），Python 侧执行，0 延迟；
+1. `action`：内置动作（show / hide / toggle / quit / reload），基座侧执行，0 延迟；
 2. `onClick`：函数回调，基座推回页面（页面里的函数会自动换成 id 传给基座）；
 3. 都不给：事件进队列，前端用 `pollEvents()` 取
 
@@ -939,7 +939,7 @@ setInterval(async () => {
 
 - 参数：`options`（object）配置项，字段见下方说明
 - 返回：注册结果；`object` {ok(boolean): 是否注册成功；id(string): 热键标识，原样返回；combo(string): 成功时是规范化后的组合键写法（如 Ctrl+Alt+K）；reason(string): 失败原因：conflict / unsupported / invalid_combo / unknown action}
-- 注意：options 字段：；`id` (str)：热键标识，重复注册同一个 id 会先注销旧的；`combo` (str)：组合键，如 `Ctrl+Alt+K`，修饰键 + 一个主键；`action` (str, optional)：内置动作，show / hide / toggle / quit / reload，在 Python 侧执行；`onClick` (function, optional)：触发时调用的页面函数；与 action 同时给时 action 优先；`callback` (str, optional)：内部用，页面函数过桥后产生的回调 id
+- 注意：options 字段：；`id` (str)：热键标识，重复注册同一个 id 会先注销旧的；`combo` (str)：组合键，如 `Ctrl+Alt+K`，修饰键 + 一个主键；`action` (str, optional)：内置动作，show / hide / toggle / quit / reload，在 基座侧执行；`onClick` (function, optional)：触发时调用的页面函数；与 action 同时给时 action 优先；`callback` (str, optional)：内部用，页面函数过桥后产生的回调 id
 
 ```javascript
 await __A.hotkey.register({ id: 'toggle', combo: 'Ctrl+Alt+K', action: 'toggle' });
@@ -965,7 +965,7 @@ await __A.hotkey.unregister('toggle');
 - request 同步阻塞到拿到响应，返回 {ok, status, headers, text, json, error}。
 - ok=True 表示请求完成并拿到响应（不代表 status 是 2xx）。
 - ok=False 表示连接失败、超时、DNS/SSL 错误等“没拿到响应”的情况。
-- 在 Python 侧发请求，绕开内联 HTML 模式下前端 fetch 的 CORS/Origin 限制。
+- 在 基座侧发请求，绕开内联 HTML 模式下前端 fetch 的 CORS/Origin 限制。
 - 零新依赖，基于 urllib。
 - 不支持进度和取消；大文件传输请用 JsapiDownload
 
@@ -1294,7 +1294,7 @@ if (res.ok) console.log('pid:', res.pid);
 - 注意：bin_name 为命令名（而非绝对路径）时需在 PATH 中；cmd 内置命令（如 dir、echo）需自行经 `cmd /c` 调用；params 字符串按 shell 规则解析（Windows 上反斜杠按路径字面保留，含空格请加引号）；也可以直接传字符串数组（不做拆分，推荐）；输出按本机编码/UTF-8 自动识别解码（不再硬编码 utf-8）；超过 timeout 会杀掉子进程并返回 ok=false（msg 以 'Timeout' 开头）
 
 ```javascript
-const res = await __A.process.executeWait('python', '--version');
+const res = await __A.process.executeWait('git', '--version');
 console.log(res.retcode, res.stdout, res.stderr);
 const res2 = await __A.process.executeWait('git', ['status', '-s'], 10);
 ```
@@ -1392,53 +1392,6 @@ const res = await __A.process.suspend(1234);
 
 ```javascript
 const res = await __A.process.terminate(1234);
-```
-
-## python
-
-Python 支持
-
-向前端 JS 提供执行 Python 源码/文件的能力。
-
-约束与限制：
-- 脚本之间环境相互隔离，每次执行新建命名空间；
-- 基座不主动注入宿主对象（命名空间只有 __name__ / __file__ / __builtins__），
-  但 __builtins__ 是完整的，脚本仍可 import 宿主模块，来源需自行信任；
-- 脚本可自由 import 任意已安装的 PyPI 包；
-- 没有执行超时：脚本死循环会让这次调用一直不返回（不阻塞基座主线程）；
-- 并发调用在基座侧串行执行——stdout 重定向是进程级全局，并行会串台；
-- 通过约定 __result__ 向 JS 回传结果。
-
-返回结构（所有方法统一）：
-```
-{'ok': True,  'result': <__result__>, 'error': '', 'traceback': '', 'stdout': '...'}
-{'ok': False, 'result': None, 'error': '...', 'traceback': '...', 'stdout': '...'}
-```
-
-- 注意：__result__ 会经过 Python → JavaScript 转换，仅支持部分类型：；|   Python   | JavaScript     |；|:------:|:-------|；| bool | boolean |；| int / float | number |；| str | string |；| list / tuple | Array |；| dict | Object |
-- 危险：通过本模块可以获得 python 的强大能力，使用风险自担
-
-### exec(pysrc) -> dict[str, any]
-
-执行一段 Python 源码，返回结构化结果
-
-- 参数：`pysrc`（string）python 源代码
-- 返回：`dict[str, any]` 参见上面的 __返回结构__
-
-```javascript
-await __A.python.exec("__result__ = 12345");
-```
-
-### execFile(py_filepath) -> dict[str, any]
-
-执行指定的 python 文件
-
-- 参数：`py_filepath`（string）python 文件路径
-- 返回：`dict[str, any]` 参见上面的 __返回结构__
-- 注意：相对路径按进程当前工作目录（appdata）解析，建议传绝对路径
-
-```javascript
-await __A.python.execFile("D:/appchips/hello/plugins/hello.py");
 ```
 
 ## runtime
@@ -2009,7 +1962,7 @@ X11 与 Wayland 会话都可用（deepin 23、KDE、带 AppIndicator 扩展的 U
 各方法返回“不支持”。接口按全功能固定，后端可替换。
 
 事件回传有三种方式，优先级从高到低：
-1. 菜单项写 `action: 'show'|'hide'|'quit'|'reload'` —— 基座直接在 Python 侧执行，
+1. 菜单项写 `action: 'show'|'hide'|'quit'|'reload'` —— 基座直接在 基座侧执行，
    0 延迟，页面出问题也能用；
 2. 菜单项写 `onClick: function` —— 点击时基座立刻推回页面执行，不走轮询；
 3. 都不写 —— 点击事件进队列，由前端 pollEvents 轮询取
@@ -2106,7 +2059,7 @@ await __A.tray.setIcon(normalB64);
 更新当前小应用的托盘菜单。
 
 点击后的响应方式（优先级从高到低）：
-1. `action`：内置动作，Python 侧直接执行，0 延迟，页面出问题也能用。
+1. `action`：内置动作，基座侧直接执行，0 延迟，页面出问题也能用。
    可选 'show' | 'hide' | 'quit' | 'reload'。
 2. `onClick`：写一个函数，点击时由基座立刻推回页面执行（不走轮询）。
    页面刷新后回调会自动失效并退回事件队列。

@@ -403,7 +403,7 @@ r.ok && r.sha256 === item.sha256;
 Erhalten der Metadaten des Pfads.
 
 ::: info Hinweis
-Normaler Pfad folgt Symbollinks (entspricht Python \`stat\`); leere Symbollinks gelten nicht als „nicht existierend“ —
+Normale Pfadfolge folgt Symbolverlinkungen (entspricht \`stat\`); hängende Symbolverlinkungen gelten nicht als „nicht existierend“——
 Gibt ok=True zurück, info enthält die Informationen des Links selbst (is_symlink=True, is_file/is_dir=False).
 :::
 

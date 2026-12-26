@@ -35,7 +35,7 @@ window.addEventListener('ayiyoyoyoReady', function () {
 | `sep_path`         | string | ディレクトリパス区切り文字       | 26.11.11.1 |
 | `token`            | string | トークン                 | 26.11.11.1 |
 | `version_ayiyoyoyo` | string | ベースバージョン番号          | 26.12.12.1 |
-| `version_python`   | string | 内蔵 Python バージョン     | 26.12.12.1 |
+
 
 [//]: # (\| `os_type`            \| string \| オペレーティングシステム \| 計画中 \|)
 

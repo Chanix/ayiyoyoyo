@@ -11,7 +11,7 @@ Linux(Wayland)과 macOS는 현재 지원되지 않으며, \`isAvailable()\`는 �
 
 분배 트리거는 트레이와 동일하며, 3단계 우선순위가 있습니다:
 
-1. \`action\`: 내장 액션(show / hide / toggle / quit / reload), Python 측에서 실행, 지연 시간 0;
+1. \`action\`: 내장 동작(show / hide / toggle / quit / reload), 기반 측에서 실행, 0 지연;
 2. \`onClick\`: 함수 콜백, 베이스가 페이지를 다시 전송(페이지 내 함수는 자동으로 id로 변환되어 베이스에 전달됨);
 3. 아무것도 주지 않음: 이벤트가 대기열에 들어가고, 프론트엔드는 \`pollEvents()\`를 사용해 가져옵니다.
 
@@ -75,7 +75,7 @@ setInterval(async () => {
 options 필드:
 - \`id\` (str): 핫키 식별자, 동일한 id를 중복 등록하면 기존 값이 먼저 해제됩니다.
 - \`combo\` (str): 조합 키, 예: \`Ctrl+Alt+K\`, 조작 키 + 주 키.
-- \`action\` (str, optional): 내장 동작, show / hide / toggle / quit / reload, Python 측에서 실행됨.
+- \`action\` (str, 선택적): 내장 동작, show / hide / toggle / quit / reload, 기반 측에서 실행.
 - \`onClick\` (함수, 선택적)：발동 시 호출되는 페이지 함수; action과 동시에 제공될 경우 action이 우선된다.
 - \`callback\` (문자열, 선택적): 내부 사용용, 페이지 함수를 통해 전달된 콜백 id.
 :::

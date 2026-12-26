@@ -71,7 +71,7 @@ layout: doc
 - **기반 저장소에서 제공하는 도구 사용**(권장): ayiyoyoyo-core 저장소 루트 디렉터리에서 실행
 
   ```
-  python tools/make_update_json.py myapp-1.0.1.zip --version 1.0.1
+  uv run tools/make_update_json.py myapp-1.0.1.zip --version 1.0.1
   ```
 
 스크립트는 사용자에게 있는 이 zip 파일을 읽어서 `sha256` / `size`를 계산하고, `update.json` 안에서 `url`를 zip 파일 이름으로 작성합니다 (상대 경로이며, zip과 `update.json`가 같은 디렉터리에 있기에 적합). zip이 다른 경로에 있을 경우에는 `--url https://...`를 붙입니다. 또한 패키지 내 목록이 해석될 수 있는지, 패키지 내 `version`가 `--version`와 같는지, `id`가 있는지도 자체 검사를 합니다.

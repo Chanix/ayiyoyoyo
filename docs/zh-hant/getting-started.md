@@ -41,7 +41,7 @@ ayiyoyoyo 已盡量打包好運行環境；如果啟動異常，可以檢查以�
 需要系統內建 WebKit2 2.22 或以上版本的 GTK。例如 Debian/Ubuntu 系列：
 
 ```bash
-sudo apt install python3-gi python3-gi-cairo gir1.2-gtk-3.0 gir1.2-webkit2-4.1
+sudo apt install gir1.2-gtk-3.0 gir1.2-webkit2-4.1
 ```
 
 其他發行版使用各自的包管理程式，具體請參閱相關文件。

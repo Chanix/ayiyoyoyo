@@ -71,7 +71,7 @@ Mode de génération : choisir l'une des deux options
 - Utiliser l'outil fourni par le dépôt de base (recommandé) : exécuter dans le répertoire racine du dépôt ayiyoyoyo-core
 
   ```
-  python tools/make_update_json.py myapp-1.0.1.zip --version 1.0.1
+  uv run tools/make_update_json.py myapp-1.0.1.zip --version 1.0.1
   ```
 
 Le script lit le fichier zip que vous avez sous la main, calculant `sha256` / `size`, et dans `update.json`, convertit `url` en nom de fichier zip (adresse relative, adaptée au fait que le zip et `update.json` se trouvent dans le même dossier). Lorsque le zip se trouve à une autre adresse, on ajoute `--url https://...`. Il effectue également un contrôle interne pour vérifier si la liste du paquet peut être analysée, si `version` au sein du paquet est égal à `--version`, et s'il contient `id`.

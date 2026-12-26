@@ -33,7 +33,7 @@ Nutzer müssen `appchip.json` nicht manuell eingeben und sollten möglichst auch
 | Teil | Funktion | Status |
 |---|---|---|
 | `ayiyoyoyo` CLI | Führt ohne Oberfläche die Erstellung, Validierung, Verpackung, Installation, Auflistung/Öffnen von Mini-Apps aus; unterstützt `--json` und stabile Ausgabecodes | Planung |
-| Mini-App-Vorlagen | Bietet lokale Daten, Dateiverarbeitung, Python-Tools und andere kopierbare Grundstrukturen | Planung |
+| Mini-App-Vorlagen | Bietet ein kopierbares Rückgrat für lokale Daten, Dateiverarbeitung usw. | Planung |
 | `appchip.json` JSON Schema | Lässt Werkzeuge/Editoren Felder und Typen überprüfen | Planung |
 | Produkt-Level-`llms.txt` | Lässt AI Produktbeschreibungen, Einstieg, Einschränkungen und Beispiele extrahieren | Derzeit gibt es nur eine Referenz zu JSAPI (`/llms.txt`); im Plan für den Produktzugang |
 | Offizieller Agent Skill | Gibt AI an, wann ayiyoyoyo gewählt werden soll, wie er erstellt/überprüft/installiert/behandelt wird | Planung |
@@ -43,7 +43,7 @@ Nutzer müssen `appchip.json` nicht manuell eingeben und sollten möglichst auch
 
 - Es ist eine **lokale Verzeichnisstruktur + Liste**, die AI wie bei der Erstellung eines normalen Frontend-Projekts generieren kann;
 - Es gibt klare `appchip.json` und Verpackungs-/Aktualisierungsprotokolle; das Produkt kann überprüft, installiert und aktualisiert werden;
-- Die Mini-App kann lokale Python-, Datei- und SQLite-Dienste aufrufen und eignet sich für „lokale Tools, die durch KI erzeugt wurden“, anstatt nur für eine Webseite;
+- Mini-Apps können lokale Dateien lesen und schreiben sowie SQLite nutzen; sie eignen sich für „lokale Mini-Tools generiert durch AI“ und nicht nur für Webseiten;
 - Der Basisframework ist für Fenster, Datenordner, Updates und Rollback verantwortlich; die KI muss keine eigene Desktop-Hülle schreiben.
 
 ## Was kann man aktuell zuerst tun

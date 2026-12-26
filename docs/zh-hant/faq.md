@@ -10,11 +10,11 @@ description: "ayiyoyoyo 產品與開發常見問題：與 Pake 的差異、系�
 
 ### ayiyoyoyo 同 Pake / Nativefier 有什麼區別？
 
-Pake、Nativefier 主要是將網頁編譯成桌面外殼；ayiyoyoyo 除了包裝網頁，還能讓小應用呼叫本地檔案、Python 和 SQLite，並管理系統安裝、更新和回滾。當只需要最小的網頁外殼時，Pake / PakePlus 更合適；需要本地能力與長期管理時選 ayiyoyoyo。完整對比請參見[選型與對比](/zh-hant/compare)。
+Pake、Nativefier 主要是把網頁編譯成桌面外殼；ayiyoyoyo 除了包裝網頁，還能讓小應用讀寫本地檔案、連接 SQLite，並管理系統安裝、更新和回滾。只需要最小網頁殼時，Pake / PakePlus 更合適；需要本地能力和長期管理時選 ayiyoyoyo。完整對比見[選型與對比](/zh-hant/compare)。
 
 ### 一定要會寫程式嗎？
 
-不一定。DevKit 可以從網址建立小應用，管理器可以安裝、更新、編輯屬性；若要使用本地 Python、檔案等進階能力，或讓 AI 代寫時可以再寫程式。
+不一定。DevKit 可以從網址建立小應用，管理員可以安裝、更新、編輯屬性；若要使用本地檔案、資料庫等進階功能，或讓 AI 代寫時可以再寫程式碼。
 
 ### 免費嗎？
 

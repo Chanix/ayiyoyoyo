@@ -24,7 +24,7 @@ When neither satisfies requirements (e.g., macOS, or when StatusNotifier host is
 Each method returns "Unsupported". The interface is fully functional and fixed; the backend can be replaced.
 
 There are three ways to return events, from highest to lowest priority:
-1. Write \`action: 'show'\|'hide'\|'quit'\|'reload'\` for menu items — the base executes directly on the Python side,
+1. Menu items written as \`action: 'show'\|'hide'\|'quit'\|'reload'\` — executed directly by the base,
 0 delay; works even if the page has issues;
 2. Write \`onClick: function\` for menu items — when clicked, the base immediately pushes back to the page for execution without polling;
 3. Neither write — the click event enters the queue and is polled by the frontend's pollEvents method
@@ -164,7 +164,7 @@ await __A.tray.setIcon(normalB64);
 Update the current mini-app tray menu.
 
 Click response methods (highest priority to lowest):
-1. `action\`: Built-in action, executed directly on the Python side, 0 delay, works even if the page has issues.
+1. \`action\`: built-in action, directly executed on the base side, 0 delay, works even if the page has issues.
 Optional 'show' \| 'hide' \| 'quit' \| 'reload'.
 2. `onClick\`: Write a function that, when clicked, is immediately pushed back by the base and executed on the page (no polling).
 The callback after page refresh will automatically become invalid and be returned to the event queue.

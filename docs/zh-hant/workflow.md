@@ -44,9 +44,9 @@ layout: doc
 在頁面 JS 裡，透過 `__A` 呼叫基座提供的擴展能力：
 
 ```javascript
-// 调用 Python
-const r = await __A.python.exec('__result__ = 1 + 1');
-console.log(r.result);
+// 读取本地文件信息
+const info = await __A.fs.stat('data.json');
+console.log(info);
 
 // 读写剪贴板
 const text = await __A.clipboard.getText();

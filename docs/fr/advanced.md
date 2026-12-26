@@ -8,13 +8,13 @@ description: "ayiyoyoyo conseils de performance, style et injection JS, raccourc
 
 ## Performance et appels inter-processus
 
-ayiyoyoyo fonctionne sur WebView système + Python, idéal pour outils d'efficacité de développement, outils internes et petites applications locales ; pas adapté aux systèmes exigeant une réactivité extrême.
+ayiyoyoyo fonctionne sur WebView système + hôte natif, idéal pour des outils de productivité, des outils internes et des petites applications locales ; il n'est pas adapté aux systèmes exigeant une réactivité extrême.
 
-Les appels entre WebView (JavaScript) et base (Python) ont un coût (un appel inter-processus coûte environ 1,5–2 millisecondes). Pour maximiser l'efficacité, minimisez les allers-retours :
+Les appels entre le WebView (JavaScript) et la base ont un coût (un appel transversal d'environ 1,5–2 millisecondes). Pour maximiser l'efficacité, minimisez autant que possible les allers-retours :
 
-- Pour lire 20 petits fichiers : ne faites pas 20 appels `__A.fs.readText` en boucle, mais utilisez `__A.python.exec` une seule fois côté Python pour lire complètement puis revenez ;
+- Pour lire 20 petits fichiers : essayez de les regrouper en opérations par lots pour réduire les appels transversaux dans les boucles ;
 - Pour suivre la disposition selon la taille de la fenêtre : ne utilisez pas `setInterval` pour le polling, mais écrivez `js/mainwin_on_resized.js`, la base en informe une fois à la fin de l'action ;
-- Combinez les opérations pouvant être fusionnées en un seul appel ; les calculs redondants sont placés dans Python ou un sous-processus.
+- Regroupez les opérations qui peuvent être fusionnées en une seule appel ; le calcul redondant est placé dans un processus secondaire (`__A.process`).
 
 ## Modifier le style du page
 
@@ -32,7 +32,7 @@ Les événements après le chargement de la page peuvent être écrits dans `js/
 
 Le déplacement, le défilement et les clics spéciaux du Web peuvent être contrôlés par JS (les événements de navigateur tels que `dragstart` / `wheel` / `pointerdown` fonctionnent normalement dans WebView).
 
-Lorsque vous avez besoin de simuler des entrées au niveau système comme « manipuler d'autres logiciels », la base actuellement **n'a pas** de module d'automatisation intégré ; vous pouvez d'abord utiliser `__A.process` pour appeler des outils externes, ou dans `__A.python` appeler les API système.
+Lorsque vous avez besoin de simuler des entrées au niveau système comme « manipuler d'autres logiciels », la base ne dispose actuellement **pas** de modules automatisés intégrés ; vous pouvez d'abord utiliser `__A.process` pour appeler des outils externes ou des commandes système.
 
 ## Développement de script
 

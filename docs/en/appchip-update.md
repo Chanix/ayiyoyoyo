@@ -71,7 +71,7 @@ Generate using one of two methods:
 - **Use tools provided by the base repository** (recommended): execute from the root directory of the ayiyoyoyo-core repository
 
   ```
-  python tools/make_update_json.py myapp-1.0.1.zip --version 1.0.1
+  uv run tools/make_update_json.py myapp-1.0.1.zip --version 1.0.1
   ```
 
 The script reads the zip you have, calculates `sha256` / `size`, and writes `url` as a zip file name in `update.json` (relative address, suitable for zip and `update.json` being in the same directory). Add `--url https://...` when the zip is at another address. It also self-checks whether the list inside the package can be parsed, whether the `version` inside the package equals `--version`, and whether there are any `id`.

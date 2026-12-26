@@ -10,7 +10,7 @@ layout: doc
 - request 同步阻塞至取得回應，返回 {ok, status, headers, text, json, error}。
 - ok=True 表示請求完成並取得回應（不代表 status 為 2xx）。
 - ok=False 表示連線失敗、超時、DNS/SSL 錯誤等「未取得回應」的情況。
-- 在 Python 側發請求，迴避內聯 HTML 模式下前端 fetch 的 CORS/Origin 限制。
+- 在基座側發請求，迴避內聯 HTML 模式下前端 fetch 的 CORS/Origin 限制。
 - 零新依賴，基於 urllib。
 - 不支持進度與取消；大檔案傳輸請使用 JsapiDownload。
 

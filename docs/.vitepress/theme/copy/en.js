@@ -7,7 +7,7 @@ export default {
       "Turn web pages and AI tools,",
       "into capable desktop mini-applications"
     ],
-    "subtitle": "ayiyoyoyo turns web pages and AI-generated tools into real desktop applications: can read local files, run Python, connect to SQLite; can install, can upgrade, data stays on your own computer.",
+    "subtitle": "ayiyoyoyo Turns web pages and AI-generated mini-tools into real desktop applications: capable of reading and writing local files, connecting to SQLite, invoking system capabilities; able to install and upgrade, with data retained on your own computer.",
     "primary": {
       "label": "Download ayiyoyoyo",
       "href": "https://github.com/Chanix/ayiyoyoyo-release/releases/latest"
@@ -96,7 +96,7 @@ export default {
       {
         "tag": "Local capabilities",
         "title": "Not just a web shell",
-        "body": "The frontend directly calls Python, reads and writes local files, connects to SQLite, and accesses PyPI and system capabilities. It can do everything a web page can, and it can handle local tasks that web pages cannot."
+        "body": "Frontend directly invokes local capabilities: reading and writing files, connecting to SQLite, executing child processes, calling system interfaces. The web page can do everything it can, and handle local tasks that the web page cannot."
       },
       {
         "tag": "Lifecycle",
@@ -162,7 +162,7 @@ export default {
       },
       {
         "title": "Files and batch processing",
-        "body": "Batch rename, organize, convert files, directly invoke Python for processing."
+        "body": "Batch rename, organize, convert files—directly manipulate local files and data."
       },
       {
         "title": "Personal Knowledge and Notes",
@@ -197,7 +197,7 @@ export default {
         "fit": "WebCatalog, etc."
       },
       {
-        "need": "Requires local files, Python, SQLite capabilities",
+        "need": "Requires local capabilities such as local files and SQLite",
         "fit": "ayiyoyoyo",
         "ours": true
       },
@@ -259,11 +259,11 @@ export default {
     "items": [
       {
         "q": "What's the difference between ayiyoyoyo and Pake / Nativefier?",
-        "a": "Pake and Nativefier mainly compile web pages into desktop shells; ayiyoyoyo, in addition to packaging web pages, also allows mini-apps to call local files, Python, and SQLite, and manage system installations, updates, and rollbacks. When you need only the minimal web shell, Pake / PakePlus is more suitable; for needs involving local capabilities and long-term management, choose ayiyoyoyo."
+        "a": "Pake and Nativefier primarily compile web pages into desktop shells; ayiyoyoyo, in addition to wrapping web pages, also enables mini-applications to read and write local files, connect to SQLite, and manage system installations, updates, and rollbacks. When you need only the minimal web shell, Pake / PakePlus is more suitable; when you require local capabilities and long-term management, choose ayiyoyoyo."
       },
       {
         "q": "Do I have to know how to code?",
-        "a": "Not necessarily. DevKit can create mini-apps from a URL, the manager can install, update, and edit properties; you can write additional code if you need advanced capabilities such as local Python or files, or if you want AI to draft for you."
+        "a": "Not necessarily. DevKit can create mini-apps from URLs, and the manager can install, update, and edit attributes; to use advanced capabilities such as local files and databases, or let AI write code, you can then write additional code."
       },
       {
         "q": "Where are mini-apps' data stored?",
