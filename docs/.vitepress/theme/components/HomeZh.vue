@@ -108,13 +108,13 @@ const extAttrs = href => (ext(href) ? {target: '_blank', rel: 'noopener noreferr
               <ol class="path-steps">
                 <li v-for="step in path.steps" :key="step">{{ step }}</li>
               </ol>
-              <a class="text-link" :href="path.action.href">{{ path.action.label }}</a>
             </template>
             <template v-else>
               <p class="prompt-box">{{ path.prompt }}</p>
               <p class="flow-line">{{ path.flow.join(' → ') }}</p>
               <p class="path-note">{{ path.note }}</p>
             </template>
+            <a v-if="path.action" class="text-link" :href="path.action.href">{{ path.action.label }}</a>
           </article>
         </div>
       </div>
@@ -169,6 +169,7 @@ const extAttrs = href => (ext(href) ? {target: '_blank', rel: 'noopener noreferr
           </table>
         </div>
         <p class="compare-note">{{ c.compare.note }}</p>
+        <a v-if="c.compare.link" class="text-link" :href="c.compare.link.href">{{ c.compare.link.label }}</a>
       </div>
     </section>
 
@@ -194,6 +195,7 @@ const extAttrs = href => (ext(href) ? {target: '_blank', rel: 'noopener noreferr
           <a class="btn ghost" :href="c.download.secondary.href">{{ c.download.secondary.label }}</a>
         </div>
         <p class="download-note">{{ c.download.note }}</p>
+        <a v-if="c.download.detail" class="text-link" :href="c.download.detail.href">{{ c.download.detail.label }}</a>
       </div>
     </section>
 

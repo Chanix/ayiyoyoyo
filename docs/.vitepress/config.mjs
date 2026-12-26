@@ -208,7 +208,7 @@ export default defineConfig({
 
                 nav: [
                     {text: '首页', link: '/zh/'},
-                    {text: '下载', link: 'https://github.com/Chanix/ayiyoyoyo-release/releases/latest'},
+                    {text: '下载', link: '/zh/download'},
                     {text: '文档', link: '/zh/getting-started'},
                     {text: '小应用', link: '/zh/what-is-appchip'},
                 ],
@@ -242,6 +242,9 @@ export default defineConfig({
                         items: [
                             {text: 'ayiyoyoyo 简介', link: '/zh/what-is-ayiyoyoyo'},
                             {text: '快速开始', link: '/zh/getting-started'},
+                            {text: '下载', link: '/zh/download'},
+                            {text: '选型与对比', link: '/zh/compare'},
+                            {text: 'AI 创建通道（开发中）', link: '/zh/ai-create'},
                             {text: '命令行参数', link: '/zh/cli-args'},
                             {text: '文件与目录', link: '/zh/dirs-and-files'},
                         ],

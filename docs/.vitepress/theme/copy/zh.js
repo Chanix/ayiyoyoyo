@@ -75,6 +75,7 @@ export default {
         prompt: '“做一个本地记账小工具，用 SQLite 保存，能导出 CSV。”',
         flow: ['AI 写小应用', '校验', '打包', '安装', '打开窗口'],
         note: 'CLI、Agent Skill 与 MCP 正在开发中，完成后会在这里接入。',
+        action: {label: '了解 AI 创建通道 →', href: '/zh/ai-create'},
       },
     ],
   },
@@ -121,7 +122,8 @@ export default {
       {need: '需要小应用安装、更新、回滚', fit: 'ayiyoyoyo', ours: true},
       {need: '想把网页或 AI 工具变成可管理的桌面应用', fit: 'ayiyoyoyo', ours: true},
     ],
-    note: '完整对比页（Pake vs ayiyoyoyo — 何时用谁）将在后续补充。',
+    note: '不同工具适合不同需求；下面是快速判断。',
+    link: {label: '看完整对比：Pake vs ayiyoyoyo →', href: '/zh/compare'},
   },
   download: {
     eyebrow: '下载与开始',
@@ -150,6 +152,7 @@ export default {
     },
     secondary: {label: '查看安装说明', href: '/zh/getting-started'},
     note: '当前为绿色压缩包版本，安装包与代码签名将在后续版本提供。下载页附 SHA256。',
+    detail: {label: '查看下载页（平台与校验）→', href: '/zh/download'},
   },
   faq: {
     eyebrow: 'FAQ',

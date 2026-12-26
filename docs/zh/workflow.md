@@ -25,7 +25,7 @@ layout: doc
 
 - **包装远程网站**：粘贴网址后自动探测站点名称、描述与图标候选；可以修改名称、appchip id，切换候选图标或上传本地图标，未找到图标时使用文字占位；确认后创建并自动启动。
 - **包装本地网站 / 从空白开始**：沿用目录选择或空白骨架流程。
-- DevKit 是唯一创建入口；管理器只负责展示、打开、安装与更新。
+- DevKit 是唯一创建入口（管理器 `＋ 添加` → `新建小应用…`）；管理器负责展示、打开、安装、更新和编辑标签。
 
 详见[快速开始](/zh/getting-started)。
 
@@ -74,7 +74,7 @@ console.log('mainwin_on_loaded');
 
 ## 5. 调试
 
-用 **ayiyoyoyoKit.exe** 启动（不要用 `ayiyoyoyo.exe`），会进入调试模式：
+用 **ayiyoyoyoKit** 启动（Windows 为 `bin/ayiyoyoyoKit.exe`，Linux/macOS 为 `bin/ayiyoyoyoKit.bin`，不要用正式入口），会进入调试模式：
 
 - 自动打开浏览器开发者工具（DevTools）
 - 打开一个终端窗口，显示运行日志、错误信息
@@ -102,4 +102,8 @@ console.log('mainwin_on_loaded');
 - **从链接安装**：用户粘贴 `update.json`（更新清单）地址或 zip 直链
 
 如果配置了 `update_url`，同一个链接还可用于之后在管理器右键菜单「检查更新」升级（替换程序文件，保留应用数据），详见[发布与升级](/zh/appchip-update)。
+
+## 8. 标签与分类
+
+在管理器右键小应用 →「属性」可以编辑标签（最多 8 个，每个不超过 12 个字），保存后写回 `appchip.json`。长期分发的标签请直接写入小应用源码的 `appchip.json` 的 `tags` 字段，避免升级时被覆盖。
 
