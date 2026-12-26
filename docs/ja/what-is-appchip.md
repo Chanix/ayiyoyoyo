@@ -57,7 +57,7 @@ layout: doc
 | `win_on_top`                        | bool   | false            | ウィンドウをトップに配置                                                | 26.11.11.1 |
 | `win_resizable`                     | bool   | true             | ウィンドウはサイズ調整可能                                          | 26.11.11.1 |
 | `win_fullscreen`                    | bool   | false            | フルスクリーン起動                                                | 26.11.11.1 |
-| `win_close_to_tray`                 | bool   | false            | ウィンドウ閉じるとトレイに隠れる（`__A.tray`が必要）                   | 26.12.12.1 |
+| `win_close_to_tray`                 | bool   | false            | ウィンドウを閉じるとトレイに隠れる（未作成時は既定トレイを自動作成） | 26.12.12.1 |
 | `win_transparent`                   | bool   | false            | ウィンドウ透明（背景透明、ページ側で透明背景を設定する必要あり）            | 26.12.12.1 |
 | `win_frameless`                     | bool   | false            | ウィンドウに枠なし（タイトルバーと枠なし、ドラッグ/閉じるはページ側で処理する必要あり） | 26.12.12.1 |
 | `win_easy_drag`                     | bool   | false            | ページ全体をドラッグ可能なウィンドウ（`win_frameless`と併用）             | 26.12.12.1 |

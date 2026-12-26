@@ -74,17 +74,18 @@ console.log('mainwin_on_loaded');
 
 ## 5. 除錯
 
-使用 **ayiyoyoyoKit** 啟動（Windows 為 `bin/ayiyoyoyoKit.exe`，Linux/macOS 為 `bin/ayiyoyoyoKit.bin`，不要使用正式入口），會進入除錯模式：
+以 `--debug` 啟動（Windows 為 `ayiyoyoyo.exe --debug`，Linux/macOS 為 `bin/ayiyoyoyo --debug`），會進入除錯模式：
 
 - 自動開啟瀏覽器開發工具 (DevTools)
-- 開啟一個終端視窗，顯示執行日誌、錯誤訊息
+- 在終端/主控台顯示執行日誌、錯誤訊息（Windows 上 `--debug` 會開啟或附加主控台）
+- 啟用預設右鍵選單與除錯快捷鍵
 
-調試方式與前端程式設計師開發 Web 應用程式完全一致：
+除錯方式與前端程式設計師開發 Web 應用程式完全一致：
 
-- **查看日誌**：在終端視窗中檢視
-- **開啟 DevTools**：啟動時自動開啟；也可以在小應用程式頁面上右鍵，選擇「檢查」
-- **刷新頁面**：在頁面上右鍵，選「刷新」
-- **重新啟動小應用程式**：如果修改了 `appchip.json`，或者做了大面積程式碼改動，需要關閉視窗並重新啟動
+- **查看日誌**：在終端/主控台檢視（級別由 `AYIYOYOYO_LOG` 控制）
+- **開啟 DevTools**：啟動時自動開啟；也可以在頁面上按右鍵，選擇「檢查」
+- **刷新頁面**：在頁面上按右鍵，選擇「重新整理」
+- **重新啟動小應用程式**：如果修改了 `appchip.json`，或做了大面積程式碼改動，需要關閉視窗並重新啟動
 
 ## 6. 打包
 

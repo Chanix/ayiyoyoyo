@@ -9,21 +9,21 @@ description: "Explication concernant le répertoire racine de ayiyoyoyo, le rép
 ayiyoyoyo est un logiciel vert ; tous les fichiers se trouvent dans le même répertoire, la structure générale est la suivante :
 
 ```text
-ayiyoyoyo/                顶层目录（名字随意）
-    ├─ ayiyoyoyo.exe      Windows 启动器（双击这个）
-    ├─ ayiyoyoyo.desktop  Linux 启动入口
-    ├─ ayiyoyoyo.icns     macOS 图标
-    ├─ ayiyoyoyo.png      其他平台图标
-    ├─ bin/               程序本体、启动脚本与运行时资源
-    │   ├─ ayiyoyoyo / ayiyoyoyo.exe / ayiyoyoyo.bin
-    │   ├─ ayiyoyoyoKit...
-    │   ├─ locales/       语言包
-    │   ├─ assets/        兜底图标
-    │   └─ version.json   版本信息
-    └─ appdata/           程序运行数据
-        ├─ appchips/      小应用程序
-        ├─ data/          小应用数据
-        └─ wvdata/        小应用 webview 数据
+ayiyoyoyo/                top-level directory (name can be anything)
+    ├─ ayiyoyoyo.exe      Windows launcher (double-click this)
+    ├─ ayiyoyoyo.desktop  Linux launcher entry
+    ├─ ayiyoyoyo.icns     macOS icon
+    ├─ ayiyoyoyo.png      fallback icon (Linux/other)
+    ├─ bin/               runtime binaries and metadata
+    │   ├─ ayiyoyoyo.exe  Windows runtime (single Rust exe, includes debug mode)
+    │   ├─ ayiyoyoyo      Linux/macOS launcher script
+    │   ├─ ayiyoyoyo.bin  Linux/macOS runtime (single Rust exe, includes debug mode)
+    │   ├─ version.json   version and platform info
+    │   └─ LICENSE / THIRD_PARTY_NOTICES.txt  license and third-party notices
+    └─ appdata/           runtime data
+        ├─ appchips/      installed mini-apps
+        ├─ data/          mini-app data
+        └─ wvdata/        per-app WebView data
 ```
 
 Dossier racine peut être placé à n'importe quel endroit, par exemple `C:\ayiyoyoyo`. Dans les documents, `ayiyoyoyo/` désigne ce dossier racine.
@@ -31,62 +31,22 @@ Dossier racine peut être placé à n'importe quel endroit, par exemple `C:\ayiy
 ::: tip Lanceur
 Le `ayiyoyoyo.exe` au niveau du Windows racine est un très petit lanceur ; il définit le dossier de travail comme étant le dossier racine, puis lance le programme principal dans `bin/`.
 
-Le `bin/ayiyoyoyo` sur Linux / macOS est un script de démarrage ; le véritable programme principal est `bin/ayiyoyoyo.bin` ; lancez-le depuis le dossier racine ou depuis le script afin de trouver correctement `bin/locales/` et `bin/assets/`.
+Sous Linux/macOS, `bin/ayiyoyoyo` est un script de lancement et le runtime réel est `bin/ayiyoyoyo.bin` ; lancez depuis le dossier racine ou le script pour que les fichiers de `bin/` soient trouvés correctement.
 :::
 
 ## ayiyoyoyo/bin/
 
-Stockage du corps du programme et des fichiers de support en temps réel. Pour mettre à jour la base, remplacez simplement `bin/` (l'updater télécharge d'abord le checksum, et en cas d'échec, un rollback est effectué).
+Contient les binaires d'exécution et les métadonnées. Lors d'une mise à jour de base, `bin/` est remplacé (l'updater télécharge et vérifie d'abord ; en cas d'échec il restaure).
 
-ayiyoyoyo dispose de deux points d'accès exécutables : **ayiyoyoyo** et **ayiyoyoyoKit** (= ayiyoyoyo + outils de débogage).
+ayiyoyoyo dispose d'une seule entrée d'exécution (un exécutable Rust unique) :
 
-::: code-group
-
-```text [Windows]
-ayiyoyoyo.exe
-ayiyoyoyoKit.exe
-```
-
-```text [Linux]
-ayiyoyoyo      # 启动脚本
-ayiyoyoyo.bin  # 主程序
-ayiyoyoyoKit.bin
-```
-
-```text [macOS]
-ayiyoyoyo      # 启动脚本
-ayiyoyoyo.bin  # 主程序
-ayiyoyoyoKit.bin
-```
-
-:::
-
-Les fonctionnalités des deux sont identiques ; ayiyoyoyoKit ajoute quelques outils de débogage :
-
-- Dans la fenêtre terminal, affiche des informations de débogage de bas niveau telles que les journaux d'exécution et les erreurs.
-- Permet d'ouvrir les outils de développement du navigateur (DevTools).
-- En cliquant avec le bouton droit dans la fenêtre principale de la petite application, un menu contextuel s'ouvre.
-- Prend en charge les raccourcis du navigateur, par exemple Ctrl + page précédente/ suivante.
-
-### ayiyoyoyo/bin/assets/
-
-Ressources de remplacement pour les icônes des fenêtres et celles de la barre d'état :
-
-```text
-assets/
-    ├─ ayiyoyoyo.ico     Windows 图标（窗口 + 托盘兜底）
-    └─ ayiyoyoyo.png     其他平台的图标
-```
-
-Mini-application : lorsqu'une mini-application n'a pas son propre icône, l'icône de la barre des tâches utilise celle-ci comme fallback. **Ne supprimez pas ce dossier.**
-
-### ayiyoyoyo/bin/locales/
-
-Packaging linguistique intégré à l'interface : `en.json` (fallback anglais, non inclus dans le package de distribution) et `zh_hans.json` (chinois simplifié). Lors du démarrage du programme, cherchez `locales/` dans **le répertoire de travail** ; ne copiez donc pas séparément le programme principal contenu dans `bin/` pour l'exécuter, sinon les textes d'interface reviendront tous au anglais.
+- Mode production : lancez `ayiyoyoyo` / `ayiyoyoyo.exe` directement
+- Mode débogage : ajoutez `--debug` pour activer les journaux de débogage, DevTools, le menu contextuel par défaut et les raccourcis de débogage
+- Sous Windows le runtime est `bin/ayiyoyoyo.exe` ; sous Linux/macOS `bin/ayiyoyoyo` est le script de lancement + `bin/ayiyoyoyo.bin`
 
 ### ayiyoyoyo/bin/version.json
 
-Version actuelle du framework et informations de build, lues lors du démarrage et des mises à jour.
+Version actuelle de la base, plateforme et runtime_id, lues au démarrage et lors des mises à jour. `bin/` contient aussi `LICENSE`, `THIRD_PARTY_NOTICES.txt` et les mentions de licences tierces.
 
 ## ayiyoyoyo/appdata/
 

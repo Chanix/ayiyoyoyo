@@ -24,7 +24,7 @@ export default {
     ],
     "preview": {
       "title": "小應用管理員",
-      "status": "v26.12.27 · 13 個官方小應用",
+      "status": "v26.12.29 · 13 個官方小應用",
       "categories": [
         "全部 13",
         "固定 2",

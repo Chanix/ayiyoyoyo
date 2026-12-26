@@ -74,17 +74,18 @@ Supported events are listed in [What is a Mini-app](/en/what-is-appchip#js).
 
 ## 5. Debugging
 
-Launch with **ayiyoyoyoKit** (`bin/ayiyoyoyoKit.exe` for Windows, `bin/ayiyoyoyoKit.bin` for Linux/macOS; do not use the official entry point), which enters debug mode:
+Launch with `--debug` (`ayiyoyoyo.exe --debug` on Windows, `bin/ayiyoyoyo --debug` on Linux/macOS) to enter debug mode:
 
 - Automatically opens browser DevTools
-- Opens a terminal window to display run logs and error messages
+- Displays run logs and error messages in the terminal/console (`--debug` on Windows opens or attaches a console)
+- Enables the default context menu and debug shortcuts
 
-The debugging method is exactly the same as for frontend developers developing Web applications:
+The debugging workflow is exactly the same as frontend development for Web applications:
 
-- **View logs**: in the terminal window
+- **View logs**: in the terminal/console (level controlled by `AYIYOYOYO_LOG`)
 - **Open DevTools**: opens automatically at startup; you can also right-click on the mini-app page and select "Inspect"
-- **Refresh the page**: Right-click on the page and select "Refresh"
-- **Restart the mini-app**: if you modified `appchip.json` or made significant code changes, you need to close the window and restart
+- **Refresh the page**: right-click on the page and select "Reload"
+- **Restart the mini-app**: if you modified `appchip.json` or made significant code changes, close the window and launch again
 
 ## 6. Packaging
 

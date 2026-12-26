@@ -57,7 +57,7 @@ layout: doc
 | `win_on_top`                        | bool   | false            | 창 맨 위로 올리기                                                | 26.11.11.1 |
 | `win_resizable`                     | bool   | true             | 창 크기 조절 가능                                          | 26.11.11.1 |
 | `win_fullscreen`                    | bool   | false            | 전체 화면 실행                                                | 26.11.11.1 |
-| `win_close_to_tray`                 | bool   | false            | 창 닫을 때 트레이로 숨기기 (`__A.tray` 필요)                   | 26.12.12.1 |
+| `win_close_to_tray`                 | bool   | false            | 창 닫을 때 트레이로 숨기기 (트레이가 없으면 기본 트레이 자동 생성) | 26.12.12.1 |
 | `win_transparent`                   | bool   | false            | 창 투명화 (배경 투명, 페이지가 직접 투명 배경을 설정해야 함)            | 26.12.12.1 |
 | `win_frameless`                     | bool   | false            | 창 테두리 없음 (제목 표시줄과 테두리가 없으며, 끌기/닫기는 페이지가 직접 처리해야 함) | 26.12.12.1 |
 | `win_easy_drag`                     | bool   | false            | 페이지 전체를 끌어서 이동할 수 있는 창 (`win_frameless`와 함께 사용)             | 26.12.12.1 |

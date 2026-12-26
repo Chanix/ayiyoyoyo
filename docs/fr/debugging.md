@@ -4,42 +4,48 @@ layout: doc
 
 # Méthodes de débogage {#debugging}
 
-ayiyoyoyo offre une expérience de débogage identique à celle du développement web.
+ayiyoyoyo propose une expérience de débogage cohérente avec le développement web.
 
 ## Mode débogage
 
-La fonctionnalité de débogage n’est disponible que dans **ayiyoyoyoKit.exe**. Lors de l’exécution avec `ayiyoyoyo.exe`, c’est le mode production ; aucun outil de débogage n’est fourni.
+Lancez avec `--debug` pour entrer en mode débogage (sans ce paramètre, le mode production est utilisé) :
 
-Lancer une mini-application avec ayiyoyoyoKit ouvre automatiquement :
+```shell
+ayiyoyoyo --appchip __default__ --debug
+```
 
-- Une fenêtre terminal affichant les journaux d’exécution et les erreurs
+Le mode débogage active automatiquement :
+
+- La sortie terminal/console avec les journaux et erreurs
 - Les outils de développement du navigateur (DevTools)
+
+Lors d'un lancement depuis un terminal, les journaux y sont affichés ; sous Windows, `--debug` se rattache à une console existante ou en ouvre une nouvelle. Sans `--debug`, le menu contextuel par défaut est désactivé et les journaux sont coupés par défaut.
 
 ## Fenêtre de terminal
 
-La fenêtre de terminal affiche les informations de débogage de base de ayiyoyoyo.
+Le niveau de journal est contrôlé par la variable d'environnement `AYIYOYOYO_LOG` (off / error / warn / info / debug) ; les journaux sont désactivés par défaut en production.
 
 ## DevTools
 
-DevTools est l'outil principal pour le débogage du code front-end, identique aux outils développeurs de Chrome.
+DevTools est l'outil principal pour déboguer le code frontend, identique aux outils de développement de Chrome.
 
 ### Ouverture
 
-- **Ouverture automatique** : lors de l'initialisation avec ayiyoyoyoKit
-- **Ouverture manuelle** : exécutez la mini-application avec ayiyoyoyoKit, cliquez droit sur la page et sélectionnez « Vérifier »
+- **Ouverture automatique** : lors du lancement avec `--debug` (désactivable via `wv_open_devtools_in_debug: false` dans `appchip.json`)
+- **Ouverture manuelle** : pendant l'exécution avec `--debug`, faire un clic droit sur la page et choisir « Inspecter »
 
 ### Fonctions courantes
 
-- **Console** : consulter `console.log`, exécuter du JS
-- **Elements** : consulter et modifier le DOM
-- **Network** : consulter les requêtes réseau
-- **Sources** : débogage par points d'arrêt
+- **Console** : voir `console.log`, exécuter du JS
+- **Elements** : voir et modifier le DOM
+- **Network** : voir les requêtes réseau
+- **Sources** : débogage avec points d'arrêt
 
-Pour plus de conseils, veuillez consulter la [documentation de Chrome DevTools](https://developer.chrome.com/docs/devtools?hl=zh-cn).
+Pour plus d'astuces, voir la [documentation Chrome DevTools](https://developer.chrome.com/docs/devtools?hl=zh-cn).
 
 ## Débogage à distance
 
-Dans `appchip.json`, configurez `wv_remote_debugging_port` pour ouvrir un port de débogage distant :
+Pris en charge uniquement sous Windows (WebView2), comme dans la version Python (Linux/macOS ignorent ce champ). Dans `appchip.json`, définissez `wv_remote_debugging_port` pour ouvrir un port de débogage distant :
 
 ```json
 {
@@ -47,20 +53,18 @@ Dans `appchip.json`, configurez `wv_remote_debugging_port` pour ouvrir un port d
 }
 ```
 
-Ce champ est applicable à **les deux types d'exe** (le code ne fait pas de distinction entre mode de débogage et mode normal), après spécification du port, les méthodes de débogage sont identiques à celles utilisées pour le débogage des applications Web ordinaires.
+Ce champ est actif en mode production comme en mode débogage ; après avoir défini le port, connectez-vous à `http://127.0.0.1:9222/json` pour déboguer comme une application web classique.
 
-::: warning La version professionnelle n'a pas besoin de conserver ce champ.
-`ayiyoyoyoKit.exe` et `ayiyoyoyo.exe` utilisent le même ensemble de code, tous deux ouvrent le port de débogage de WebView2.
-Après avoir terminé le débogage, n'oubliez pas de supprimer ce champ ; sinon, cela équivaut à donner à un programme externe un accès pour prendre le contrôle de la page.
+::: warning Ne laissez pas ce champ en production
+Le port s'ouvre aussi en mode production. Supprimez ce champ après le débogage, sinon vous donnez à un programme externe un accès pour contrôler la page.
 :::
 
-Cette fonctionnalité convient à :
+Ce mécanisme convient pour :
 
-- l'écriture de tests automatisés (Playwright, Selenium)
-- le connexion et le débogage avec des outils externes
+- Écrire des tests automatisés (Playwright, Selenium)
+- Se connecter et déboguer avec des outils externes
 
 ## la mise à jour et la redémarrage
 
-- **Mettre à jour la page** : clic droit sur la page, sélectionner « Mettre à jour »
-- **Redémarrer la mini-application** : modifier `appchip.json`, ou apporter des modifications importantes au code, puis fermer la fenêtre et redémarrer
-
+- **Rafraîchir la page** : en mode débogage, clic droit sur la page puis « Recharger »
+- **Redémarrer la mini-application** : après modification de `appchip.json` ou de changements de code importants, fermez la fenêtre et relancez

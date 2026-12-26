@@ -24,7 +24,7 @@ export default {
     ],
     "preview": {
       "title": "Gestionnaire d'applications locales",
-      "status": "v26.12.27 · 13 applications officielles",
+      "status": "v26.12.29 · 13 applications officielles",
       "categories": [
         "Toutes les 13",
         "Fixe 2",

@@ -74,17 +74,18 @@ Les événements pris en charge sont décrits dans [Qu'est-ce qu'une mini-applic
 
 ## 5. Débogage
 
-Lancer avec **ayiyoyoyoKit** (`bin/ayiyoyoyoKit.exe` pour Windows, `bin/ayiyoyoyoKit.bin` pour Linux/macOS, ne pas utiliser l'entrée officielle), ce qui entraîne le mode de débogage :
+Lancez avec `--debug` (`ayiyoyoyo.exe --debug` sous Windows, `bin/ayiyoyoyo --debug` sous Linux/macOS) pour entrer en mode débogage :
 
-- Ouvrir automatiquement les outils de développement du navigateur (DevTools)
-- Ouvrir une fenêtre de terminal pour afficher le journal d'exécution et les erreurs
+- Ouvre automatiquement les DevTools du navigateur
+- Affiche les journaux d'exécution et les erreurs dans le terminal/console (`--debug` sous Windows ouvre ou s'attache à une console)
+- Active le menu contextuel par défaut et les raccourcis de débogage
 
-Les méthodes de débogage sont identiques à celles des développeurs front-end pour créer des applications Web :
+La méthode de débogage est identique au développement front-end d'applications Web :
 
-- **Voir le journal** : dans la fenêtre de terminal
-- **Ouvrir les outils DevTools** : ils s'ouvrent automatiquement au démarrage ; on peut également faire un clic droit sur la page de la mini-application et choisir « Vérifier »
-- **Mettre à jour la page** : clic droit sur la page, sélectionner « Mettre à jour »
-- **Redémarrer la mini-application** : si vous avez modifié `appchip.json` ou apporté des modifications importantes au code, il faut fermer la fenêtre et redémarrer
+- **Voir les journaux** : dans le terminal/console (niveau contrôlé par `AYIYOYOYO_LOG`)
+- **Ouvrir DevTools** : s'ouvre automatiquement au démarrage ; vous pouvez aussi faire un clic droit sur la page et choisir « Inspecter »
+- **Rafraîchir la page** : clic droit sur la page puis « Recharger »
+- **Redémarrer la mini-application** : après modification de `appchip.json` ou de changements importants, fermez la fenêtre et relancez
 
 ## 6. Compression
 

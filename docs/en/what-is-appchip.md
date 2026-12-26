@@ -57,7 +57,7 @@ Field description:
 | `win_on_top`                        | bool   | false            | Make window the topmost                                                | 26.11.11.1 |
 | `win_resizable`                     | bool   | true             | Window resizable                                          | 26.11.11.1 |
 | `win_fullscreen`                    | bool   | false            | Launch fullscreen                                                | 26.11.11.1 |
-| `win_close_to_tray`                 | bool   | false            | Hide to tray when closing window (requires `__A.tray`)                   | 26.12.12.1 |
+| `win_close_to_tray`                 | bool   | false            | Hide to tray when closing window (a default tray is created if none exists) | 26.12.12.1 |
 | `win_transparent`                   | bool   | false            | Window transparent (transparent background, requires the page to set its own transparent background)            | 26.12.12.1 |
 | `win_frameless`                     | bool   | false            | Window borderless (no title bar or border; dragging/closing requires the page to handle it) | 26.12.12.1 |
 | `win_easy_drag`                     | bool   | false            | Full-page draggable window (used with `win_frameless`)             | 26.12.12.1 |

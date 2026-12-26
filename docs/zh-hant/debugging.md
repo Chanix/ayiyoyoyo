@@ -8,38 +8,44 @@ ayiyoyoyo 提供了與 Web 開發一致的調試體驗。
 
 ## 調試模式
 
-調試功能只在 **ayiyoyoyoKit.exe** 下可用。用 `ayiyoyoyo.exe` 啟動時是生產模式，不提供調試工具。
+加上 `--debug` 啟動即可進入調試模式（不加參數為正式模式）：
 
-用 ayiyoyoyoKit 啟動小應用，會自動開啟：
+```shell
+ayiyoyoyo --appchip __default__ --debug
+```
 
-- 一個終端視窗，顯示運行日誌、錯誤訊息
-- 瀏覽器開發工具（DevTools）
+調試模式會自動開啟：
+
+- 終端/主控台輸出，顯示執行日誌、錯誤訊息
+- 瀏覽器開發者工具（DevTools）
+
+從終端直接啟動時日誌會輸出到該終端；Windows 上 `--debug` 會附加到現有主控台或新開主控台視窗。未開啟 `--debug` 時預設右鍵選單會被停用，日誌預設關閉。
 
 ## 終端視窗
 
-終端視窗顯示 ayiyoyoyo 的底層除錯資訊。
+日誌級別由環境變數 `AYIYOYOYO_LOG` 控制（off / error / warn / info / debug），正式模式預設關閉日誌。
 
 ## DevTools
 
-DevTools 是除錯前端程式碼的主要工具，與 Chrome 的開發者工具一致。
+DevTools 是調試前端程式碼的主要工具，與 Chrome 的開發者工具一致。
 
 ### 開啟方式
 
-- **自動開啟**：用 ayiyoyoyoKit 啟動時
-- **手動開啟**：用 ayiyoyoyoKit 執行小應用，在頁面上按右鍵，選擇「檢查」
+- **自動開啟**：用 `--debug` 啟動時（可在 `appchip.json` 中以 `wv_open_devtools_in_debug: false` 關閉）
+- **手動開啟**：`--debug` 執行時在頁面上按右鍵，選擇「檢查」
 
 ### 常用功能
 
 - **Console**：查看 `console.log`、執行 JS
 - **Elements**：查看和修改 DOM
 - **Network**：查看網路請求
-- **Sources**：斷點除錯
+- **Sources**：中斷點除錯
 
 更多技巧請參閱 [Chrome DevTools 文件](https://developer.chrome.com/docs/devtools?hl=zh-cn)。
 
 ## 遠端除錯
 
-在 `appchip.json` 裡設定 `wv_remote_debugging_port`，可以開啟一個遠端除錯端口：
+僅 Windows（WebView2）支援（與 Python 版一致；Linux/macOS 不支援此欄位）。在 `appchip.json` 裡設定 `wv_remote_debugging_port`，可以開啟遠端除錯端口：
 
 ```json
 {
@@ -47,11 +53,10 @@ DevTools 是除錯前端程式碼的主要工具，與 Chrome 的開發者工具
 }
 ```
 
-該欄位**兩種 exe 都會生效**（程式碼裡沒有按除錯模式做判斷），指定端口後除錯方法和除錯普通 Web 應用完全一樣。
+此欄位在正式模式和除錯模式下都會生效；指定端口後，可用 `http://127.0.0.1:9222/json` 連接除錯，方法與除錯一般 Web 應用相同。
 
-::: warning 生產版不要留這個欄位
-`ayiyoyoyoKit.exe` 與 `ayiyoyoyo.exe` 用的是同一套程式碼，都會開啟 WebView2 的除錯端口。
-除錯完記得把這個欄位刪掉，否則等於給外部程式一個接管頁面的入口。
+::: warning 正式版不要留此欄位
+這個端口在正式模式下同樣會開啟。除錯完記得刪除此欄位，否則等於給了外部程式接管頁面的入口。
 :::
 
 這個功能適合：
@@ -61,6 +66,5 @@ DevTools 是除錯前端程式碼的主要工具，與 Chrome 的開發者工具
 
 ## 刷新與重啟
 
-- **刷新頁面**：在頁面上右鍵，選「刷新」
-- **重新啟動小應用**：修改 `appchip.json`，或做大面積程式碼改動後，關閉視窗重新啟動
-
+- **刷新頁面**：除錯模式下在頁面按右鍵，選擇「重新整理」
+- **重新啟動小應用**：修改 `appchip.json`，或大幅修改程式碼後，關閉視窗重新啟動

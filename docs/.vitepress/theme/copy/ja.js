@@ -24,7 +24,7 @@ export default {
     ],
     "preview": {
       "title": "小アプリマネージャー",
-      "status": "v26.12.27 · 13の公式小アプリ",
+      "status": "v26.12.29 · 13の公式小アプリ",
       "categories": [
         "合計13個",
         "固定2",

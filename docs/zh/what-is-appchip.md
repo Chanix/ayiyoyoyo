@@ -57,7 +57,7 @@ layout: doc
 | `win_on_top`                        | bool   | false            | 窗口置顶                                                | 26.11.11.1 |
 | `win_resizable`                     | bool   | true             | 窗口可调整大小                                          | 26.11.11.1 |
 | `win_fullscreen`                    | bool   | false            | 全屏启动                                                | 26.11.11.1 |
-| `win_close_to_tray`                 | bool   | false            | 关闭窗口时隐藏到托盘（需 `__A.tray`）                   | 26.12.12.1 |
+| `win_close_to_tray`                 | bool   | false            | 关闭窗口时隐藏到托盘（未创建托盘时自动创建默认托盘） | 26.12.12.1 |
 | `win_transparent`                   | bool   | false            | 窗口透明（背景透明，需页面自己设置透明背景）            | 26.12.12.1 |
 | `win_frameless`                     | bool   | false            | 窗口无边框（没有标题栏和边框，拖动/关闭需页面自己处理） | 26.12.12.1 |
 | `win_easy_drag`                     | bool   | false            | 整页可拖动窗口（配合 `win_frameless` 使用）             | 26.12.12.1 |

@@ -9,21 +9,21 @@ description: "Beschreibung der Oberverzeichnis-, bin- und Datenverzeichnisse von
 ayiyoyoyo ist ein grünes Softwareprodukt; alle Dateien befinden sich im selben Verzeichnis, die Struktur sieht ungefähr so aus:
 
 ```text
-ayiyoyoyo/                顶层目录（名字随意）
-    ├─ ayiyoyoyo.exe      Windows 启动器（双击这个）
-    ├─ ayiyoyoyo.desktop  Linux 启动入口
-    ├─ ayiyoyoyo.icns     macOS 图标
-    ├─ ayiyoyoyo.png      其他平台图标
-    ├─ bin/               程序本体、启动脚本与运行时资源
-    │   ├─ ayiyoyoyo / ayiyoyoyo.exe / ayiyoyoyo.bin
-    │   ├─ ayiyoyoyoKit...
-    │   ├─ locales/       语言包
-    │   ├─ assets/        兜底图标
-    │   └─ version.json   版本信息
-    └─ appdata/           程序运行数据
-        ├─ appchips/      小应用程序
-        ├─ data/          小应用数据
-        └─ wvdata/        小应用 webview 数据
+ayiyoyoyo/                top-level directory (name can be anything)
+    ├─ ayiyoyoyo.exe      Windows launcher (double-click this)
+    ├─ ayiyoyoyo.desktop  Linux launcher entry
+    ├─ ayiyoyoyo.icns     macOS icon
+    ├─ ayiyoyoyo.png      fallback icon (Linux/other)
+    ├─ bin/               runtime binaries and metadata
+    │   ├─ ayiyoyoyo.exe  Windows runtime (single Rust exe, includes debug mode)
+    │   ├─ ayiyoyoyo      Linux/macOS launcher script
+    │   ├─ ayiyoyoyo.bin  Linux/macOS runtime (single Rust exe, includes debug mode)
+    │   ├─ version.json   version and platform info
+    │   └─ LICENSE / THIRD_PARTY_NOTICES.txt  license and third-party notices
+    └─ appdata/           runtime data
+        ├─ appchips/      installed mini-apps
+        ├─ data/          mini-app data
+        └─ wvdata/        per-app WebView data
 ```
 
 Oberste Verzeichnis kann an beliebiger Stelle platziert werden, zum Beispiel `C:\ayiyoyoyo`. In den Dokumenten wird dieses Oberste Verzeichnis mit `ayiyoyoyo/` bezeichnet.
@@ -31,62 +31,22 @@ Oberste Verzeichnis kann an beliebiger Stelle platziert werden, zum Beispiel `C:
 ::: tip Initiator
 Das `ayiyoyoyo.exe` auf der Windows-Oberfläche ist ein sehr kleiner Initiator; es legt das Arbeitsverzeichnis auf das Oberste Verzeichnis fest und startet anschließend die Hauptprogramme im `bin/`.
 
-Im Linux-/macOS-Betriebssystem ist `bin/ayiyoyoyo` ein Startskript, während das eigentliche Hauptprogramm `bin/ayiyoyoyo.bin` ist; starten Sie es bitte über das Oberste Verzeichnis oder das Skript, um `bin/locales/` und `bin/assets/` korrekt zu finden.
+Unter Linux/macOS ist `bin/ayiyoyoyo` ein Startskript und die eigentliche Runtime ist `bin/ayiyoyoyo.bin`; starten Sie über das oberste Verzeichnis oder das Skript, damit die Dateien in `bin/` korrekt gefunden werden.
 :::
 
 ## ayiyoyoyo/bin/
 
-Speichert den Programmkern und Dateien zur Runtime-Unterstützung. Beim Upgrade des Betriebssystems ersetzen Sie einfach `bin/` (Der Updater lädt zuerst die Prüfsumme herunter; bei Fehlern wird zurückgerollt).
+Enthält die Runtime-Binaries und Metadaten. Bei einem Basis-Upgrade wird `bin/` ersetzt (der Updater lädt zuerst herunter und prüft; bei Fehlern wird zurückgerollt).
 
-ayiyoyoyo hat zwei ausführbare Eingänge: **ayiyoyoyo** und **ayiyoyoyoKit** (= ayiyoyoyo + Debugging-Tools).
+ayiyoyoyo hat einen einzigen Runtime-Einstieg (eine einzelne Rust-EXE):
 
-::: code-group
-
-```text [Windows]
-ayiyoyoyo.exe
-ayiyoyoyoKit.exe
-```
-
-```text [Linux]
-ayiyoyoyo      # 启动脚本
-ayiyoyoyo.bin  # 主程序
-ayiyoyoyoKit.bin
-```
-
-```text [macOS]
-ayiyoyoyo      # 启动脚本
-ayiyoyoyo.bin  # 主程序
-ayiyoyoyoKit.bin
-```
-
-:::
-
-Beide haben dieselben Funktionen; ayiyoyoyoKit enthält einige Debugging-Tools:
-
-- In der Terminalfensterzeile werden unterstützende Debugging-Informationen wie Betriebsprotokolle und Fehlermeldungen angezeigt;
-- Es können die Entwicklertools des Browsers geöffnet werden;
-- Durch Klicken mit der rechten Maustaste im Hauptfenster der Mini-App wird ein Kontextmenü geöffnet;
-- Es werden Browser-Tastenkombinationen unterstützt, zum Beispiel Ctrl + Vorherige/Weiter Seite.
-
-### ayiyoyoyo/bin/assets/
-
-Ressourcen zur Sicherstellung von Fenster- und Tray-Icons:
-
-```text
-assets/
-    ├─ ayiyoyoyo.ico     Windows 图标（窗口 + 托盘兜底）
-    └─ ayiyoyoyo.png     其他平台的图标
-```
-
-Mini-App ohne eigenes Icon verwendet das hier angegebene Sicherheitsbild. **Löschen Sie diesen Ordner nicht.**
-
-### ayiyoyoyo/bin/locales/
-
-Sprachpakete für die integrierten Texte im Interface, `en.json` (englische Sicherung, nicht im Release-Paket enthalten) und `zh_hans.json` (vereinfachtes Chinesisch). Beim Start des Programms wird nach `locales/` in der **Arbeitsverzeichnis** gesucht; kopieren Sie daher das Hauptprogramm aus `bin/` nicht einzeln, um es zu starten, sonst kehren alle Interface-Texturen zu englisch zurück.
+- Produktionsmodus: `ayiyoyoyo` / `ayiyoyoyo.exe` direkt starten
+- Debug-Modus: `--debug` anhängen, aktiviert Debug-Logs, DevTools, das Standard-Kontextmenü und Debug-Shortcuts
+- Windows-Runtime ist `bin/ayiyoyoyo.exe`; Linux/macOS nutzen das Startskript `bin/ayiyoyoyo` + `bin/ayiyoyoyo.bin`
 
 ### ayiyoyoyo/bin/version.json
 
-Aktuelle Basisversion und Build-Informationen, die beim Starten und Aktualisieren gelesen werden.
+Aktuelle Basisversion, Plattform- und runtime_id-Informationen werden beim Start und bei Updates gelesen. `bin/` enthält außerdem Lizenz- und Drittanbieterhinweise wie `LICENSE` und `THIRD_PARTY_NOTICES.txt`.
 
 ## ayiyoyoyo/appdata/
 

@@ -74,17 +74,18 @@ Unterstützte Ereignisse siehe [Was ist eine Mini-App](/de/what-is-appchip#js).
 
 ## 5. Debugging
 
-Mit **ayiyoyoyoKit** starten (Windows: `bin/ayiyoyoyoKit.exe`, Linux/macOS: `bin/ayiyoyoyoKit.bin`, nicht den offiziellen Eingang verwenden), führt dies in den Debug-Modus:
+Mit `--debug` starten (Windows: `ayiyoyoyo.exe --debug`, Linux/macOS: `bin/ayiyoyoyo --debug`), um in den Debug-Modus zu gelangen:
 
-- Automatisches Öffnen der Browser-Entwicklertools (DevTools)
-- Öffnen Sie ein Terminalfenster, um den Ausführungsprotokoll und Fehlermeldungen anzuzeigen
+- Öffnet automatisch die Browser-Entwicklertools (DevTools)
+- Zeigt Ausführungsprotokolle und Fehler im Terminal/Konsole an (`--debug` unter Windows öffnet eine Konsole oder hängt sich an eine vorhandene an)
+- Aktiviert das Standard-Kontextmenü und Debug-Shortcuts
 
-Die Debugging-Methoden entsprechen vollständig denen von Frontend-Programmierern bei der Entwicklung von Web-Anwendungen:
+Die Debugging-Methoden entsprechen vollständig der Webentwicklung:
 
-- **Protokolle ansehen**: Im Terminalfenster
-- **DevTools öffnen**: Automatisch beim Start; Sie können auch im Mini-App-Fenster rechtsklicken und „Prüfen“ wählen
-- **Seite auffrischen**: Rechtsklick auf die Seite → „Aufräumen“ wählen
-- **Mini-App neu starten**: Wenn Sie `appchip.json` geändert haben oder große Codeänderungen vorgenommen haben, müssen Sie das Fenster schließen und neu starten
+- **Protokolle ansehen**: im Terminal/Konsole (Level über `AYIYOYOYO_LOG`)
+- **DevTools öffnen**: automatisch beim Start; oder auf der Mini-App-Seite rechtsklicken und „Prüfen“ wählen
+- **Seite auffrischen**: rechtsklicken und „Neu laden“ wählen
+- **Mini-App neu starten**: nach Änderungen an `appchip.json` oder größeren Codeänderungen das Fenster schließen und neu starten
 
 ## 6. Verpackung
 

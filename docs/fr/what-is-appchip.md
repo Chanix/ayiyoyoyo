@@ -57,7 +57,7 @@ Description des champs :
 | `win_on_top`                        | bool   | false            | Placer la fenêtre en haut de l'écran                                                | 26.11.11.1 |
 | `win_resizable`                     | bool   | true             | Fenêtre réglable en taille                                          | 26.11.11.1 |
 | `win_fullscreen`                    | bool   | false            | Démarrer en plein écran                                                | 26.11.11.1 |
-| `win_close_to_tray`                 | bool   | false            | Masquer la fenêtre dans le menu de démarrage à la fermeture (requiert `__A.tray`)                   | 26.12.12.1 |
+| `win_close_to_tray`                 | bool   | false            | Masquer la fenêtre dans la zone de notification à la fermeture (un tray par défaut est créé si absent) | 26.12.12.1 |
 | `win_transparent`                   | bool   | false            | Fenêtre transparente (arrière-plan transparent, requiert que la page configure elle-même un arrière-plan transparent)            | 26.12.12.1 |
 | `win_frameless`                     | bool   | false            | Fenêtre sans bordure (sans barre de titre et sans bordure, déplacement/fermeture à gérer par la page) | 26.12.12.1 |
 | `win_easy_drag`                     | bool   | false            | Fenêtre pouvant être déplacée sur toute la page (à utiliser avec `win_frameless`)             | 26.12.12.1 |

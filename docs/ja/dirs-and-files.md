@@ -9,21 +9,21 @@ description: "ayiyoyoyoのトップレベルディレクトリ、bin実行時環
 ayiyoyoyoはグリーンソフトウェアで、すべてのファイルは同じディレクトリ内にあり、大まかな構造は以下の通り：
 
 ```text
-ayiyoyoyo/                顶层目录（名字随意）
-    ├─ ayiyoyoyo.exe      Windows 启动器（双击这个）
-    ├─ ayiyoyoyo.desktop  Linux 启动入口
-    ├─ ayiyoyoyo.icns     macOS 图标
-    ├─ ayiyoyoyo.png      其他平台图标
-    ├─ bin/               程序本体、启动脚本与运行时资源
-    │   ├─ ayiyoyoyo / ayiyoyoyo.exe / ayiyoyoyo.bin
-    │   ├─ ayiyoyoyoKit...
-    │   ├─ locales/       语言包
-    │   ├─ assets/        兜底图标
-    │   └─ version.json   版本信息
-    └─ appdata/           程序运行数据
-        ├─ appchips/      小应用程序
-        ├─ data/          小应用数据
-        └─ wvdata/        小应用 webview 数据
+ayiyoyoyo/                top-level directory (name can be anything)
+    ├─ ayiyoyoyo.exe      Windows launcher (double-click this)
+    ├─ ayiyoyoyo.desktop  Linux launcher entry
+    ├─ ayiyoyoyo.icns     macOS icon
+    ├─ ayiyoyoyo.png      fallback icon (Linux/other)
+    ├─ bin/               runtime binaries and metadata
+    │   ├─ ayiyoyoyo.exe  Windows runtime (single Rust exe, includes debug mode)
+    │   ├─ ayiyoyoyo      Linux/macOS launcher script
+    │   ├─ ayiyoyoyo.bin  Linux/macOS runtime (single Rust exe, includes debug mode)
+    │   ├─ version.json   version and platform info
+    │   └─ LICENSE / THIRD_PARTY_NOTICES.txt  license and third-party notices
+    └─ appdata/           runtime data
+        ├─ appchips/      installed mini-apps
+        ├─ data/          mini-app data
+        └─ wvdata/        per-app WebView data
 ```
 
 トップレベルディレクトリは任意の場所に配置できます。例えば`C:\ayiyoyoyo`です。ドキュメントではこのトップレベルディレクトリを`ayiyoyoyo/`と表記します。
@@ -31,62 +31,22 @@ ayiyoyoyo/                顶层目录（名字随意）
 ::: tip 起動器
 Windowsのトップレベルにある`ayiyoyoyo.exe`は非常に小さな起動器で、作業ディレクトリをトップレベルディレクトリに設定し、その後`bin/`内のメインプログラムを起動します。
 
-Linux / macOSの`bin/ayiyoyoyo`は起動スクリプトであり、実際のメインプログラムは`bin/ayiyoyoyo.bin`です。`bin/locales/`と`bin/assets/`を見つけるために、トップレベルディレクトリまたはスクリプトから起動する必要があります。
+Linux / macOS の `bin/ayiyoyoyo` は起動スクリプトで、実際のランタイムは `bin/ayiyoyoyo.bin` です。`bin/` 内のファイルを正しく参照するため、トップレベルディレクトリまたはスクリプトから起動してください。
 :::
 
 ## ayiyoyoyo/bin/
 
-プログラム本体と実行時サポートファイルを格納。アップグレードベースの際は`bin/`を置き換えるだけでよい（アップデーターはまずチェックをダウンロードし、失敗した場合はロールバックする）。
+ランタイム本体とメタデータを格納します。ベースのアップグレード時は `bin/` を更新します（アップデーターが先にダウンロードと検証を行い、失敗時はロールバックします）。
 
-ayiyoyoyoには2つの実行可能エントリがあります：**ayiyoyoyo**と**ayiyoyoyoKit**（= ayiyoyoyo + デバッグツール）。
+ayiyoyoyo は単一のランタイムエントリ（Rust 単一 exe）を持ちます：
 
-::: code-group
-
-```text [Windows]
-ayiyoyoyo.exe
-ayiyoyoyoKit.exe
-```
-
-```text [Linux]
-ayiyoyoyo      # 启动脚本
-ayiyoyoyo.bin  # 主程序
-ayiyoyoyoKit.bin
-```
-
-```text [macOS]
-ayiyoyoyo      # 启动脚本
-ayiyoyoyo.bin  # 主程序
-ayiyoyoyoKit.bin
-```
-
-:::
-
-両者の機能特性は同一で、ayiyoyoyoKitにはいくつかのデバッグツールが追加されています：
-
-- 端末ウィンドウで、実行ログ、エラーメッセージなどの底層デバッグ情報を表示する；
-- ブラウザの開発ツール（DevTools）を開ける；
-- 小アプリのメインウィンドウで右クリックすると、コンテキストメニューが開く；
-- ブラウザのショートカットキーをサポートしており、例えば Ctrl + 前ページ/次ページなどがある。
-
-### ayiyoyoyo/bin/assets/
-
-ウィンドウアイコンとトレイアイコンの兜底リソース：
-
-```text
-assets/
-    ├─ ayiyoyoyo.ico     Windows 图标（窗口 + 托盘兜底）
-    └─ ayiyoyoyo.png     其他平台的图标
-```
-
-小アプリ自体にアイコンがない場合、トレイアイコンはここにある兜底アイコンを使用する。**このディレクトリを削除しないこと。**
-
-### ayiyoyoyo/bin/locales/
-
-インターフェースに内蔵された文案の言語パック、`en.json`（英語の兜底、配布パッケージには含まれない）と `zh_hans.json`（簡体字中国語）。プログラム起動時に**作業ディレクトリ**で `locales/` を検索するため、`bin/` 内のメインプログラムを別途コピーして実行しないこと。さもないとインターフェースの文案はすべて英語に戻ってしまう。
+- 通常モード：`ayiyoyoyo` / `ayiyoyoyo.exe` を直接起動
+- デバッグモード：`--debug` を追加すると、デバッグログ、DevTools、既定のコンテキストメニュー、デバッグ用ショートカットが有効になる
+- Windows のランタイムは `bin/ayiyoyoyo.exe`、Linux/macOS は `bin/ayiyoyoyo` 起動スクリプト + `bin/ayiyoyoyo.bin`
 
 ### ayiyoyoyo/bin/version.json
 
-現在のベースバージョンとビルド情報で、起動時および更新時に読み取られる。
+現在のベースバージョン、プラットフォーム、runtime_id などの情報で、起動時と更新時に読み込まれます。`bin/` には `LICENSE`、`THIRD_PARTY_NOTICES.txt` などのライセンスおよび第三者声明ファイルも含まれます。
 
 ## ayiyoyoyo/appdata/
 

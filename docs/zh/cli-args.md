@@ -12,6 +12,8 @@ ayiyoyoyo 支持通过命令行参数传递参数，控制行为。
 |:---------------------|:--------------------------------------------------------|
 | `--appchip <id>`     | 指定运行的小应用，默认为 `__default__`（小应用管理器）  |
 | `--http-port <port>` | 本地 HTTP 服务监听的端口（1-65535），不指定则随机分配   |
+| `--params <text>`   | 本次启动的附加参数，原样传给基座（空格分隔）             |
+| `--debug`            | 调试模式：显示日志、自动打开 DevTools、启用默认右键菜单  |
 | `--help`             | 显示帮助信息                                            |
 
 参数统一写成 `--名字 值` 的形式（空格分隔，不是 `=`）。
@@ -24,6 +26,22 @@ ayiyoyoyo 支持通过命令行参数传递参数，控制行为。
 
 ```shell
 ayiyoyoyo --appchip my_appchip
+```
+
+### --params
+
+附加给本次启动的参数（空格分隔），基座原样接收；`appchip.run` / `appchip.runWait` 启动其他小应用时也会把 `params` 原样传过来。
+
+```shell
+ayiyoyoyo --appchip my_appchip --params "foo bar"
+```
+
+### --debug
+
+以调试模式启动：在终端/控制台输出运行日志、自动打开 DevTools、启用默认右键菜单与调试快捷键。不加该参数时默认右键菜单禁用、日志默认关闭。详见 [调试方法](debugging)。
+
+```shell
+ayiyoyoyo --appchip my_appchip --debug
 ```
 
 ### --http-port

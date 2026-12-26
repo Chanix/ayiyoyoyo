@@ -74,14 +74,15 @@ console.log('mainwin_on_loaded');
 
 ## 5. 调试
 
-用 **ayiyoyoyoKit** 启动（Windows 为 `bin/ayiyoyoyoKit.exe`，Linux/macOS 为 `bin/ayiyoyoyoKit.bin`，不要用正式入口），会进入调试模式：
+以 `--debug` 启动（Windows 为 `ayiyoyoyo.exe --debug`，Linux/macOS 为 `bin/ayiyoyoyo --debug`），会进入调试模式：
 
 - 自动打开浏览器开发者工具（DevTools）
-- 打开一个终端窗口，显示运行日志、错误信息
+- 在终端/控制台显示运行日志、错误信息（Windows 上 `--debug` 会打开或附着控制台）
+- 启用默认右键菜单与调试快捷键
 
 调试方式和前端程序员开发 Web 应用完全一致：
 
-- **查看日志**：在终端窗口里看
+- **查看日志**：在终端/控制台里看（级别由 `AYIYOYOYO_LOG` 控制）
 - **打开 DevTools**：启动时自动打开；也可以在小应用页面上右键，选「检查」
 - **刷新页面**：在页面上右键，选「刷新」
 - **重新启动小应用**：如果修改了 `appchip.json`，或者做了大面积代码改动，需要关闭窗口重新启动

@@ -8,16 +8,22 @@ ayiyoyoyo provides debugging experiences consistent with web development.
 
 ## Debug mode
 
-Debugging features are available only in **ayiyoyoyoKit.exe**. When launched with `ayiyoyoyo.exe`, it is in production mode and does not provide debugging tools.
+Launch with `--debug` to enter debug mode (without it the runtime is in production mode):
 
-Launching a mini-app with ayiyoyoyoKit automatically opens:
+```shell
+ayiyoyoyo --appchip __default__ --debug
+```
 
-- A terminal window displaying run logs and error messages
+Debug mode automatically enables:
+
+- Terminal/console output with run logs and error messages
 - Browser Developer Tools (DevTools)
+
+When launched from a terminal, logs go to that terminal; on Windows `--debug` attaches to an existing console or opens a new console window. Without `--debug` the default context menu is disabled and logging is off.
 
 ## Terminal window
 
-The terminal window displays underlying debugging information for ayiyoyoyo.
+The log level is controlled by the `AYIYOYOYO_LOG` environment variable (off / error / warn / info / debug); logging is off by default in production.
 
 ## DevTools
 
@@ -25,8 +31,8 @@ DevTools is the primary tool for debugging frontend code, consistent with Chrome
 
 ### How to open
 
-- **Automatic opening**: When launching with ayiyoyoyoKit
-- **Manual opening**: Running a mini-app with ayiyoyoyoKit, right-clicking on the page, and selecting "Inspect"
+- **Automatic opening**: when launching with `--debug` (can be turned off with `wv_open_devtools_in_debug: false` in `appchip.json`)
+- **Manual opening**: while running with `--debug`, right-click on the page and select "Inspect"
 
 ### Common features
 
@@ -39,7 +45,7 @@ For more tips, see [Chrome DevTools documentation](https://developer.chrome.com/
 
 ## Remote debugging
 
-In `appchip.json`, set `wv_remote_debugging_port` to open a remote debugging port:
+Only supported on Windows (WebView2), matching the Python version (Linux/macOS ignore this field). In `appchip.json`, set `wv_remote_debugging_port` to open a remote debugging port:
 
 ```json
 {
@@ -47,11 +53,10 @@ In `appchip.json`, set `wv_remote_debugging_port` to open a remote debugging por
 }
 ```
 
-This field will work for both exe versions (the code does not distinguish between debug mode and normal mode), and after specifying the port, the debugging method is exactly the same as for debugging regular Web applications.
+This field works in both production and debug mode; after setting the port you can connect to `http://127.0.0.1:9222/json` and debug the same way as a regular web application.
 
 ::: warning Do not leave this field in production
-`ayiyoyoyoKit.exe` and `ayiyoyoyo.exe` use the same code set, both will open WebView2's debug port.
-Remember to delete this field after debugging, otherwise it is equivalent to giving an external program an entry point to take control of the page.
+The port opens in production mode too. Remove this field after debugging, otherwise you give external programs an entry point to control the page.
 :::
 
 This feature is suitable for:
@@ -61,6 +66,5 @@ This feature is suitable for:
 
 ## Refresh and Restart
 
-- **Refresh the page**: Right-click on the page and select "Refresh"
-- **Restart the mini-app**: Modify `appchip.json`, or make major code changes, then close the window and restart
-
+- **Refresh the page**: in debug mode, right-click on the page and select "Reload"
+- **Restart the mini-app**: after changing `appchip.json` or making large code changes, close the window and launch again

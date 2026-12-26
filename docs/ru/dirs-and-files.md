@@ -9,21 +9,21 @@ description: "Описание верхнего каталога ayiyoyoyo, bin-
 ayiyoyoyo — это зеленое программное обеспечение; все файлы находятся в одном каталоге, примерная структура следующая:
 
 ```text
-ayiyoyoyo/                顶层目录（名字随意）
-    ├─ ayiyoyoyo.exe      Windows 启动器（双击这个）
-    ├─ ayiyoyoyo.desktop  Linux 启动入口
-    ├─ ayiyoyoyo.icns     macOS 图标
-    ├─ ayiyoyoyo.png      其他平台图标
-    ├─ bin/               程序本体、启动脚本与运行时资源
-    │   ├─ ayiyoyoyo / ayiyoyoyo.exe / ayiyoyoyo.bin
-    │   ├─ ayiyoyoyoKit...
-    │   ├─ locales/       语言包
-    │   ├─ assets/        兜底图标
-    │   └─ version.json   版本信息
-    └─ appdata/           程序运行数据
-        ├─ appchips/      小应用程序
-        ├─ data/          小应用数据
-        └─ wvdata/        小应用 webview 数据
+ayiyoyoyo/                top-level directory (name can be anything)
+    ├─ ayiyoyoyo.exe      Windows launcher (double-click this)
+    ├─ ayiyoyoyo.desktop  Linux launcher entry
+    ├─ ayiyoyoyo.icns     macOS icon
+    ├─ ayiyoyoyo.png      fallback icon (Linux/other)
+    ├─ bin/               runtime binaries and metadata
+    │   ├─ ayiyoyoyo.exe  Windows runtime (single Rust exe, includes debug mode)
+    │   ├─ ayiyoyoyo      Linux/macOS launcher script
+    │   ├─ ayiyoyoyo.bin  Linux/macOS runtime (single Rust exe, includes debug mode)
+    │   ├─ version.json   version and platform info
+    │   └─ LICENSE / THIRD_PARTY_NOTICES.txt  license and third-party notices
+    └─ appdata/           runtime data
+        ├─ appchips/      installed mini-apps
+        ├─ data/          mini-app data
+        └─ wvdata/        per-app WebView data
 ```
 
 Верхний каталог может находиться в любом месте, например, `C:\ayiyoyoyo`. В документации этот верхний каталог обозначается как `ayiyoyoyo/`.
@@ -31,62 +31,22 @@ ayiyoyoyo/                顶层目录（名字随意）
 ::: tip Инициатор
 Верхний каталог Windows `ayiyoyoyo.exe` — это очень маленький инициатор, который задает рабочий каталог в качестве верхнего каталога и затем запускает основную программу из `bin/`.
 
-В Linux / macOS `bin/ayiyoyoyo` — это скрипт запуска, а настоящая основная программа — `bin/ayiyoyoyo.bin`; запускайте его из верхнего каталога или скрипта, чтобы правильно найти `bin/locales/` и `bin/assets/`.
+В Linux/macOS `bin/ayiyoyoyo` — это скрипт запуска, а сам рантайм — `bin/ayiyoyoyo.bin`; запускайте из верхнего каталога или через скрипт, чтобы файлы в `bin/` находились правильно.
 :::
 
 ## ayiyoyoyo/bin/
 
-Хранит само программное обеспечение и файлы поддержки во время выполнения. При обновлении базовой платформы достаточно заменить `bin/` (обновитель сначала загрузит проверку, при ошибке будет выполнен откат).
+Содержит исполняемые файлы рантайма и метаданные. При обновлении базы заменяется `bin/` (апдейтер сначала скачивает и проверяет, при ошибке откатывает).
 
-У ayiyoyoyo есть два исполняемых входа: **ayiyoyoyo** и **ayiyoyoyoKit** (= ayiyoyoyo + инструменты отладки).
+У ayiyoyoyo одна точка входа (единый исполняемый файл Rust):
 
-::: code-group
-
-```text [Windows]
-ayiyoyoyo.exe
-ayiyoyoyoKit.exe
-```
-
-```text [Linux]
-ayiyoyoyo      # 启动脚本
-ayiyoyoyo.bin  # 主程序
-ayiyoyoyoKit.bin
-```
-
-```text [macOS]
-ayiyoyoyo      # 启动脚本
-ayiyoyoyo.bin  # 主程序
-ayiyoyoyoKit.bin
-```
-
-:::
-
-Функциональные особенности обоих одинаковы, но ayiyoyoyoKit добавляет некоторые инструменты отладки:
-
-- В окне терминала отображаются журналы выполнения, ошибки и другая подробная информация об отладке;
-- Можно открыть инструменты разработчика браузера (DevTools);
-- В главном окне мини-приложения при нажатии правой кнопки мыши открывается контекстное меню;
-- Поддерживаются сочетания клавиш браузера, например Ctrl + предыдущая/следующая страница.
-
-### ayiyoyoyo/bin/assets/
-
-Запасные ресурсы для иконок окон и иконок в панели задач:
-
-```text
-assets/
-    ├─ ayiyoyoyo.ico     Windows 图标（窗口 + 托盘兜底）
-    └─ ayiyoyoyo.png     其他平台的图标
-```
-
-мини-приложение само не имеет иконки, поэтому в панели задач используется здесь фоновая иконка. **Не удаляйте этот каталог.**
-
-### ayiyoyoyo/bin/locales/
-
-Языковые пакеты встроенного текста интерфейса, `en.json` (английский фоновый, не включён в издательский пакет) и `zh_hans.json` (китайский упрощённый). При запуске программы ищется `locales/` по **работному каталогу**, поэтому не копируйте отдельно основную программу из `bin/` для запуска, иначе текст интерфейса полностью вернётся на английский.
+- Обычный режим: запускайте `ayiyoyoyo` / `ayiyoyoyo.exe` напрямую
+- Режим отладки: добавьте `--debug`, чтобы включить журналы отладки, DevTools, стандартное контекстное меню и отладочные горячие клавиши
+- В Windows исполняемый файл — `bin/ayiyoyoyo.exe`; в Linux/macOS `bin/ayiyoyoyo` — скрипт запуска + `bin/ayiyoyoyo.bin`
 
 ### ayiyoyoyo/bin/version.json
 
-Текущая версия основы и информация о сборке, которая читается при запуске и обновлении.
+Текущая версия базы, платформа и runtime_id, читаются при запуске и обновлении. В `bin/` также лежат `LICENSE`, `THIRD_PARTY_NOTICES.txt` и другие уведомления о лицензиях.
 
 ## ayiyoyoyo/appdata/
 

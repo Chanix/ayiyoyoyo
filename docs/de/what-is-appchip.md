@@ -57,7 +57,7 @@ Beschreibung der Felder:
 | `win_on_top`                        | bool   | false            | Fenster oben anordnen                                                | 26.11.11.1 |
 | `win_resizable`                     | bool   | true             | Fenster können angepasst werden                                          | 26.11.11.1 |
 | `win_fullscreen`                    | bool   | false            | Vollbildstart                                                | 26.11.11.1 |
-| `win_close_to_tray`                 | bool   | false            | Beim Schließen des Fensters in den Tray verstecken (erfordert `__A.tray`)                   | 26.12.12.1 |
+| `win_close_to_tray`                 | bool   | false            | Beim Schließen des Fensters in den Tray verstecken (Standard-Tray wird automatisch erstellt) | 26.12.12.1 |
 | `win_transparent`                   | bool   | false            | Transparentes Fenster (Hintergrund transparent, muss vom Seitenlayout selbst eingestellt werden)            | 26.12.12.1 |
 | `win_frameless`                     | bool   | false            | Fenster ohne Rahmen (keine Titelleiste und Rahmen, Ziehen/Schließen muss vom Seitenlayout selbst verarbeitet werden) | 26.12.12.1 |
 | `win_easy_drag`                     | bool   | false            | Fenster auf ganzer Seite ziehen (verwendet zusammen mit `win_frameless`)             | 26.12.12.1 |

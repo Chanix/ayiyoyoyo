@@ -9,21 +9,21 @@ description: "ayiyoyoyo 頂層目錄、bin 運行時與小應用資料目錄說�
 ayiyoyoyo 是綠色軟體，所有檔案都在同一個目錄下，大致結構如下：
 
 ```text
-ayiyoyoyo/                顶层目录（名字随意）
-    ├─ ayiyoyoyo.exe      Windows 启动器（双击这个）
-    ├─ ayiyoyoyo.desktop  Linux 启动入口
-    ├─ ayiyoyoyo.icns     macOS 图标
-    ├─ ayiyoyoyo.png      其他平台图标
-    ├─ bin/               程序本体、启动脚本与运行时资源
-    │   ├─ ayiyoyoyo / ayiyoyoyo.exe / ayiyoyoyo.bin
-    │   ├─ ayiyoyoyoKit...
-    │   ├─ locales/       语言包
-    │   ├─ assets/        兜底图标
-    │   └─ version.json   版本信息
-    └─ appdata/           程序运行数据
-        ├─ appchips/      小应用程序
-        ├─ data/          小应用数据
-        └─ wvdata/        小应用 webview 数据
+ayiyoyoyo/                top-level directory (name can be anything)
+    ├─ ayiyoyoyo.exe      Windows launcher (double-click this)
+    ├─ ayiyoyoyo.desktop  Linux launcher entry
+    ├─ ayiyoyoyo.icns     macOS icon
+    ├─ ayiyoyoyo.png      fallback icon (Linux/other)
+    ├─ bin/               runtime binaries and metadata
+    │   ├─ ayiyoyoyo.exe  Windows runtime (single Rust exe, includes debug mode)
+    │   ├─ ayiyoyoyo      Linux/macOS launcher script
+    │   ├─ ayiyoyoyo.bin  Linux/macOS runtime (single Rust exe, includes debug mode)
+    │   ├─ version.json   version and platform info
+    │   └─ LICENSE / THIRD_PARTY_NOTICES.txt  license and third-party notices
+    └─ appdata/           runtime data
+        ├─ appchips/      installed mini-apps
+        ├─ data/          mini-app data
+        └─ wvdata/        per-app WebView data
 ```
 
 頂層目錄可以放在任意位置，例如 `C:\ayiyoyoyo`。文件裡用 `ayiyoyoyo/` 代指這個頂層目錄。
@@ -31,62 +31,22 @@ ayiyoyoyo/                顶层目录（名字随意）
 ::: tip 啟動器
 Windows 頂層的 `ayiyoyoyo.exe` 是很小的啟動器，它把工作目錄設為頂層目錄，再啟動 `bin/` 裡的主程式。
 
-Linux / macOS 的 `bin/ayiyoyoyo` 是啟動腳本，真正的主程式是 `bin/ayiyoyoyo.bin`；請從頂層目錄或腳本啟動，以便正確找到 `bin/locales/` 和 `bin/assets/`。
+Linux / macOS 的 `bin/ayiyoyoyo` 是啟動腳本，真正的主程式是 `bin/ayiyoyoyo.bin`；請從頂層目錄或腳本啟動，以便正確找到 `bin/` 中的執行檔。
 :::
 
 ## ayiyoyoyo/bin/
 
-存放程式本體和運行時支援檔案。升級基座時替換 `bin/` 即可（更新器會先下載校驗，失敗會回滾）。
+存放程式本體與執行時中繼資料。升級基座時更新 `bin/`（更新器會先下載校驗，失敗會回滾）。
 
-ayiyoyoyo 有兩個可執行入口：**ayiyoyoyo** 與 **ayiyoyoyoKit**（= ayiyoyoyo + 除錯工具）。
+ayiyoyoyo 只有一個執行入口（Rust 單 exe）：
 
-::: code-group
-
-```text [Windows]
-ayiyoyoyo.exe
-ayiyoyoyoKit.exe
-```
-
-```text [Linux]
-ayiyoyoyo      # 启动脚本
-ayiyoyoyo.bin  # 主程序
-ayiyoyoyoKit.bin
-```
-
-```text [macOS]
-ayiyoyoyo      # 启动脚本
-ayiyoyoyo.bin  # 主程序
-ayiyoyoyoKit.bin
-```
-
-:::
-
-兩者功能特性一致，ayiyoyoyoKit 增加了一些除錯工具：
-
-- 在終端視窗中，顯示運行日誌、錯誤訊息等底層除錯資訊；
-- 可打開瀏覽器開發工具（DevTools）；
-- 在小應用主視窗點擊右鍵，會打開上下文選單；
-- 支援瀏覽器的快捷鍵，例如 Ctrl + 上一頁/下一頁。
-
-### ayiyoyoyo/bin/assets/
-
-視窗圖示與佇列圖示的兜底資源：
-
-```text
-assets/
-    ├─ ayiyoyoyo.ico     Windows 图标（窗口 + 托盘兜底）
-    └─ ayiyoyoyo.png     其他平台的图标
-```
-
-當小應用無獨立的圖示時，佇列圖示會使用這裡的兜底圖。**不要刪除這個目錄。**
-
-### ayiyoyoyo/bin/locales/
-
-介面內建文案的語言包，`en.json`（英文兜底，發行包中不包含）與 `zh_hans.json`（簡體中文）。程式啟動時按**工作目錄**查找 `locales/`，所以別把 `bin/` 裡的主程式單獨拷出來運行，否則介面文案會全部回退為英文。
+- 正式模式：直接啟動 `ayiyoyoyo` / `ayiyoyoyo.exe`
+- 除錯模式：加上 `--debug`，啟用除錯日誌、DevTools、預設右鍵選單與除錯快捷鍵
+- Windows 執行檔為 `bin/ayiyoyoyo.exe`；Linux/macOS 為 `bin/ayiyoyoyo` 啟動腳本 + `bin/ayiyoyoyo.bin`
 
 ### ayiyoyoyo/bin/version.json
 
-當前基座版本與建構資訊，啟動和更新時會讀取。
+目前基座版本、平台與 runtime_id 等資訊，啟動和更新時會讀取。`bin/` 下同時包含 `LICENSE`、`THIRD_PARTY_NOTICES.txt` 等授權與第三方聲明檔案。
 
 ## ayiyoyoyo/appdata/
 

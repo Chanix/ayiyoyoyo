@@ -17,7 +17,7 @@ export default {
       search: '搜索小应用…',
       add: '＋ 添加',
       footer: '本地数据 · 绿色便携',
-      status: 'v26.12.27 · 13 个官方小应用',
+      status: 'v26.12.29 · 13 个官方小应用',
       categories: ['全部 13', '固定 2', 'AI 1', '阅读 3', '影音 2', '工具 5'],
       apps: [
         {name: '微信读书', icon: '/home-icons/weread.png'},

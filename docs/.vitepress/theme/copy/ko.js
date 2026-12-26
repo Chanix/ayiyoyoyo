@@ -24,7 +24,7 @@ export default {
     ],
     "preview": {
       "title": "미니 앱 관리자",
-      "status": "v26.12.27 · 13개 공식 미니 앱",
+      "status": "v26.12.29 · 13개 공식 미니 앱",
       "categories": [
         "전체 13개",
         "고정 2",

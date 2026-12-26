@@ -9,21 +9,21 @@ description: "ayiyoyoyo의 최상위 디렉터리, bin 실행 파일 및 미니 
 ayiyoyoyo는 녹색 소프트웨어이며, 모든 파일은 같은 디렉터리에 있습니다. 대략적인 구조는 다음과 같습니다:
 
 ```text
-ayiyoyoyo/                顶层目录（名字随意）
-    ├─ ayiyoyoyo.exe      Windows 启动器（双击这个）
-    ├─ ayiyoyoyo.desktop  Linux 启动入口
-    ├─ ayiyoyoyo.icns     macOS 图标
-    ├─ ayiyoyoyo.png      其他平台图标
-    ├─ bin/               程序本体、启动脚本与运行时资源
-    │   ├─ ayiyoyoyo / ayiyoyoyo.exe / ayiyoyoyo.bin
-    │   ├─ ayiyoyoyoKit...
-    │   ├─ locales/       语言包
-    │   ├─ assets/        兜底图标
-    │   └─ version.json   版本信息
-    └─ appdata/           程序运行数据
-        ├─ appchips/      小应用程序
-        ├─ data/          小应用数据
-        └─ wvdata/        小应用 webview 数据
+ayiyoyoyo/                top-level directory (name can be anything)
+    ├─ ayiyoyoyo.exe      Windows launcher (double-click this)
+    ├─ ayiyoyoyo.desktop  Linux launcher entry
+    ├─ ayiyoyoyo.icns     macOS icon
+    ├─ ayiyoyoyo.png      fallback icon (Linux/other)
+    ├─ bin/               runtime binaries and metadata
+    │   ├─ ayiyoyoyo.exe  Windows runtime (single Rust exe, includes debug mode)
+    │   ├─ ayiyoyoyo      Linux/macOS launcher script
+    │   ├─ ayiyoyoyo.bin  Linux/macOS runtime (single Rust exe, includes debug mode)
+    │   ├─ version.json   version and platform info
+    │   └─ LICENSE / THIRD_PARTY_NOTICES.txt  license and third-party notices
+    └─ appdata/           runtime data
+        ├─ appchips/      installed mini-apps
+        ├─ data/          mini-app data
+        └─ wvdata/        per-app WebView data
 ```
 
 최상위 디렉터리는 `C:\ayiyoyoyo`와 같은 임의의 위치에 둘 수 있습니다. 문서에서는 이 최상위 디렉터리를 `ayiyoyoyo/`로 지칭합니다.
@@ -31,62 +31,22 @@ ayiyoyoyo/                顶层目录（名字随意）
 ::: tip 인스턴트 런너
 Windows의 최상위 `ayiyoyoyo.exe`는 매우 작은 인스턴트 런너로, 작업 디렉터리를 최상위 디렉터리로 설정한 뒤 `bin/`에 있는 메인 프로그램을 실행합니다.
 
-Linux / macOS의 `bin/ayiyoyoyo`는 시작 스크립트이며, 실제 메인 프로그램은 `bin/ayiyoyoyo.bin`입니다; `bin/locales/`와 `bin/assets/`를 올바르게 찾기 위해 최상위 디렉터리나 스크립트에서 실행하십시오.
+Linux / macOS의 `bin/ayiyoyoyo`는 시작 스크립트이며 실제 런타임은 `bin/ayiyoyoyo.bin`입니다. `bin/`의 런타임 파일을 올바르게 찾도록 최상위 디렉터리나 스크립트에서 실행하십시오.
 :::
 
 ## ayiyoyoyo/bin/
 
-프로그램 본체와 실행 시 지원 파일을 저장합니다. 베이스 업그레이드 시 `bin/`를 교체하면 됩니다(업데이터는 먼저 검증을 다운로드하고, 실패하면 롤백됩니다).
+런타임 본체와 메타데이터를 저장합니다. 베이스 업그레이드 시 `bin/`을 갱신합니다(업데이터가 먼저 다운로드·검증하며 실패하면 롤백합니다).
 
-ayiyoyoyo에는 두 가지 실행 가능한 진입점이 있습니다: **ayiyoyoyo**와 **ayiyoyoyoKit**(= ayiyoyoyo + 디버깅 도구).
+ayiyoyoyo는 단일 런타임 진입점(Rust 단일 exe)을 가집니다:
 
-::: code-group
-
-```text [Windows]
-ayiyoyoyo.exe
-ayiyoyoyoKit.exe
-```
-
-```text [Linux]
-ayiyoyoyo      # 启动脚本
-ayiyoyoyo.bin  # 主程序
-ayiyoyoyoKit.bin
-```
-
-```text [macOS]
-ayiyoyoyo      # 启动脚本
-ayiyoyoyo.bin  # 主程序
-ayiyoyoyoKit.bin
-```
-
-:::
-
-두 가지의 기능 특성은 동일하며, ayiyoyoyoKit에는 몇 가지 디버깅 도구가 추가되었습니다:
-
-- 터미널 창에서 실행 로그, 오류 메시지 등 하위 레벨 디버깅 정보를 표시합니다;
-- 브라우저 개발자 도구(DevTools)를 열 수 있습니다;
-- 미니 앱 메인 창에서 우클릭하면 상세 메뉴가 열립니다;
-- 브라우저의 단축키를 지원하며, 예를 들어 Ctrl + 이전 페이지/다음 페이지입니다.
-
-### ayiyoyoyo/bin/assets/
-
-창 아이콘과 트레이 아이콘을 위한 보조 자원:
-
-```text
-assets/
-    ├─ ayiyoyoyo.ico     Windows 图标（窗口 + 托盘兜底）
-    └─ ayiyoyoyo.png     其他平台的图标
-```
-
-미니 앱 자체에 아이콘이 없을 때, 트레이 아이콘은 여기의 보조 아이콘을 사용합니다. **이 디렉터리를 삭제하지 마세요.**
-
-### ayiyoyoyo/bin/locales/
-
-인터페이스 내장 문구 언어 팩, `en.json`(영문 보조 아이콘, 릴리스 패키지에는 포함되지 않음)와 `zh_hans.json`(간체 중국어). 프로그램 시작 시 **작업 디렉터리**를 통해 `locales/`를 찾습니다. 따라서 `bin/`에 있는 메인 프로그램을 따로 복사해 실행하지 마세요. 그렇지 않으면 인터페이스 문구가 모두 영문으로 돌아갑니다.
+- 일반 모드: `ayiyoyoyo` / `ayiyoyoyo.exe`를 직접 실행
+- 디버그 모드: `--debug`를 추가하면 디버그 로그, DevTools, 기본 컨텍스트 메뉴, 디버그 단축키가 활성화됨
+- Windows 런타임은 `bin/ayiyoyoyo.exe`, Linux/macOS는 `bin/ayiyoyoyo` 시작 스크립트 + `bin/ayiyoyoyo.bin`
 
 ### ayiyoyoyo/bin/version.json
 
-현재 베이스 버전 및 빌드 정보, 시작 및 업데이트 시 읽어들입니다.
+현재 베이스 버전, 플랫폼, runtime_id 등의 정보로 시작 및 업데이트 시 읽습니다. `bin/`에는 `LICENSE`, `THIRD_PARTY_NOTICES.txt` 등 라이선스 및 제3자 고지 파일도 포함됩니다.
 
 ## ayiyoyoyo/appdata/
 

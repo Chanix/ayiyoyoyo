@@ -8,16 +8,22 @@ ayiyoyoyo 提供了和 Web 开发一致的调试体验。
 
 ## 调试模式
 
-调试功能只在 **ayiyoyoyoKit.exe** 下可用。用 `ayiyoyoyo.exe` 启动时是生产模式，不提供调试工具。
+用 `--debug` 启动即可进入调试模式（不加参数为生产模式）：
 
-用 ayiyoyoyoKit 启动小应用，会自动打开：
+```shell
+ayiyoyoyo --appchip __default__ --debug
+```
 
-- 一个终端窗口，显示运行日志、错误信息
+调试模式会自动打开：
+
+- 终端/控制台输出，显示运行日志、错误信息
 - 浏览器开发者工具（DevTools）
+
+从终端直接启动时日志会输出到该终端；Windows 上 `--debug` 会附着已有控制台或新开一个控制台窗口。未开启 `--debug` 时默认右键菜单会被禁用，日志默认关闭。
 
 ## 终端窗口
 
-终端窗口显示 ayiyoyoyo 的底层调试信息。
+日志级别由环境变量 `AYIYOYOYO_LOG` 控制（off / error / warn / info / debug），生产模式默认关闭日志。
 
 ## DevTools
 
@@ -25,8 +31,8 @@ DevTools 是调试前端代码的主要工具，和 Chrome 的开发者工具一
 
 ### 打开方式
 
-- **自动打开**：用 ayiyoyoyoKit 启动时
-- **手动打开**：用 ayiyoyoyoKit 运行小应用，在页面上点右键，选「检查」
+- **自动打开**：用 `--debug` 启动时（可在 `appchip.json` 中用 `wv_open_devtools_in_debug: false` 关闭）
+- **手动打开**：`--debug` 运行时在页面上点右键，选「检查」
 
 ### 常用功能
 
@@ -39,7 +45,7 @@ DevTools 是调试前端代码的主要工具，和 Chrome 的开发者工具一
 
 ## 远程调试
 
-在 `appchip.json` 里设置 `wv_remote_debugging_port`，可以开放一个远程调试端口：
+仅 Windows（WebView2）支持（与 Python 版一致；Linux/macOS 不支持该字段）。在 `appchip.json` 里设置 `wv_remote_debugging_port`，可以开放一个远程调试端口：
 
 ```json
 {
@@ -47,11 +53,10 @@ DevTools 是调试前端代码的主要工具，和 Chrome 的开发者工具一
 }
 ```
 
-该字段**两种 exe 都会生效**（代码里没有按调试模式做判断），指定端口后调试方法和调试普通 Web 应用完全一致。
+该字段在生产模式和调试模式下都会生效；指定端口后，可用 `http://127.0.0.1:9222/json` 连接调试，方法与调试普通 Web 应用一致。
 
 ::: warning 生产版不要留这个字段
-`ayiyoyoyoKit.exe` 与 `ayiyoyoyo.exe` 用的是同一套代码，都会把 WebView2 的调试端口打开。
-调试完记得把这个字段删掉，否则等于给了外部程序一个接管页面的入口。
+这个端口在生产模式下同样会打开。调试完记得把这个字段删掉，否则等于给了外部程序一个接管页面的入口。
 :::
 
 这个功能适合：
@@ -61,5 +66,5 @@ DevTools 是调试前端代码的主要工具，和 Chrome 的开发者工具一
 
 ## 刷新与重启
 
-- **刷新页面**：在页面上右键，选「刷新」
+- **刷新页面**：调试模式下在页面右键，选「刷新」
 - **重新启动小应用**：修改 `appchip.json`，或做大面积代码改动后，关闭窗口重新启动

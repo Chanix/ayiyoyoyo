@@ -24,7 +24,7 @@ export default {
     ],
     "preview": {
       "title": "Mini-app Manager",
-      "status": "v26.12.27 · 13 official mini-applications",
+      "status": "v26.12.29 · 13 official mini-applications",
       "categories": [
         "All 13",
         "Fixed 2",

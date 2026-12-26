@@ -57,7 +57,7 @@ layout: doc
 | `win_on_top`                        | bool   | false            | 將視窗置頂                                                | 26.11.11.1 |
 | `win_resizable`                     | bool   | true             | 視窗可調整大小                                          | 26.11.11.1 |
 | `win_fullscreen`                    | bool   | false            | 全螢幕啟動                                                | 26.11.11.1 |
-| `win_close_to_tray`                 | bool   | false            | 關閉視窗時隱藏至佇列（需 `__A.tray`）                   | 26.12.12.1 |
+| `win_close_to_tray`                 | bool   | false            | 關閉視窗時隱藏至託盤（未建立託盤時自動建立預設託盤） | 26.12.12.1 |
 | `win_transparent`                   | bool   | false            | 視窗透明（背景透明，需頁面自行設定透明背景）            | 26.12.12.1 |
 | `win_frameless`                     | bool   | false            | 視窗無邊框（沒有標題欄和邊框，拖動/關閉需頁面自行處理） | 26.12.12.1 |
 | `win_easy_drag`                     | bool   | false            | 整頁可拖動視窗（配合 `win_frameless` 使用）             | 26.12.12.1 |

@@ -12,6 +12,8 @@ ayiyoyoyo 支援透過命令列參數傳遞參數，控制行為。
 |:---------------------|:--------------------------------------------------------|
 | `--appchip <id>`     | 指定要執行的小應用，預設為 `__default__`（小應用管理員）  |
 | `--http-port <port>` | 本地 HTTP 服務監聽的端口（1-65535），若未指定則隨機分配   |
+| `--params <text>`   | 本次啟動的附加參數，原樣傳給基座（空格分隔）             |
+| `--debug`            | 除錯模式：顯示日誌、自動開啟 DevTools、啟用預設右鍵選單  |
 | `--help`             | 顯示說明資訊                                            |
 
 參數統一寫成 `--名字 值` 的形式（空格分隔，不是 `=`）。
@@ -24,6 +26,22 @@ ayiyoyoyo 支援透過命令列參數傳遞參數，控制行為。
 
 ```shell
 ayiyoyoyo --appchip my_appchip
+```
+
+### --params
+
+附加給本次啟動的參數（空格分隔），基座原樣接收；`appchip.run` / `appchip.runWait` 啟動其他小應用時也會把 `params` 原樣傳過來。
+
+```shell
+ayiyoyoyo --appchip my_appchip --params "foo bar"
+```
+
+### --debug
+
+以除錯模式啟動：在終端/主控台輸出執行日誌、自動開啟 DevTools、啟用預設右鍵選單與除錯快捷鍵。不加此參數時預設右鍵選單停用、日誌預設關閉。詳見 [除錯方法](debugging)。
+
+```shell
+ayiyoyoyo --appchip my_appchip --debug
 ```
 
 ### --http-port

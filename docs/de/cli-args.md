@@ -12,18 +12,36 @@ ayiyoyoyo unterstützt die Übertragung von Parametern über Befehlszeileneingab
 |:---------------------|:--------------------------------------------------------|
 | `--appchip <id>`     | Die zu startende Mini-App, Standardwert ist `__default__` (Mini-App-Manager)  |
 | `--http-port <port>` | Port, auf dem der lokale HTTP-Dienst lauft (1–65535); bei Nichtangabe wird ein zufälliger Port zugewiesen   |
+| `--params <text>`   | Zusätzliche Parameter für diesen Start, unverändert übergeben (durch Leerzeichen getrennt) |
+| `--debug`            | Debug-Modus: Logs anzeigen, DevTools automatisch öffnen, Standard-Kontextmenü aktivieren |
 | `--help`             | Hilfeinformationen anzeigen                                            |
 
 Parameter werden einheitlich in Form von `--名字 值` angegeben (getrennt durch Leerzeichen, nicht `=`).
 
 ## Detaillierte Parameterbeschreibung
 
-### --ayiyoyoyo
+### --appchip
 
 Die bei Start ausgeführte 小应用.
 
 ```shell
 ayiyoyoyo --appchip my_appchip
+```
+
+### --params
+
+Zusätzliche Parameter für diesen Start (durch Leerzeichen getrennt), werden unverändert an die Basis übergeben; `appchip.run` / `appchip.runWait` leiten `params` beim Start einer anderen Mini-App ebenfalls unverändert weiter.
+
+```shell
+ayiyoyoyo --appchip my_appchip --params "foo bar"
+```
+
+### --debug
+
+Im Debug-Modus starten: Ausführungsprotokolle im Terminal/Konsole ausgeben, DevTools automatisch öffnen sowie das Standard-Kontextmenü und Debug-Shortcuts aktivieren. Ohne diesen Parameter ist das Standard-Kontextmenü deaktiviert und das Logging standardmäßig aus. Siehe [Debugging-Methoden](debugging).
+
+```shell
+ayiyoyoyo --appchip my_appchip --debug
 ```
 
 ### --http-port
