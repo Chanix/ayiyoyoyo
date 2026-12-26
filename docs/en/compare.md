@@ -46,6 +46,24 @@ When you only need a minimal web shell, Pake / PakePlus are often more suitable;
 - **Electron / Tauri**: they are development frameworks, not terminal products. ayiyoyoyo uses the system WebView; Electron has Chromium built-in, while Tauri uses the system WebView + Rust. Choosing a framework and choosing a mini-app platform are not the same issue.
 - **Chrome / Edge's PWA / app mode**: Free, zero installation, suitable as a pure web entry point; but it cannot read/write local files, access local databases, or manage mini-app updates centrally.
 
+## Why not Tauri, and how it differs from Tauri {#why-not-tauri}
+
+Both the Rust edition of ayiyoyoyo and Tauri use Rust with the system WebView (WebView2 on Windows, WebKitGTK on Linux, WKWebView on macOS), so the window shell layer is technically similar. They solve different problems: Tauri is an application development framework, while ayiyoyoyo is a runtime and management platform for local appchips.
+
+- **Tauri**: for "building one desktop application". Each app is a Rust project with its own toolchain, Tauri configuration, commands/plugins, and per-app build, packaging, signing, and distribution.
+- **ayiyoyoyo**: for "install the base once, then dynamically install and manage small apps". An appchip is an HTML/JS directory — no compilation and no Rust required. The base provides a shared `__A`/`__C` JSAPI, manager, DevKit, install/uninstall/update/rollback, and preinstalled apps.
+
+| Dimension | Tauri | ayiyoyoyo |
+|---|---|---|
+| Role | Desktop app development framework | Local appchip runtime + management platform |
+| App development | One Rust project per app; compiled and packaged | HTML/JS appchips; zero compilation, no Rust |
+| Local capabilities | App-defined commands or plugins, with configured permissions | Built-in unified JSAPI (files, storage, download, HTTP, process, tray, hotkeys, etc.) with consistent cross-platform behavior |
+| Install & upgrade | Implemented per app or via Tauri Updater | Manager handles install, uninstall, update, rollback, and data preservation; the base auto-updates |
+| Distribution | Each app is built, signed, and distributed separately | One portable base + dynamically installed appchips |
+| Runtime dependencies | System WebView (Tauri can bootstrap it) | System WebView; the base itself is a single executable with no Python or VC++ runtime dependency |
+
+Choose Tauri when you want to build and ship a single complete desktop application and are willing to maintain its Rust project and permission/plugin system. ayiyoyoyo is not trying to be another Tauri; it gives web/HTML appchips local capabilities and lifecycle management under one contract. For a single web wrapper, Tauri or Pake is already enough — rewriting this base for that purpose would not make sense. We keep the lightweight wry/tao WebView shell so we can fully control the portable layout, auto-update protocol, JSAPI compatibility, and size/startup characteristics.
+
 ## When to choose ayiyoyoyo
 
 - Mini-tools need to read/write local files, SQLite, CSV, or invoke local system capabilities;

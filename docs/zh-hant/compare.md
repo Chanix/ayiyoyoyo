@@ -46,6 +46,24 @@ ayiyoyoyo 不是「更小的 Pake」。兩者解決的問題有重疊，但重�
 - **Electron / Tauri**：是開發框架，不是終端產品。ayiyoyoyo 使用系統 WebView；Electron 內建 Chromium，Tauri 用系統 WebView + Rust。選擇框架和選擇小應用平台不是同一層問題。
 - **Chrome / Edge 的 PWA / 應用模式**：免費、零安裝，適合純網頁入口；但不能讀寫本地檔案、存取本地資料庫或統一管理小應用更新。
 
+## 為何不用 Tauri、與 Tauri 的差異 {#why-not-tauri}
+
+ayiyoyoyo 的 Rust 版和 Tauri 都使用 Rust + 系統 WebView（Windows WebView2 / Linux WebKitGTK / macOS WKWebView），窗口殼這一層技術相近。但二者解決的問題不同：Tauri 是開發框架，ayiyoyoyo 是小應用運行基座（平台）。
+
+- **Tauri**：面向「開發一個桌面應用」。每個應用是一個 Rust 工程，需要 Rust 工具鏈、Tauri 配置、命令/插件，再逐一編譯、打包、簽名和分發。
+- **ayiyoyoyo**：面向「裝一次基座，動態安裝和管理小應用」。小應用（appchip）就是 HTML/JS 目錄，不需要編譯，也不接觸 Rust；基座統一提供 `__A`/`__C` JSAPI、管理器、DevKit、安裝/卸載/更新/回滾和預裝應用。
+
+| 維度 | Tauri | ayiyoyoyo |
+|---|---|---|
+| 定位 | 桌面應用開發框架 | 本地小應用運行時器 + 管理平台 |
+| 應用開發 | 每個應用一個 Rust 工程，需編譯打包 | 小應用為 HTML/JS，零編譯、零 Rust |
+| 本地能力 | 由應用自行撰寫命令或接入插件，並配置權限 | 基座內置統一 JSAPI（檔案、儲存、下載、HTTP、進程、佇列、熱鍵等），行為跨平台一致 |
+| 安裝與升級 | 各應用自行實現或使用 Tauri Updater | 管理器統一安裝、卸載、更新、回滾並保留數據；基座可自動升級 |
+| 分發形態 | 每個應用單獨構建、簽名、分發 | 一個綠色基座 + 可動態安裝的小應用 |
+| 運行時依賴 | 系統 WebView（Tauri 可引導安裝） | 系統 WebView；基座自身單 exe，無 Python / VC++ 運行庫依賴 |
+
+選擇 Tauri 的前提是你想開發並發佈「一個完整桌面軟體」，且願意維護 Rust 工程和它的權限/插件體系。ayiyoyoyo 的重點不是再造一個 Tauri，而是讓網頁/HTML 小應用以統一契約獲得本地能力和長期管理能力；如果只做單一網頁殼，Tauri 或 Pake 已經足夠，我們也不建議為此重寫基座。我們保留 wry/tao 這一層輕量 WebView 殼，是為了完全控制目錄佈局、自動升級協議、JSAPI 相容性和體積/啟動表現。
+
 ## 何時選擇 ayiyoyoyo
 
 - 小工具需要讀寫本地檔案、SQLite、CSV 或調用本地系統能力；

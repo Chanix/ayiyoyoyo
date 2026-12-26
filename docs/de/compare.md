@@ -46,6 +46,24 @@ Wenn nur eine minimale Webseitenhülle benötigt wird, sind Pake / PakePlus oft 
 - **Electron / Tauri**: Entwicklungsframeworks, keine Endprodukte. ayiyoyoyo nutzt die System-WebView; Electron verfügt über Chromium im Inneren, Tauri nutzt die System-WebView + Rust. Die Wahl des Frameworks und der Plattform für Mini-Apps sind nicht dasselbe Thema.
 - **Chrome/Edge-PWA-/App-Modus**: kostenlos, ohne Installation, geeignet als reiner Webseiten-Zugang; kann jedoch keine lokale Dateien lesen oder schreiben, keinen lokalen Datenbankzugriff ermöglichen und keine einheitliche Verwaltung von Mini-App-Aktualisierungen bieten.
 
+## Warum nicht Tauri – und wie es sich von Tauri unterscheidet {#why-not-tauri}
+
+Sowohl die Rust-Ausgabe von ayiyoyoyo als auch Tauri nutzen Rust mit dem System-WebView (WebView2 auf Windows, WebKitGTK auf Linux, WKWebView auf macOS), sodass die Fensteroberflächen-Schicht technisch ähnlich ist. Sie lösen unterschiedliche Probleme: Tauri ist ein Framework für Anwendungsentwicklung, während ayiyoyoyo eine Runtime- und Managementplattform für lokale Appchips ist.
+
+- **Tauri**: zur „Erstellung einer einzelnen Desktop-Anwendung“. Jede Anwendung ist ein Rust-Projekt mit eigenem Toolchain, Tauri-Konfiguration, Befehlen/Plugins sowie pro-Anwendung Build-, Packaging-, Signierung- und Verteilungsprozessen.
+- **ayiyoyoyo**: zur „ einmaligen Installation der Basis, anschließend dynamischer Installation und Verwaltung kleiner Anwendungen“. Ein Appchip ist ein HTML/JS-Verzeichnis – keine Kompilierung, kein Rust erforderlich. Die Basis stellt eine gemeinsame JSAPI `__A`/`__C`, einen Manager, DevKit, sowie Funktionen zur Installation/Deinstallation/Update/Rollback und vorinstallierte Anwendungen bereit.
+
+| Dimension | Tauri | ayiyoyoyo |
+|---|---|---|
+| Rolle | Framework für Desktop-Anwendungsentwicklung | Runtime + Managementplattform für lokale Appchips |
+| Anwendungsentwicklung | Ein Rust-Projekt pro Anwendung; kompiliert und gepackt | HTML/JS-Appchips; keine Kompilierung, kein Rust |
+| Lokale Funktionen | Von der Anwendung definierte Befehle oder Plugins mit konfigurierten Berechtigungen | Integrierte einheitliche JSAPI (Dateien, Speicher, Download, HTTP, Prozess, Tray, Hotkeys usw.) mit konsistentem Cross-Plattformverhalten |
+| Installation & Upgrade | Implementiert pro Anwendung oder über Tauri Updater | Der Manager verwaltet Installation, Deinstallation, Update, Rollback und Datenaufbewahrung; die Basis aktualisiert sich automatisch |
+| Verteilung | Jede Anwendung wird separat gebaut, signiert und verteilt | Eine portable Basis + dynamisch installierte Appchips |
+| Runtime-Abhängigkeiten | System-WebView (Tauri kann ihn initialisieren) | System-WebView; die Basis selbst ist ein einzelnes Exe ohne Python- oder VC++-Runtime-Abhängigkeit |
+
+Wählen Sie Tauri, wenn Sie eine einzelne vollständige Desktop-Anwendung bauen und vertreiben möchten und bereit sind, ihr Rust-Projekt sowie das Berechtigungs-/Plugin-System zu pflegen. ayiyoyoyo versucht nicht, ein weiteres Tauri zu sein; es verleiht web-/HTML-Appchips lokale Funktionen und Lebenszyklusverwaltung unter einem einzigen Rahmen. Für einen einzelnen Web-Wrapper reichen bereits Tauri oder Pake aus – eine Umgestaltung dieser Basis für diesen Zweck wäre nicht sinnvoll. Wir behalten das leichte wry/tao-WebView-Shell, sodass wir die portable Layout-Struktur, das Auto-Update-Protokoll, JSAPI-Kompatibilität sowie Größe und Startcharakteristiken vollständig steuern können.
+
 ## Wann ayiyoyoyo wählen?
 
 - Mini-Tools benötigen die Fähigkeit, lokale Dateien, SQLite, CSV zu lesen und zu schreiben oder lokale Systemfähigkeiten aufzurufen;
