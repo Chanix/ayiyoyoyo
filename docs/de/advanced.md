@@ -46,5 +46,5 @@ Bitte nutzen Sie diese Funktionen nur in Mini-Apps/Webseiten, denen Sie vertraue
 - [Betriebsmodi](/de/run-modes): Remote / lokaler Server / Datei / Inline HTML
 - [Entwicklungsprozess](/de/workflow): Von der Erstellung bis zur Verbreitung
 - [JS-Erweiterungen und API](/de/jsapi): 19 Gruppen JSAPI-Referenzen
-- [Methode zur Fehlersuche](/de/debugging): Logs, DevTools
+- [Methode zur Fehlersuche](/de/debugging): Logs, DevTools, Remote-Debugging
 

@@ -58,13 +58,23 @@ layout: doc
 | `win_resizable`                     | bool   | true             | 窗口可调整大小                                          | 26.11.11.1 |
 | `win_fullscreen`                    | bool   | false            | 全屏启动                                                | 26.11.11.1 |
 | `win_close_to_tray`                 | bool   | false            | 关闭窗口时隐藏到托盘（需 `__A.tray`）                   | 26.12.12.1 |
+| `win_transparent`                   | bool   | false            | 窗口透明（背景透明，需页面自己设置透明背景）            | 26.12.12.1 |
 | `win_frameless`                     | bool   | false            | 窗口无边框（没有标题栏和边框，拖动/关闭需页面自己处理） | 26.12.12.1 |
+| `win_easy_drag`                     | bool   | false            | 整页可拖动窗口（配合 `win_frameless` 使用）             | 26.12.12.1 |
 | `win_url_timeout`                   | number | 30               | 远程站点等待页超时秒数，0 关闭直接导航                  | 26.12.12.1 |
+| `wv_open_external_links_in_browser` | bool   | true             | 用浏览器打开外部链接                                    | 26.11.11.1 |
+| `wv_allow_downloads`                | bool   | true             | 允许下载                                                | 26.11.11.1 |
+| `wv_allow_file_urls`                | bool   | true             | 允许文件链接                                            | 26.11.11.1 |
+| `wv_open_devtools_in_debug`         | bool   | true             | 调试模式下自动打开调试窗口                              | 26.11.11.1 |
+| `wv_remote_debugging_port`          | int    | null             | 远程调试端口                                            | 26.11.11.1 |
+| `wv_drag_region_direct_target_only` | bool   | false            | 拖拽区域匹配模式                                        | 26.11.11.1 |
 | `wv_webview2_runtime_path`          | string | null             | webview2 组件路径                                       | 26.11.11.1 |
 | `port`                              | int    | 0                | 本地服务使用的端口号                                    | 26.11.11.1 |
 | `ssl`                               | bool   | false            | 本地服务使用 ssl                                        | 26.11.11.1 |
 | `user_agent`                        | string | 系统默认         | 指定 UserAgent                                          | 26.11.11.1 |
+| `private_mode`                      | bool   | false            | 游客模式：不保留本地存储等浏览器数据                    | 26.11.11.1 |
 | `proxy_server`                      | string | null             | 代理服务器地址，仅 Windows 生效                         | 26.11.11.1 |
+| `text_select`                       | bool   | true             | 允许选定页面字符                                        | 26.11.11.1 |
 | `dataless`                          | bool   | false            | 不创建数据目录，窗口位置等属性不落盘                    | 26.12.12.2 |
 
 ::: danger 注意

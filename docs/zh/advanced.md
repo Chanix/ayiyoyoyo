@@ -46,4 +46,4 @@ Web 的拖拽、滚动、特殊点击用 JS 控制即可（`dragstart` / `wheel`
 - [运行模式](/zh/run-modes)：远程 / 本地服务器 / 文件 / 内联 HTML
 - [开发流程](/zh/workflow)：从创建到分发
 - [JS 扩展与 API](/zh/jsapi)：19 组 JSAPI 参考
-- [调试方法](/zh/debugging)：日志、DevTools
+- [调试方法](/zh/debugging)：日志、DevTools、远程调试

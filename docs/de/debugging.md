@@ -37,6 +37,28 @@ DevTools sind das Hauptwerkzeug zur Fehlersuche im Frontend-Code, identisch mit 
 
 Weitere Tipps findest du in der [Chrome DevTools-Dokumentation](https://developer.chrome.com/docs/devtools?hl=zh-cn).
 
+## Remote-Debugging
+
+In `appchip.json` wird `wv_remote_debugging_port` eingestellt, wodurch ein Remote-Debugging-Port geöffnet werden kann:
+
+```json
+{
+  "wv_remote_debugging_port": 9222
+}
+```
+
+Dieser Feldwert wirkt sich auf **beide exe-Versionen aus** (im Code gibt es keine Prüfung auf Debug-Modus), nach Festlegung des Ports sind die Debugging-Methoden identisch mit denen für das Debuggen von normalen Web-Anwendungen.
+
+::: warning In der Produktionsversion sollte dieser Feldwert nicht verbleiben.
+`ayiyoyoyoKit.exe` und `ayiyoyoyo.exe` nutzen dieselbe Codebasis und öffnen beide den Debugging-Port von WebView2.
+Nach dem Debuggen sollten Sie diesen Feldwert löschen, sonst geben Sie einer externen Anwendung einen Eingang, um die Seite zu übernehmen.
+:::
+
+Diese Funktion eignet sich für:
+
+- Automatisierte Tests schreiben (Playwright, Selenium)
+- Debugging mit externen Tools verbinden
+
 ## Auffrischen und Neustarten
 
 - **Seite auffrischen**: Rechtsklick auf die Seite → „Aufräumen“ wählen

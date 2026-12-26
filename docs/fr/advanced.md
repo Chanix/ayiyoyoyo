@@ -46,5 +46,5 @@ Utilisez ces capacités uniquement sur des mini-applications/sites que vous conf
 - [Mode de fonctionnement](/fr/run-modes) : serveur distant / serveur local / fichier / HTML inline
 - [Processus de développement](/fr/workflow) : de la création à la distribution
 - [Extensions JS et API](/fr/jsapi) : 19 groupes de références JSAPI
-- [Méthodes de débogage](/fr/debugging) : logs, DevTools
+- [Méthodes de débogage](/fr/debugging) : logs, DevTools, débogage distant
 

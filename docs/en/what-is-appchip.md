@@ -58,13 +58,23 @@ Field description:
 | `win_resizable`                     | bool   | true             | Window resizable                                          | 26.11.11.1 |
 | `win_fullscreen`                    | bool   | false            | Launch fullscreen                                                | 26.11.11.1 |
 | `win_close_to_tray`                 | bool   | false            | Hide to tray when closing window (requires `__A.tray`)                   | 26.12.12.1 |
+| `win_transparent`                   | bool   | false            | Window transparent (transparent background, requires the page to set its own transparent background)            | 26.12.12.1 |
 | `win_frameless`                     | bool   | false            | Window borderless (no title bar or border; dragging/closing requires the page to handle it) | 26.12.12.1 |
+| `win_easy_drag`                     | bool   | false            | Full-page draggable window (used with `win_frameless`)             | 26.12.12.1 |
 | `win_url_timeout`                   | number | 30               | Seconds for remote site wait page timeout, 0 to disable direct navigation                  | 26.12.12.1 |
+| `wv_open_external_links_in_browser` | bool   | true             | Open external links in browser                                    | 26.11.11.1 |
+| `wv_allow_downloads`                | bool   | true             | Allow downloads                                                | 26.11.11.1 |
+| `wv_allow_file_urls`                | bool   | true             | Allow file links                                            | 26.11.11.1 |
+| `wv_open_devtools_in_debug`         | bool   | true             | Automatically open debug window in debug mode                              | 26.11.11.1 |
+| `wv_remote_debugging_port`          | int    | null             | Remote debug port                                            | 26.11.11.1 |
+| `wv_drag_region_direct_target_only` | bool   | false            | Drag area match mode                                        | 26.11.11.1 |
 | `wv_webview2_runtime_path`          | string | null             | webview2 component path                                       | 26.11.11.1 |
 | `port`                              | int    | 0                | Port number used by local service                                    | 26.11.11.1 |
 | `ssl`                               | bool   | false            | Local service uses ssl                                        | 26.11.11.1 |
 | `user_agent`                        | string | System default         | Specify UserAgent                                          | 26.11.11.1 |
+| `private_mode`                      | bool   | false            | Tour mode: does not retain browser data such as local storage, etc.                    | 26.11.11.1 |
 | `proxy_server`                      | string | null             | Proxy server address, effective only on Windows                         | 26.11.11.1 |
+| `text_select`                       | bool   | true             | Allow selected page characters                                        | 26.11.11.1 |
 | `dataless`                          | bool   | false            | Does not create a data directory; attributes such as window position are not saved to disk                    | 26.12.12.2 |
 
 ::: danger Note

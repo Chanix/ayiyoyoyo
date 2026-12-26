@@ -37,6 +37,28 @@ DevTools는 프론트엔드 코드를 디버깅하는 주요 도구이며, Chrom
 
 더 많은 팁은 [Chrome DevTools 문서](https://developer.chrome.com/docs/devtools?hl=zh-cn)를 참조하십시오.
 
+## 원격 디버깅
+
+`appchip.json`에서 `wv_remote_debugging_port`를 설정하면 원격 디버깅 포트를 열 수 있습니다:
+
+```json
+{
+  "wv_remote_debugging_port": 9222
+}
+```
+
+이 필드는 **두 종류의 exe 모두에 적용**됩니다(코드에서는 디버깅 모드 여부를 판단하지 않습니다), 지정된 포트 후 디버깅 방법은 일반 Web 애플리케이션과 완전히 동일합니다.
+
+::: warning 프로덕션 버전에는 이 필드는 남기지 마세요.
+`ayiyoyoyoKit.exe`와 `ayiyoyoyo.exe`는 같은 코드를 사용하며, 둘 다 WebView2의 디버깅 포트를 열어줍니다.
+디버깅을 마친 후에는 이 필드를 삭제하는 것을 잊지 마세요. 그렇지 않으면 외부 프로그램이 페이지를 통제할 수 있는 경로를 제공하는 것과 같습니다.
+:::
+
+이 기능은 다음에 적합합니다:
+
+- 자동화 테스트 작성(Playwright, Selenium)
+- 외부 도구로 연결하여 디버깅
+
 ## 새로고침 및 재시작
 
 - **페이지 새로고침**: 페이지에서 우클릭 후 '새로고침'을 선택하세요.

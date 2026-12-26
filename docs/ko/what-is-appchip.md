@@ -58,13 +58,23 @@ layout: doc
 | `win_resizable`                     | bool   | true             | 창 크기 조절 가능                                          | 26.11.11.1 |
 | `win_fullscreen`                    | bool   | false            | 전체 화면 실행                                                | 26.11.11.1 |
 | `win_close_to_tray`                 | bool   | false            | 창 닫을 때 트레이로 숨기기 (`__A.tray` 필요)                   | 26.12.12.1 |
+| `win_transparent`                   | bool   | false            | 창 투명화 (배경 투명, 페이지가 직접 투명 배경을 설정해야 함)            | 26.12.12.1 |
 | `win_frameless`                     | bool   | false            | 창 테두리 없음 (제목 표시줄과 테두리가 없으며, 끌기/닫기는 페이지가 직접 처리해야 함) | 26.12.12.1 |
+| `win_easy_drag`                     | bool   | false            | 페이지 전체를 끌어서 이동할 수 있는 창 (`win_frameless`와 함께 사용)             | 26.12.12.1 |
 | `win_url_timeout`                   | number | 30               | 원격 사이트 대기 페이지 시간 초과 초수, 0: 직접 탐색 끄기                  | 26.12.12.1 |
+| `wv_open_external_links_in_browser` | bool   | true             | 브라우저로 외부 링크 열기                                    | 26.11.11.1 |
+| `wv_allow_downloads`                | bool   | true             | 다운로드 허용                                                | 26.11.11.1 |
+| `wv_allow_file_urls`                | bool   | true             | 파일 링크 허용                                            | 26.11.11.1 |
+| `wv_open_devtools_in_debug`         | bool   | true             | 디버깅 모드에서 디버그 창 자동 열기                              | 26.11.11.1 |
+| `wv_remote_debugging_port`          | int    | null             | 원격 디버깅 포트                                            | 26.11.11.1 |
+| `wv_drag_region_direct_target_only` | bool   | false            | 드래그 영역 매칭 모드                                        | 26.11.11.1 |
 | `wv_webview2_runtime_path`          | string | null             | webview2 컴포넌트 경로                                       | 26.11.11.1 |
 | `port`                              | int    | 0                | 로컬 서비스가 사용하는 포트 번호                                    | 26.11.11.1 |
 | `ssl`                               | bool   | false            | 로컬 서비스는 ssl을 사용함                                        | 26.11.11.1 |
 | `user_agent`                        | string | 시스템 기본값         | UserAgent 지정                                          | 26.11.11.1 |
+| `private_mode`                      | bool   | false            | 관광 모드: 로컬 저장 등 브라우저 데이터 보존 안 함                    | 26.11.11.1 |
 | `proxy_server`                      | string | null             | 프록시 서버 주소, Windows에서만 유효                         | 26.11.11.1 |
+| `text_select`                       | bool   | true             | 선택한 페이지 문자 허용                                        | 26.11.11.1 |
 | `dataless`                          | bool   | false            | 데이터 디렉터리를 생성하지 않으며, 창 위치 등 속성은 하드디스크에 저장되지 않음                    | 26.12.12.2 |
 
 ::: danger 주의
