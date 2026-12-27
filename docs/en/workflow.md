@@ -25,6 +25,7 @@ Open the manager, click `＋ 添加` → `新建小应用`, choose "Package Remo
 
 - **Package Remote Website:** Paste the URL; it automatically detects the site name, description, and icon candidates. You can modify the name, appchip id, switch between candidate icons, or upload a local icon. If no icon is found, text placeholders are used. After confirmation, create and launch it automatically.
 - **Package Local Website / Start from Blank:** Follow the directory selection or blank skeleton process.
+- The creation dialog groups all appchip options into Basic Info, Window, Browser, Local Service, Advanced, and Publishing & Data (window size/behavior, incognito, proxy, User Agent, port/SSL, tags, update URL, etc.).
 - The manager is the entry point for creation (`＋ 添加` → `新建小应用`); DevKit handles running, debugging, packaging, and clearing data, while the manager handles display, opening, installation, updating, and editing tags.
 
 See [Quick Start](/en/getting-started) for details.

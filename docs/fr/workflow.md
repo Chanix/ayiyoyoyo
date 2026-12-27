@@ -25,6 +25,7 @@ Ouvrez le gestionnaire, cliquez sur `＋ 添加` → `新建小应用`, choisiss
 
 - **Emballer site distant** : collez l'adresse web et le système détectera automatiquement le nom de site, la description et les icônes candidates ; vous pouvez modifier le nom, l'appchip id, changer les icônes candidates ou télécharger une icône locale. Lorsqu'une icône n'est pas trouvée, elle utilise un placeholder textuel ; après confirmation, créez-la et lancez-la automatiquement.
 - **Emballer site local / Commencer à partir de zéro** : suivez le processus de sélection de répertoire ou de squelette vide.
+- La boîte de création regroupe toutes les options appchip dans « Informations de base », « Fenêtre », « Navigateur », « Service local », « Avancé » et « Publication et données » (taille/comportement de fenêtre, navigation privée, proxy, User Agent, port/SSL, étiquettes, URL de mise à jour, etc.).
 - Le gestionnaire est l’entrée pour la création (`＋ 添加` → `新建小应用`) ; DevKit gère l’exécution, le débogage, l’emballage et la suppression des données, tandis que le gestionnaire gère la présentation, l’ouverture, l’installation, la mise à jour et l’édition des étiquettes.
 
 Voir [Démarrage rapide](/fr/getting-started).

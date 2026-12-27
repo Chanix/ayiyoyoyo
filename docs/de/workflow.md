@@ -25,6 +25,7 @@ Empfohlen wird der **新建小应用**-Assistent im Manager zum Erstellen. Der A
 
 - **Remote-Website verpacken**: Fügen Sie den Webadresse ein, der Assistent erkennt automatisch den Seitentitel, Beschreibung und vorgeschlagene Icons; Sie können den Namen, die appchip id ändern, vorgeschlagene Icons wechseln oder lokale Icons hochladen; bei fehlendem Icon wird Text verwendet; nach Bestätigung wird die Mini-App erstellt und automatisch gestartet.
 - **Lokale Website verpacken / von leerem Start aus**: Verwenden Sie denselben Verzeichnisauswahlprozess wie bei Remote-Website-Verpackung oder den leeren Rahmenprozess.
+- Der Erstellungsdialog gruppiert alle Appchip-Optionen in „Basisinformationen“, „Fenster“, „Browser“, „Lokaler Dienst“, „Erweitert“ und „Veröffentlichung & Daten“ (Fenstergröße/-verhalten, Inkognito, Proxy, User Agent, Port/SSL, Tags, Update-URL usw.).
 - Der Manager ist die Eingabemöglichkeit zur Erstellung (`＋ 添加` → `新建小应用`); DevKit übernimmt Ausführen, Debuggen, Verpacken und Datenlöschen, der Manager zusätzlich Anzeigen, Öffnen, Installieren, Aktualisieren und Tags bearbeiten.
 
 Weitere Informationen finden Sie in [Schnellstart](/de/getting-started).
