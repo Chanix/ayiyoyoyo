@@ -62,7 +62,7 @@ layout: doc
 | `win_frameless`                     | bool   | false            | ウィンドウに枠なし（タイトルバーと枠なし、ドラッグ/閉じるはページ側で処理する必要あり） | 26.12.12.1 |
 | `win_easy_drag`                     | bool   | false            | ページ全体をドラッグ可能なウィンドウ（`win_frameless`と併用）             | 26.12.12.1 |
 | `win_url_timeout`                   | number | 30               | リモートサイト待機ページのタイムアウト秒数、0は直接ナビゲートを停止                  | 26.12.12.1 |
-| `wv_open_external_links_in_browser` | bool   | true             | ブラウザで外部リンクを開く                                    | 26.11.11.1 |
+| `wv_open_external_links_in_browser` | bool   | true             | target="_blank" リンクをシステムブラウザで開く（false は現在のウィンドウで開く） | 26.11.11.1 |
 | `wv_allow_downloads`                | bool   | true             | ダウンロードを許可                                                | 26.11.11.1 |
 | `wv_allow_file_urls`                | bool   | true             | ファイルリンクを許可                                            | 26.11.11.1 |
 | `wv_open_devtools_in_debug`         | bool   | true             | デバッグモードではデバッグウィンドウを自動開く                              | 26.11.11.1 |

@@ -62,7 +62,7 @@ Field description:
 | `win_frameless`                     | bool   | false            | Window borderless (no title bar or border; dragging/closing requires the page to handle it) | 26.12.12.1 |
 | `win_easy_drag`                     | bool   | false            | Full-page draggable window (used with `win_frameless`)             | 26.12.12.1 |
 | `win_url_timeout`                   | number | 30               | Seconds for remote site wait page timeout, 0 to disable direct navigation                  | 26.12.12.1 |
-| `wv_open_external_links_in_browser` | bool   | true             | Open external links in browser                                    | 26.11.11.1 |
+| `wv_open_external_links_in_browser` | bool   | true             | Open target="_blank" links in system browser (false: navigate current window) | 26.11.11.1 |
 | `wv_allow_downloads`                | bool   | true             | Allow downloads                                                | 26.11.11.1 |
 | `wv_allow_file_urls`                | bool   | true             | Allow file links                                            | 26.11.11.1 |
 | `wv_open_devtools_in_debug`         | bool   | true             | Automatically open debug window in debug mode                              | 26.11.11.1 |

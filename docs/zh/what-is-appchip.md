@@ -62,7 +62,7 @@ layout: doc
 | `win_frameless`                     | bool   | false            | 窗口无边框（没有标题栏和边框，拖动/关闭需页面自己处理） | 26.12.12.1 |
 | `win_easy_drag`                     | bool   | false            | 整页可拖动窗口（配合 `win_frameless` 使用）             | 26.12.12.1 |
 | `win_url_timeout`                   | number | 30               | 远程站点等待页超时秒数，0 关闭直接导航                  | 26.12.12.1 |
-| `wv_open_external_links_in_browser` | bool   | true             | 用浏览器打开外部链接                                    | 26.11.11.1 |
+| `wv_open_external_links_in_browser` | bool   | true             | target="_blank" 链接是否用系统浏览器打开（false 则当前窗口打开） | 26.11.11.1 |
 | `wv_allow_downloads`                | bool   | true             | 允许下载                                                | 26.11.11.1 |
 | `wv_allow_file_urls`                | bool   | true             | 允许文件链接                                            | 26.11.11.1 |
 | `wv_open_devtools_in_debug`         | bool   | true             | 调试模式下自动打开调试窗口                              | 26.11.11.1 |

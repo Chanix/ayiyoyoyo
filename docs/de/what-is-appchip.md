@@ -62,7 +62,7 @@ Beschreibung der Felder:
 | `win_frameless`                     | bool   | false            | Fenster ohne Rahmen (keine Titelleiste und Rahmen, Ziehen/Schließen muss vom Seitenlayout selbst verarbeitet werden) | 26.12.12.1 |
 | `win_easy_drag`                     | bool   | false            | Fenster auf ganzer Seite ziehen (verwendet zusammen mit `win_frameless`)             | 26.12.12.1 |
 | `win_url_timeout`                   | number | 30               | Zeit in Sekunden, bis die Remote-Seite auf Wartestellung wartet; 0: Direkter Navigationsschritt deaktivieren                  | 26.12.12.1 |
-| `wv_open_external_links_in_browser` | bool   | true             | Öffnen Sie den externen Link mit dem Browser                                    | 26.11.11.1 |
+| `wv_open_external_links_in_browser` | bool   | true             | target="_blank"-Links im Systembrowser öffnen (false: im aktuellen Fenster) | 26.11.11.1 |
 | `wv_allow_downloads`                | bool   | true             | Download erlauben                                                | 26.11.11.1 |
 | `wv_allow_file_urls`                | bool   | true             | Dateilinks erlauben                                            | 26.11.11.1 |
 | `wv_open_devtools_in_debug`         | bool   | true             | Debug-Fenster automatisch im Debug-Modus öffnen                              | 26.11.11.1 |

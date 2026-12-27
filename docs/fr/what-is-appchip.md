@@ -62,7 +62,7 @@ Description des champs :
 | `win_frameless`                     | bool   | false            | Fenêtre sans bordure (sans barre de titre et sans bordure, déplacement/fermeture à gérer par la page) | 26.12.12.1 |
 | `win_easy_drag`                     | bool   | false            | Fenêtre pouvant être déplacée sur toute la page (à utiliser avec `win_frameless`)             | 26.12.12.1 |
 | `win_url_timeout`                   | number | 30               | Nombre de secondes d'attente de la page de site distant, 0 : navigation directe désactivée                  | 26.12.12.1 |
-| `wv_open_external_links_in_browser` | bool   | true             | Ouvrir un lien externe via le navigateur                                    | 26.11.11.1 |
+| `wv_open_external_links_in_browser` | bool   | true             | Ouvrir les liens target="_blank" dans le navigateur système (false : fenêtre actuelle) | 26.11.11.1 |
 | `wv_allow_downloads`                | bool   | true             | Autoriser le téléchargement                                                | 26.11.11.1 |
 | `wv_allow_file_urls`                | bool   | true             | Autoriser les liens de fichiers                                            | 26.11.11.1 |
 | `wv_open_devtools_in_debug`         | bool   | true             | Ouvrir la fenêtre de débogage automatiquement en mode débogage                              | 26.11.11.1 |

@@ -62,7 +62,7 @@ layout: doc
 | `win_frameless`                     | bool   | false            | 창 테두리 없음 (제목 표시줄과 테두리가 없으며, 끌기/닫기는 페이지가 직접 처리해야 함) | 26.12.12.1 |
 | `win_easy_drag`                     | bool   | false            | 페이지 전체를 끌어서 이동할 수 있는 창 (`win_frameless`와 함께 사용)             | 26.12.12.1 |
 | `win_url_timeout`                   | number | 30               | 원격 사이트 대기 페이지 시간 초과 초수, 0: 직접 탐색 끄기                  | 26.12.12.1 |
-| `wv_open_external_links_in_browser` | bool   | true             | 브라우저로 외부 링크 열기                                    | 26.11.11.1 |
+| `wv_open_external_links_in_browser` | bool   | true             | target="_blank" 링크를 시스템 브라우저로 열기 (false면 현재 창에서 열기) | 26.11.11.1 |
 | `wv_allow_downloads`                | bool   | true             | 다운로드 허용                                                | 26.11.11.1 |
 | `wv_allow_file_urls`                | bool   | true             | 파일 링크 허용                                            | 26.11.11.1 |
 | `wv_open_devtools_in_debug`         | bool   | true             | 디버깅 모드에서 디버그 창 자동 열기                              | 26.11.11.1 |
