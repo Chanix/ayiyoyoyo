@@ -46,7 +46,7 @@ ayiyoyoyo has a single runtime entry point (a single Rust executable):
 
 ### ayiyoyoyo/bin/version.json
 
-Current base version, platform and runtime_id information, read at startup and during updates. `bin/` also contains license and third-party notice files such as `LICENSE` and `THIRD_PARTY_NOTICES.txt`.
+Current base version, platform, and build fingerprint runtime_id information, read at startup and during updates. `bin/` also contains license and third-party notice files such as `LICENSE` and `THIRD_PARTY_NOTICES.txt`.
 
 ## ayiyoyoyo/appdata/
 

@@ -39,7 +39,8 @@ ayiyoyoyo 所有版本都發佈在 GitHub Releases，目前提供綠色壓縮包
 ## 升級與回滾
 
 - **小應用升級**：在管理員右鍵小應用 →「檢查更新」，只替換程式檔案，保留使用者資料。
-- **基座升級**：關閉 ayiyoyoyo，先備份 `appdata/`，依照 Release Notes 替換程式檔案/目錄；請勿刪除 `appdata/`。
+- **基座升級**：執行預裝「更新器」小應用可自動升級（單 payload 校驗、保留上一版本、支援回滾）；手動替換時請先關閉 ayiyoyoyo、備份 `appdata/`，只替換程式檔案/目錄，不要刪除 `appdata/`。
+- **基座回滾**：Windows 頂層執行 `ayiyoyoyo.exe --rollback`；Linux/macOS 執行 `bin/ayiyoyoyo --rollback`，切回 `last-good-version.txt` 記錄或上一個可用版本（含舊 `bin/`）。
 - 目前的管理員沒有「全部更新」按鈕；更新請以小應用逐一進行。
 
 ## 版本與校驗

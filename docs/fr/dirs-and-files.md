@@ -46,7 +46,7 @@ ayiyoyoyo dispose d'une seule entrée d'exécution (un exécutable Rust unique) 
 
 ### ayiyoyoyo/bin/version.json
 
-Version actuelle de la base, plateforme et runtime_id, lues au démarrage et lors des mises à jour. `bin/` contient aussi `LICENSE`, `THIRD_PARTY_NOTICES.txt` et les mentions de licences tierces.
+Version actuelle de la base, plateforme et empreinte de build runtime_id, lues au démarrage et lors des mises à jour. `bin/` contient aussi `LICENSE`, `THIRD_PARTY_NOTICES.txt` et les mentions de licences tierces.
 
 ## ayiyoyoyo/appdata/
 

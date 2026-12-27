@@ -46,7 +46,7 @@ ayiyoyoyo/                top-level directory (name can be anything)
 
 ### ayiyoyoyo/bin/version.json
 
-Текущая версия базы, платформа и runtime_id, читаются при запуске и обновлении. В `bin/` также лежат `LICENSE`, `THIRD_PARTY_NOTICES.txt` и другие уведомления о лицензиях.
+Текущая версия базы, платформа и отпечаток сборки runtime_id, читаются при запуске и обновлении. В `bin/` также лежат `LICENSE`, `THIRD_PARTY_NOTICES.txt` и другие уведомления о лицензиях.
 
 ## ayiyoyoyo/appdata/
 

@@ -46,7 +46,7 @@ ayiyoyoyo 只有一個執行入口（Rust 單 exe）：
 
 ### ayiyoyoyo/bin/version.json
 
-目前基座版本、平台與 runtime_id 等資訊，啟動和更新時會讀取。`bin/` 下同時包含 `LICENSE`、`THIRD_PARTY_NOTICES.txt` 等授權與第三方聲明檔案。
+目前基座版本、平台與建置指紋 runtime_id 等資訊，啟動和更新時會讀取。`bin/` 下同時包含 `LICENSE`、`THIRD_PARTY_NOTICES.txt` 等授權與第三方聲明檔案。
 
 ## ayiyoyoyo/appdata/
 

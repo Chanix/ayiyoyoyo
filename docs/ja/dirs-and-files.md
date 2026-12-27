@@ -46,7 +46,7 @@ ayiyoyoyo は単一のランタイムエントリ（Rust 単一 exe）を持ち�
 
 ### ayiyoyoyo/bin/version.json
 
-現在のベースバージョン、プラットフォーム、runtime_id などの情報で、起動時と更新時に読み込まれます。`bin/` には `LICENSE`、`THIRD_PARTY_NOTICES.txt` などのライセンスおよび第三者声明ファイルも含まれます。
+現在のベースバージョン、プラットフォーム、ビルド指紋 runtime_id などの情報で、起動時と更新時に読み込まれます。`bin/` には `LICENSE`、`THIRD_PARTY_NOTICES.txt` などのライセンスおよび第三者声明ファイルも含まれます。
 
 ## ayiyoyoyo/appdata/
 

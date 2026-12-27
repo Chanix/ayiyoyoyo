@@ -46,7 +46,7 @@ ayiyoyoyo는 단일 런타임 진입점(Rust 단일 exe)을 가집니다:
 
 ### ayiyoyoyo/bin/version.json
 
-현재 베이스 버전, 플랫폼, runtime_id 등의 정보로 시작 및 업데이트 시 읽습니다. `bin/`에는 `LICENSE`, `THIRD_PARTY_NOTICES.txt` 등 라이선스 및 제3자 고지 파일도 포함됩니다.
+현재 베이스 버전, 플랫폼, 빌드 지문 runtime_id 등의 정보로 시작 및 업데이트 시 읽습니다. `bin/`에는 `LICENSE`, `THIRD_PARTY_NOTICES.txt` 등 라이선스 및 제3자 고지 파일도 포함됩니다.
 
 ## ayiyoyoyo/appdata/
 

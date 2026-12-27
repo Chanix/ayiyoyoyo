@@ -39,7 +39,8 @@ Les étapes détaillées et les exigences système se trouvent dans [Quick Start
 ## Mise à jour et rollback
 
 - **Mise à jour de la mini-application** : dans le gestionnaire, faites un clic droit sur la mini-application → « Vérifier les mises à jour », remplacez uniquement les fichiers du programme, conservez les données utilisateur.
-- **Mise à jour de la base** : fermez ayiyoyoyo, faites d'abord une sauvegarde de `appdata/`, remplacez les fichiers/dossiers du programme selon les notes de sortie ; ne supprimez pas `appdata/`.
+- **Mise à jour de la base** : lancez l'application préinstallée « Mise à jour » pour mettre à jour automatiquement (vérification d'un payload unique, version précédente conservée, rollback possible). Pour un remplacement manuel, fermez ayiyoyoyo, sauvegardez `appdata/`, remplacez uniquement les fichiers/dossiers du programme et ne supprimez jamais `appdata/`.
+- **Retour arrière de la base** : exécutez `ayiyoyoyo.exe --rollback` (lanceur racine Windows) ou `bin/ayiyoyoyo --rollback` (Linux/macOS) pour revenir à la version notée dans `last-good-version.txt` ou à la version précédente disponible (y compris l'ancien `bin/`).
 - Le gestionnaire actuel n'a pas de bouton « Toutes les mises à jour » ; les mises à jour sont effectuées une par une pour chaque mini-application.
 
 ## Version et vérification

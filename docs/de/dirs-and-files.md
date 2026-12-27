@@ -46,7 +46,7 @@ ayiyoyoyo hat einen einzigen Runtime-Einstieg (eine einzelne Rust-EXE):
 
 ### ayiyoyoyo/bin/version.json
 
-Aktuelle Basisversion, Plattform- und runtime_id-Informationen werden beim Start und bei Updates gelesen. `bin/` enthält außerdem Lizenz- und Drittanbieterhinweise wie `LICENSE` und `THIRD_PARTY_NOTICES.txt`.
+Aktuelle Basisversion, Plattform- und Build-Fingerabdruck-runtime_id-Informationen werden beim Start und bei Updates gelesen. `bin/` enthält außerdem Lizenz- und Drittanbieterhinweise wie `LICENSE` und `THIRD_PARTY_NOTICES.txt`.
 
 ## ayiyoyoyo/appdata/
 
