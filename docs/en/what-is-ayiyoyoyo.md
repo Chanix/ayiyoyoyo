@@ -17,7 +17,7 @@ In one sentence: **It's not just about packaging web pages—it's also the runti
 - **Base (runtime)**: using the system WebView to host the interface, with 19 sets of JSAPIs (157 methods) built-in, allowing the frontend to directly call local capabilities such as files, SQLite, processes, clipboard, tray, hotkeys, etc.
 - **Mini-app (appchip)**: The core runtime unit on the base. Each mini-app has its own `appchip.json`, program directory, data directory, and browser data directory.
 - **Mini-app Manager**: The default mini-app. Searching, sorting, pinning, categorizing by tags, installing, checking updates, editing attributes—all are handled here.
-- **DevKit**: A mini-app toolset that supports intelligent packaging from URLs, packaging local websites, or creating mini-apps from blank templates.
+- **DevKit**: A mini-app toolset that supports running in Debug mode, packaging into a zip, and clearing data.
 - **Distribution and Upgrade Protocol**: A `update.json` link serves as both the upgrade source and installation link; upgrades only replace program files, retain user data, and support base rollback.
 
 ## Key Capabilities

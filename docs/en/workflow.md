@@ -14,18 +14,18 @@ This article introduces the complete development process for creating and distri
 
 ## 1. Creating a Mini-app
 
-It is recommended to use **DevKit** for creation. DevKit is a developer tool suite that automatically generates:
+It is recommended to use the **新建小应用** wizard in the manager to create mini-apps. The wizard automatically generates:
 
 - the unique mini-app identifier (appchip id)
 - `appchip.json` configuration file
 - basic directory structure
 - an empty event handling file
 
-Open DevKit, select "Package Remote Website" or "Package Local Website," and fill in the information as prompted.
+Open the manager, click `＋ 添加` → `新建小应用`, choose "Package Remote Website", "Package Local Website", or "Start from Blank", and fill in the information as prompted.
 
 - **Package Remote Website:** Paste the URL; it automatically detects the site name, description, and icon candidates. You can modify the name, appchip id, switch between candidate icons, or upload a local icon. If no icon is found, text placeholders are used. After confirmation, create and launch it automatically.
 - **Package Local Website / Start from Blank:** Follow the directory selection or blank skeleton process.
-- DevKit is the only entry point for creation (manager `＋ 添加` → `新建小应用…`); the manager handles display, opening, installation, updating, and editing tags.
+- The manager is the entry point for creation (`＋ 添加` → `新建小应用`); DevKit handles running, debugging, packaging, and clearing data, while the manager handles display, opening, installation, updating, and editing tags.
 
 See [Quick Start](/en/getting-started) for details.
 

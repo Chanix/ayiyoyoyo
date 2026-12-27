@@ -9,7 +9,7 @@ description: "What are the differences between ayiyoyoyo and Pake / PakePlus / N
 ayiyoyoyo is not a "smaller Pake". The problems they solve overlap, but their focus differs:
 
 - **Pake / PakePlus / Nativefier**: Compile web pages into an independent desktop application shell; the emphasis is on rapid packaging and small size.
-- **ayiyoyoyo**: Local mini-app base; in addition to wrapping web pages, it enables mini-apps to read/write local files, connect to SQLite, and provides installation, update, rollback, DevKit creation, and (in development) AI creation channels.
+- **ayiyoyoyo**: Local mini-app base; in addition to wrapping web pages, it enables mini-apps to read/write local files, connect to SQLite, and provides installation, update, rollback, manager creation wizard, and (in development) AI creation channels.
 
 When you only need a minimal web shell, Pake / PakePlus are often more suitable; when you need local capabilities or long-term management of mini-apps, ayiyoyoyo is better.
 
@@ -32,7 +32,7 @@ When you only need a minimal web shell, Pake / PakePlus are often more suitable;
 | Creation output | A standalone desktop application | Base + installable mini-app (appchip) |
 | Local capabilities | Primarily WebView shell and browser options | JSAPI provides direct access to local capabilities such as files, SQLite, processes, clipboard, tray, hotkeys, etc. |
 | Installation and upgrades | Rebuild/replace the application | Install within the manager, check for updates, roll back, preserve data |
-| Creation method | Command-line / desktop configuration | DevKit intelligent packaging; AI creation channel (in development) |
+| Creation method | Command-line / desktop configuration | Manager creation wizard; AI creation channel (in development) |
 | Runtime mode | Primarily based on remote URL | Remote/local server/files/inline HTML |
 | Nature of the project | Pake CLI is open source under GPL-3.0, while its desktop version is a paid product; PakePlus is MIT | MIT open source, platform free; optional services such as standalone app delivery |
 | Suitable scenarios | Just a lightweight web entry point | Small tools that require local logic, data, update management, or AI generation |
@@ -68,7 +68,7 @@ Choose Tauri when you want to build and ship a single complete desktop applicati
 
 - Mini-tools need to read/write local files, SQLite, CSV, or invoke local system capabilities;
 - Need to install multiple mini-apps into a manager that can install, update, rollback, and retain data;
-- Want to quickly create with DevKit from a URL, or let AI directly create mini-apps in the future;
+- Want to quickly create from a URL in the manager, or let AI directly create mini-apps in the future;
 - Needs green portability, compatibility with older systems, or offline intranet use (within supported systems/architecture).
 
 ## When not to choose ayiyoyoyo

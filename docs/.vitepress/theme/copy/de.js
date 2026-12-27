@@ -263,7 +263,7 @@ export default {
       },
       {
         "q": "Muss man Programmieren können?",
-        "a": "Nicht unbedingt. DevKit kann über eine Webadresse Mini-Apps erstellen, der Manager kann installieren, aktualisieren und Eigenschaften bearbeiten; um erweiterte Funktionen wie lokale Dateien oder Datenbanken zu nutzen oder Code nachträglich zu schreiben, wenn ein KI-Tool schreibt."
+        "a": "Nicht unbedingt. Der Manager kann über eine Webadresse Mini-Apps erstellen, installieren, aktualisieren und Eigenschaften bearbeiten; um erweiterte Funktionen wie lokale Dateien oder Datenbanken zu nutzen oder Code nachträglich zu schreiben, wenn ein KI-Tool schreibt."
       },
       {
         "q": "Wo werden die Daten von Mini-Apps gespeichert?",

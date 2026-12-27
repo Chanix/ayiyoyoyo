@@ -263,7 +263,7 @@ export default {
       },
       {
         "q": "Do I have to know how to code?",
-        "a": "Not necessarily. DevKit can create mini-apps from URLs, and the manager can install, update, and edit attributes; to use advanced capabilities such as local files and databases, or let AI write code, you can then write additional code."
+        "a": "Not necessarily. The manager can create mini-apps from URLs, install, update, and edit attributes; to use advanced capabilities such as local files and databases, or let AI write code, you can then write additional code."
       },
       {
         "q": "Where are mini-apps' data stored?",

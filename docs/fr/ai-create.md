@@ -50,8 +50,8 @@ L'utilisateur n'a pas besoin d'écrire `appchip.json`, et il devrait aussi évit
 
 Avant que le canal pour l'IA ne soit officiellement ouvert, les méthodes de création existantes restent utilisables :
 
-1. Ouvrez le gestionnaire de mini-applications → `＋ 添加` → `新建小应用…` pour ouvrir DevKit ;
-2. Dans DevKit, « emballer un site distant » ou « emballer un site local » ;
+1. Ouvrez le gestionnaire de mini-applications → `＋ 添加` → `新建小应用` pour ouvrir l’interface de création ;
+2. Dans l’interface, choisissez « Emballer un site distant », « Emballer un site local » ou « Partir de zéro » ;
 3. Modifiez les étiquettes dans les propriétés du gestionnaire (jusqu'à 8, chacune ne dépassant pas 12 caractères) ;
 4. Les développeurs peuvent se référer à [Présentation des mini-applications](/fr/what-is-appchip), [Processus de développement](/fr/workflow) et [Référence JSAPI](/fr/jsapi).
 

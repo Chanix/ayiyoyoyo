@@ -9,7 +9,7 @@ description: "ayiyoyoyo und Pake / PakePlus / Nativefier / WebCatalog – Was is
 ayiyoyoyo ist kein „kleineres Pake“. Die von beiden gelösten Probleme überschneiden sich, aber ihr Schwerpunkt liegt woanders:
 
 - **Pake / PakePlus / Nativefier**: Webseiten in eine eigenständige Desktop-Anwendungshülle kompilieren; der Fokus liegt auf schneller Verpackung und geringem Volumen.
-- **ayiyoyoyo**: Lokale Mini-App-Basis; neben der Verpackung von Webseiten ermöglicht sie es Mini-Apps, lokale Dateien zu lesen und zu schreiben, SQLite zu verbinden und bietet Installations-, Aktualisierungs-, Rollback-Funktionen, DevKit-Erstellung sowie (entwicklungsbedingte) AI-Erstellungskanäle.
+- **ayiyoyoyo**: Lokale Mini-App-Basis; neben der Verpackung von Webseiten ermöglicht sie es Mini-Apps, lokale Dateien zu lesen und zu schreiben, SQLite zu verbinden und bietet Installations-, Aktualisierungs-, Rollback-Funktionen, Manager-Erstellungsassistenten sowie (entwicklungsbedingte) AI-Erstellungskanäle.
 
 Wenn nur eine minimale Webseitenhülle benötigt wird, sind Pake / PakePlus oft besser geeignet; wenn lokale Fähigkeiten oder langfristige Verwaltung von Mini-Apps erforderlich sind, ist ayiyoyoyo besser geeignet.
 
@@ -32,7 +32,7 @@ Wenn nur eine minimale Webseitenhülle benötigt wird, sind Pake / PakePlus oft 
 | Erzeugtes Produkt | Eine unabhängige Desktop-Anwendung | Base + Installierbare Mini-App (appchip) |
 | Lokale Funktionen | Hauptsächlich WebView-Hülle und Browseroptionen | JSAPI bietet Zugriff auf lokale Fähigkeiten wie Dateien, SQLite, Prozesse, Clipboard, Taskleiste, Hotkeys usw. |
 | Installation und Upgrade | Neubau/Ersatz der Anwendung | Installation im Manager, Überprüfung von Updates, Rollback, Datenbehalten |
-| Erstellungsmethode | Befehlszeile / Desktop-Konfiguration | DevKit intelligente Verpackung; Kanal zur AI-Erstellung (in Entwicklung) |
+| Erstellungsmethode | Befehlszeile / Desktop-Konfiguration | Manager-Erstellungsassistent; Kanal zur AI-Erstellung (in Entwicklung) |
 | Betriebsmodus | Hauptsächlich über Remote-URL | Remote/Lokaler Server/Dateien/Inline-HTML |
 | Art der Projekte | Pake CLI ist unter GPL-3.0 Open Source, das Desktop-Tool ist ein kostenpflichtiges Produkt; PakePlus ist unter MIT | MIT Open Source, Plattform kostenlos; optionale Dienste wie Bereitstellung von eigenständigen Anwendungen |
 | Geeignete Einsatzszenarien | Nur ein leichter Webzugang | Kleine Tools, die lokale Logik, Daten, Updateverwaltung oder AI-generierte Inhalte benötigen |
@@ -68,7 +68,7 @@ Wählen Sie Tauri, wenn Sie eine einzelne vollständige Desktop-Anwendung bauen 
 
 - Mini-Tools benötigen die Fähigkeit, lokale Dateien, SQLite, CSV zu lesen und zu schreiben oder lokale Systemfähigkeiten aufzurufen;
 - Es ist erforderlich, mehrere Mini-Apps in einen Manager zu integrieren, der Installationen, Updates, Rollbacks durchführen und Daten beibehalten kann;
-- Wollen Sie mit DevKit schnell über eine Webadresse erstellen oder in Zukunft die AI direkt dazu nutzen, kleine Apps zu erstellen;
+- Wollen Sie im Manager schnell über eine Webadresse erstellen oder in Zukunft die AI direkt dazu nutzen, kleine Apps zu erstellen;
 - Benötigen Sie grüne Mobilität, Kompatibilität mit älteren Systemen oder Offline-Verwendung im lokalen Netzwerk (innerhalb der unterstützten System-/Architekturen).
 
 ## Wann sollte man ayiyoyoyo nicht wählen?

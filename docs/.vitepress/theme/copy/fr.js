@@ -263,7 +263,7 @@ export default {
       },
       {
         "q": "Faut-il savoir écrire du code ?",
-        "a": "Pas nécessairement. DevKit peut créer une mini-application depuis un URL, et le gestionnaire peut installer, mettre à jour, modifier les propriétés ; pour utiliser des capacités avancées telles que des fichiers locaux ou une base de données, ou permettre à l’IA de rédiger du code, il faudra écrire un code supplémentaire."
+        "a": "Pas nécessairement. Le gestionnaire peut créer une mini-application depuis un URL, l’installer, la mettre à jour et modifier ses propriétés ; pour utiliser des capacités avancées telles que des fichiers locaux ou une base de données, ou permettre à l’IA de rédiger du code, il faudra écrire un code supplémentaire."
       },
       {
         "q": "Où sont stockés les données des mini-applications ?",

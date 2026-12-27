@@ -14,18 +14,18 @@ Cet article présente le processus de développement complet allant de la créat
 
 ## 1. Créer une mini-application
 
-Il est recommandé d'utiliser **DevKit** pour la création. DevKit est un ensemble d'outils pour développeurs qui génère automatiquement :
+Il est recommandé d’utiliser l’assistant **新建小应用** du gestionnaire pour créer. L’assistant génère automatiquement :
 
 - l'identifiant unique de la mini-application (appchip id)
 - le fichier de configuration `appchip.json`
 - la structure de répertoire de base
 - un fichier de traitement d'événements vide
 
-Ouvrez DevKit, sélectionnez « Emballer site distant » ou « Emballer site local », puis remplissez les informations selon les instructions.
+Ouvrez le gestionnaire, cliquez sur `＋ 添加` → `新建小应用`, choisissez « Emballer site distant », « Emballer site local » ou « Partir de zéro », puis remplissez les informations.
 
 - **Emballer site distant** : collez l'adresse web et le système détectera automatiquement le nom de site, la description et les icônes candidates ; vous pouvez modifier le nom, l'appchip id, changer les icônes candidates ou télécharger une icône locale. Lorsqu'une icône n'est pas trouvée, elle utilise un placeholder textuel ; après confirmation, créez-la et lancez-la automatiquement.
 - **Emballer site local / Commencer à partir de zéro** : suivez le processus de sélection de répertoire ou de squelette vide.
-- DevKit est l'unique entrée pour la création (gestionnaire `＋ 添加` → `新建小应用…`) ; le gestionnaire s'occupe de la présentation, de l'ouverture, de l'installation, de la mise à jour et de l'édition des étiquettes.
+- Le gestionnaire est l’entrée pour la création (`＋ 添加` → `新建小应用`) ; DevKit gère l’exécution, le débogage, l’emballage et la suppression des données, tandis que le gestionnaire gère la présentation, l’ouverture, l’installation, la mise à jour et l’édition des étiquettes.
 
 Voir [Démarrage rapide](/fr/getting-started).
 

@@ -67,7 +67,7 @@ En plus de l'interface graphique, vous pouvez également spécifier le démarrag
 Au premier démarrage, l'« gestionnaire de mini-applications » s'ouvre ; il s'agit d'une mini-application intégrée préinstallée servant à gérer les autres mini-applications :
 
 - **Barre supérieure** : zone de recherche, tri (nom / dernière utilisation / identifiant ; croissant / décroissant), mise à jour, changement de thème, `＋ 添加`.
-  - Cliquez sur `＋ 添加` pour ouvrir le menu : `新建小应用…` (ouvrir DevKit) et `安装小应用…` (installer depuis un lien ou un zip).
+  - Cliquez sur `＋ 添加` pour ouvrir le menu : `安装小应用` (installer depuis un lien ou un zip) et `新建小应用` (ouvrir l’interface de création).
 - **Barre de catégories** : `全部`, `固定` et les catégories taguées (avec nombre). Vous pouvez faire défiler horizontalement la barre de catégories avec le curseur ; lorsqu'une ligne ne suffit pas, des flèches gauche/droite apparaissent.
   - La zone de recherche ne filtre que dans la catégorie actuelle ; le nombre de chaque catégorie varie selon les critères de recherche.
 - **Carte de mini-application** : cliquez pour l'ouvrir ; avec le bouton droit, vous pouvez fixer/désfixer, modifier les propriétés, vérifier les mises à jour, désinstaller, etc.
@@ -75,7 +75,7 @@ Au premier démarrage, l'« gestionnaire de mini-applications » s'ouvre ; il s'
 
 ## Créer la première mini-application
 
-1. Ouvrez le gestionnaire → `＋ 添加` → ouvrez `新建小应用…` pour ouvrir DevKit ;
+1. Ouvrez le gestionnaire → `＋ 添加` → `新建小应用` pour ouvrir l’interface de création ;
 2. Sélectionnez « Emballer site distant » et collez un URL publique ;
 3. Attendez que l'identification automatique des nom, description et icônes candidats se termine ; vous pouvez modifier le nom, l'id appchip, l'icône et la taille de fenêtre ;
 4. Cliquez pour créer : la nouvelle mini-application s'ouvrira automatiquement ; après fermeture, ouvrez-la à nouveau depuis le gestionnaire, l'état de connexion et les données restent inchangés.
@@ -84,7 +84,7 @@ Vous pouvez également choisir « Emballer le site local » ou « Commencer à p
 
 ## Installation et mise à jour des mini-applications
 
-- **Installation** : `＋ 添加` → `安装小应用…`, collez l'adresse `update.json` ou un lien direct zip, ou sélectionnez un zip local.
+- **Installation** : `＋ 添加` → `安装小应用`, collez l'adresse `update.json` ou un lien direct zip, ou sélectionnez un zip local.
 - **Mise à jour** : dans le gestionnaire, faites un raccourci droit sur la mini-application → « Vérifier les mises à jour » (upgrade uniquement, remplacement des fichiers du programme et conservation des données utilisateur).
 - Le gestionnaire actuel ne dispose pas de l'option « Toutes les mises à jour » ; les mises à jour sont effectuées une par une pour chaque mini-application.
 

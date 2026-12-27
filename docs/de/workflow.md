@@ -14,18 +14,18 @@ Dieser Artikel stellt den vollständigen Entwicklungsprozess von Mini-Apps von d
 
 ## 1. Erstellen einer Mini-App
 
-Empfohlen wird die Verwendung von **DevKit** zum Erstellen. DevKit ist ein Entwicklertoolspaket, das automatisch generiert:
+Empfohlen wird der **新建小应用**-Assistent im Manager zum Erstellen. Der Assistent generiert automatisch:
 
 - einzigartigen Appchip-ID (appchip id)
 - `appchip.json`-Konfigurationsdatei
 - Grundlegende Verzeichnisstruktur
 - leere Event-Handlingsdatei
 
-Öffnen Sie DevKit, wählen Sie „Remote-Website verpacken“ oder „Lokale Website verpacken“, füllen Sie die Anweisungen nach und fertig.
+Öffnen Sie den Manager, klicken Sie `＋ 添加` → `新建小应用`, wählen Sie „Remote-Website verpacken“, „Lokale Website verpacken“ oder „Von Grund auf neu“ und füllen Sie die Angaben aus.
 
-- **Remote-Website verpacken**: Fügen Sie den Webadresse ein, DevKit erkennt automatisch den Seitentitel, Beschreibung und vorgeschlagene Icons; Sie können den Namen, die appchip id ändern, vorgeschlagene Icons wechseln oder lokale Icons hochladen; bei fehlendem Icon wird Text verwendet; nach Bestätigung wird die Mini-App erstellt und automatisch gestartet.
+- **Remote-Website verpacken**: Fügen Sie den Webadresse ein, der Assistent erkennt automatisch den Seitentitel, Beschreibung und vorgeschlagene Icons; Sie können den Namen, die appchip id ändern, vorgeschlagene Icons wechseln oder lokale Icons hochladen; bei fehlendem Icon wird Text verwendet; nach Bestätigung wird die Mini-App erstellt und automatisch gestartet.
 - **Lokale Website verpacken / von leerem Start aus**: Verwenden Sie denselben Verzeichnisauswahlprozess wie bei Remote-Website-Verpackung oder den leeren Rahmenprozess.
-- DevKit ist die einzige Eingabemöglichkeit zur Erstellung (Manager `＋ 添加` → `新建小应用…`); der Manager übernimmt das Anzeigen, Öffnen, Installieren, Aktualisieren und Bearbeiten von Tags.
+- Der Manager ist die Eingabemöglichkeit zur Erstellung (`＋ 添加` → `新建小应用`); DevKit übernimmt Ausführen, Debuggen, Verpacken und Datenlöschen, der Manager zusätzlich Anzeigen, Öffnen, Installieren, Aktualisieren und Tags bearbeiten.
 
 Weitere Informationen finden Sie in [Schnellstart](/de/getting-started).
 

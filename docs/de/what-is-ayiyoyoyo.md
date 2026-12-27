@@ -17,7 +17,7 @@ In einem Satz: **Es verpackt nicht nur Webseiten, sondern ist auch eine Plattfor
 - **Basis (Runtime)**: Die Benutzeroberfläche wird über den System-WebView bereitgestellt; es sind 19 Gruppen JSAPIs (157 Methoden) integriert, sodass die Frontend-Komponente direkt lokale Funktionen wie Dateien, SQLite, Prozesse, Clipboard, Taskleiste und Hotkeys aufrufen kann.
 - **Mini-App (appchip)**: Kernbetriebseinheit auf der Basis. Jede Mini-App verfügt über eigene `appchip.json`, Programmdirectory, Datendirectory und Browser-Datendirectory.
 - **Mini-App-Manager**: Standard-Mini-Apps. Suche, Sortierung, Festlegen, Kategorisierung nach Tags, Installation, Überprüfung von Updates, Bearbeitung von Eigenschaften erfolgen hier.
-- **DevKit**: Werkzeugset für Mini-Apps; unterstützt intelligente Verpackung aus URLs, Verpackung lokaler Websites oder Erstellung von Mini-Apps aus leerem Speicher.
+- **DevKit**: Werkzeugset für Mini-Apps; unterstützt Ausführen im Debug-Modus, Verpacken in ZIP und Löschen von Daten.
 - **Verteilungs- und Upgrade-Protokoll**: Ein `update.json`-Link dient sowohl als Upgradequelle als auch als Installation-Link; Upgrades ersetzen nur die Programmdateien, behalten Benutzerdaten bei und unterstützen Rollback der Basis.
 
 ## Hauptfunktionen

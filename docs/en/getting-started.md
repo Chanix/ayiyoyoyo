@@ -67,7 +67,7 @@ In addition to the graphical interface, you can also launch mini-apps via the co
 The first startup will open the "Mini-app Manager"; it is a pre-installed built-in mini-app used to manage other mini-apps:
 
 - **Top bar**: search box, sorting (name / most recently used / identifier; ascending / descending), refresh, theme switching, `＋ 添加`.
-  - Clicking `＋ 添加` expands a menu: `新建小应用…` (open DevKit) and `安装小应用…` (install from link or zip).
+  - Clicking `＋ 添加` expands a menu: `安装小应用` (install from link or zip) and `新建小应用` (open the creation overlay).
 - **Category bar**: `全部`, `固定`, and individual tag categories (with counts). Horizontal scrolling on the category bar with the mouse wheel; when a row is incomplete, left/right arrows appear.
   - The search box filters only within the current category, and the number of items in each category changes based on the search criteria.
 - **Mini-app card**: click to open; right-click can pin/unpin, edit attributes, check for updates, uninstall, etc.
@@ -75,7 +75,7 @@ The first startup will open the "Mini-app Manager"; it is a pre-installed built-
 
 ## Create your first mini-app
 
-1. Open the manager → `＋ 添加` → open `新建小应用…` to launch DevKit;
+1. Open the manager → `＋ 添加` → `新建小应用` to open the creation overlay;
 2. Select "Package Remote Website" and paste a public URL;
 3. Wait for the system to automatically identify site name, description, and icon candidates; you can modify the name, appchip id, icon, and window size;
 4. Click Create; the new mini-app will open automatically; after closing it, reopen it from the manager, and your login status and data remain intact.
@@ -84,7 +84,7 @@ You can also choose "Package Local Website" or "Start from Blank." After creatio
 
 ## Installing and Updating Mini-Applications
 
-- **Installation**: `＋ 添加` → `安装小应用…`, paste the `update.json` address or direct link, or select a local zip file.
+- **Installation**: `＋ 添加` → `安装小应用`, paste the `update.json` address or direct link, or select a local zip file.
 - **Update**: Right-click on the mini-app in the manager → "Check for Updates" (upgrade only, replace program files and retain user data).
 - The current manager does not have a "All Updates" button; updates are applied one by one for each mini-app.
 

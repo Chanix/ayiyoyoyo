@@ -9,7 +9,7 @@ description: "ayiyoyoyo et Pake / PakePlus / Nativefier / WebCatalog : quelle es
 ayiyoyoyo n’est pas un « Pake plus petit ». Les problèmes qu’ils résolvent se chevauchent, mais leur orientation est différente :
 
 - **Pake / PakePlus / Nativefier** : compiler une page web en un environnement de bureau indépendant ; l’accent est mis sur la packaging rapide et la petite taille.
-- **ayiyoyoyo** : base de petites applications locales ; en plus d'envelopper des pages web, elle permet également aux petites applications de lire et d'écrire des fichiers locaux, de se connecter à SQLite, et fournit des fonctionnalités d'installation, de mise à jour, de rollback, de création via DevKit et de création par IA (en cours de développement).
+- **ayiyoyoyo** : base de petites applications locales ; en plus d'envelopper des pages web, elle permet également aux petites applications de lire et d'écrire des fichiers locaux, de se connecter à SQLite, et fournit des fonctionnalités d'installation, de mise à jour, de rollback, d’assistant de création du gestionnaire et de création par IA (en cours de développement).
 
 Lorsqu’il suffit d’une petite coque web minimale, Pake / PakePlus sont souvent plus adaptés ; lorsqu’on a besoin de capacités locales ou de gestion à long terme de petites applications, ayiyoyoyo est plus approprié.
 
@@ -32,7 +32,7 @@ Lorsqu’il suffit d’une petite coque web minimale, Pake / PakePlus sont souve
 | Produit créé | Une application de bureau indépendante | Base + mini-application installable (appchip) |
 | Capacités locales | Principalement coquille WebView et options navigateur | JSAPI permet d'accéder directement à des capacités locales comme fichiers, SQLite, processus, clavier, barre de titre, raccourcis rapides, etc. |
 | Installation et mise à jour | Reconstruction/remplacement de l'application | Installation dans le gestionnaire, vérification des mises à jour, rollback, conservation des données |
-| Méthode de création | Commande linéaire / configuration bureau | Emballage intelligent DevKit ; canal de création par IA (en développement) |
+| Méthode de création | Commande linéaire / configuration bureau | Assistant de création du gestionnaire ; canal de création par IA (en développement) |
 | Mode d'exécution | Principalement via URL distante | Serveur distant / serveur local / fichiers / HTML intégré |
 | Nature du projet | CLI de Pake est open source sous GPL-3.0, version bureau payante ; PakePlus est open source sous MIT | Open source sous MIT, plateforme gratuite ; services optionnels comme livraison d'applications indépendantes |
 | Scénarios adaptés | Un seul point d'accès web léger suffit | Outils miniatures nécessitant une logique locale, des données, la gestion des mises à jour ou la génération par IA |
@@ -68,7 +68,7 @@ Choisissez Tauri lorsque vous souhaitez construire et livrer une seule applicati
 
 - Les petits outils doivent pouvoir lire et écrire des fichiers locaux, SQLite, CSV ou appeler des capacités système locales ;
 - Il faut intégrer plusieurs mini-applications dans un gestionnaire capable de les installer, mettre à jour, rétrograder et conserver les données ;
-- Utiliser le DevKit pour créer rapidement des mini-applications depuis un URL, ou permettre à l’IA de les créer directement à l’avenir ;
+- Créer rapidement depuis un URL dans le gestionnaire, ou permettre à l’IA de les créer directement à l’avenir ;
 - Besoin d’une version verte et portable, compatible avec les anciens systèmes ou utilisable hors ligne sur le réseau interne (dans la plage des systèmes/architecture prises en charge).
 
 ## Quand ne pas choisir ayiyoyoyo

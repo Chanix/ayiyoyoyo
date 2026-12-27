@@ -17,7 +17,7 @@ En une phrase : **Ce n'est pas seulement l'empaquetage de pages web, mais aussi 
 - **Base (en temps réel)** : utilise le WebView du système pour porter l’interface, avec 19 groupes de JSAPI intégrés (157 méthodes), permettant au frontend d’appeler directement les capacités locales telles que les fichiers, SQLite, processus, clavier, barre des tâches, raccourcis rapides, etc.
 - **Appchip** : Unité de fonctionnement centrale sur la base. Chaque petite application possède ses propres `appchip.json`, répertoire programme, répertoire données et répertoire données navigateur.
 - **Gestionnaire de mini-applications** : Petite application par défaut. Recherche, tri, fixation, classification par étiquettes, installation, vérification des mises à jour, modification des attributs se font ici.
-- **DevKit** : Suite d'outils pour petites applications, permettant l'empaquetage intelligent depuis un URL, l'empaquetage de sites locaux ou la création de petites applications à partir de zéro.
+- **DevKit** : Suite d’outils pour petites applications, permettant l’exécution en mode Debug, l’empaquetage en zip et la suppression des données.
 - **Protocole de distribution et de mise à niveau** : Un lien `update.json` est à la fois source de mise à niveau et lien d'installation ; la mise à niveau remplace uniquement les fichiers du programme, conserve les données utilisateur et prend en charge le rollback de la base.
 
 ## Capacités principales
