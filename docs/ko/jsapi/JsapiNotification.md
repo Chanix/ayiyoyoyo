@@ -14,7 +14,7 @@ layout: doc
 - 알림은 "최선을 다하는" 능력임. ok=True는 시스템 알림 서비스에 전달되었음을 의미함.
 미니 앱은 반드시 사용자가 보게 되는 것은 아닙니다(시스템 무소음 모드, 권한 거부 등은 감지할 수 없습니다).
 - actions: 현재 모든 백엔드는 지원하지 않으며, notify는 해당 매개변수를 무시하고, getCapabilities는 false를 반환합니다.
-- Windows에서는 현재 NotifyIcon 팝업 알림을 사용하며, 알림 센터의 Toast가 아닙니다.
+- 백엔드는 플랫폼별 네이티브 구현입니다: Windows는 Win10/11 네이티브 Toast(WinRT), macOS는 알림 센터(NSUserNotificationCenter), Linux는 libnotify(라이브러리 부재 시 notify-send로 폴백)를 사용합니다.
 
 ## getCapabilities() <Badge type="tip" text="Since 26.12.12.1" /> {#getCapabilities}
 
@@ -57,10 +57,10 @@ const ok = await __A.notification.isAvailable();
 - 현재 백엔드에서 지원하지 않는 기능은 하향 처리되어 무시되며, 전체 작업 실패로 이어지지 않음.
 예를 들어 actions은 현재 모든 백엔드에서 지원되지 않으므로 전달된 값도 무시됨.
 - urgency는 low / normal / critical 값을 가짐; 잘못된 값은 normal으로 처리됨.
-- icon은 아이콘 경로이며, Linux 백엔드에서만 지원됨; 다른 플랫폼에서는 무시됨.
+- icon은 아이콘 경로이며 Linux와 Windows에서 지원됩니다(Windows는 현재 미니 앱 아이콘도 자동 사용). macOS에서는 무시됩니다.
 - sound는 Linux 현재 백엔드에서 지원되지 않으므로 무시됨; macOS/Windows에서는 기본 알림 음성이 재생됨.
 - timeout은 권장 표시 시간(초)이며, Linux 백엔드에서만 지원됨.
-- Windows 백엔드는 백그라운드에서 PowerShell 시작 팝업을 숨기고 즉시 반환하며, 호출자의 작업을 방해하지 않음.
+- Windows 백엔드는 PowerShell을 실행하지 않고 시스템 WinRT Toast를 직접 호출하며, 알림을 전달하고 즉시 반환합니다.
 :::
 
 | 매개변수 | 유형 | 설명 |

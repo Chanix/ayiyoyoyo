@@ -14,7 +14,7 @@ layout: doc
 - 通知是“尽力而为”的能力。ok=True 表示已提交给系统通知服务，
   不代表用户一定看到（系统免打扰、权限拒绝等无法感知）。
 - actions 当前所有后端都不支持，notify 会忽略该参数，getCapabilities 报 false。
-- Windows 当前用 NotifyIcon 气泡通知，不是通知中心 Toast。
+- 后端按平台原生实现：Windows 使用 Win10/11 原生 Toast（WinRT），macOS 使用通知中心（NSUserNotificationCenter），Linux 使用 libnotify（缺库时回退 notify-send）。
 
 ## getCapabilities() <Badge type="tip" text="Since 26.12.12.1" /> {#getCapabilities}
 
@@ -57,10 +57,10 @@ const ok = await __A.notification.isAvailable();
 - 当前后端不支持的特性会被降级忽略，不导致整体失败。
   例如 actions 在当前所有后端都不支持，传入也会被忽略。
 - urgency 取值 low / normal / critical，非法值按 normal 处理。
-- icon 为图标路径，仅 Linux 后端支持；其他平台忽略。
+- icon 为图标路径，Linux 与 Windows 支持（Windows 还会自动使用当前小应用图标）；macOS 忽略。
 - sound 在 Linux 当前后端不支持，忽略；macOS/Windows 播放默认提示音。
 - timeout 为建议显示秒数，仅 Linux 后端支持。
-- Windows 后端在后台隐藏启动 PowerShell 气泡并立即返回，不阻塞调用方。
+- Windows 后端直接调用系统 WinRT Toast，不启动 PowerShell；通知立即提交并返回。
 :::
 
 | 参数 | 类型 | 说明 |

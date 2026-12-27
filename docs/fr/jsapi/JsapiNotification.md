@@ -14,7 +14,7 @@ Points clés de conception :
 - La notification est une capacité "au mieux". ok=True signifie qu'elle a été soumise au service de notification du système.
 Ne signifie pas que l'utilisateur doit forcément le voir (mode silence du système, refus des permissions, etc., sont imperceptibles).
 - actions : toutes les API backend actuelles ne le supportent pas ; notify ignorera ce paramètre ; getCapabilities renvoie false.
-- Windows utilise actuellement la notification bubble NotifyIcon, et non le toast du centre de notifications.
+- Les backends sont natifs par plateforme : Windows utilise les Toasts natifs Win10/11 (WinRT), macOS le centre de notifications (NSUserNotificationCenter), Linux libnotify (repli sur notify-send si absent).
 
 ## getCapabilities() <Badge type="tip" text="Since 26.12.12.1" /> {#getCapabilities}
 
@@ -57,10 +57,10 @@ Envoyer une notification de bureau, retour immédiat, sans bloquer l’attente d
 - Les fonctionnalités non prises en charge par le backend actuel sont dégradées et ignorées, ce qui n’entraîne pas une échec global.
 Par exemple, si actions n’est pas pris en charge sur tous les backends actuels, la valeur transmise sera également ignorée.
 - urgency prend les valeurs low / normal / critical ; les valeurs non valides sont traitées comme normales.
-- icon est le chemin de l’icône, pris en charge uniquement par le backend Linux ; les autres plateformes ignorent.
+- icon est le chemin de l’icône, pris en charge sous Linux et Windows (Windows utilise aussi automatiquement l’icône de la mini-application active) ; ignoré sous macOS.
 - sound n’est pas pris en charge par le backend actuel Linux, il est ignoré ; sur macOS/Windows, une sonnerie par défaut est jouée.
 - timeout est le nombre de secondes recommandées d’affichage, pris en charge uniquement par le backend Linux.
-- Le backend Windows masque l’icône PowerShell en arrière-plan et retourne immédiatement, sans bloquer l’appelant.
+- Le backend Windows appelle directement le Toast WinRT du système sans lancer PowerShell ; la notification est soumise et retourne immédiatement.
 :::
 
 | Paramètres | Type | Description |

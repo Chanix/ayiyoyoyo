@@ -14,7 +14,7 @@ layout: doc
 - 通知は「最大限の努力」を行う能力である。ok=True はシステム通知サービスに送信済みであることを示し、
 ユーザーが必ず表示されるわけではない（システムの通知ブロック、権限拒否などは感知できない）。
 - actions は現在すべてのバックエンドでサポートされておらず、notify はこのパラメータを無視し、getCapabilities は false を報告する。
-- Windows では現在 NotifyIcon のボタン通知が使用されており、通知センターの Toast ではない。
+- バックエンドは各プラットフォームのネイティブ実装：Windows は Win10/11 ネイティブ Toast（WinRT）、macOS は通知センター（NSUserNotificationCenter）、Linux は libnotify（ライブラリ不足時は notify-send にフォールバック）。
 
 ## getCapabilities() <Badge type="tip" text="Since 26.12.12.1" /> {#getCapabilities}
 
@@ -57,10 +57,10 @@ const ok = await __A.notification.isAvailable();
 - 現在のサーバーとクライアントではサポートされていない機能はダウングレードされ無視されるため、全体の失敗には至りません。
 例えば、actionsは現在のすべてのバックエンドでサポートされておらず、渡されたものも無視されます。
 - 緊急度の値は low / normal / critical で、無効な値は normal として処理される。
-- icon はアイコンのパスであり、Linuxバックエンドのみサポートされる；その他のプラットフォームでは無視される。
+- icon はアイコンのパスで、Linux と Windows でサポートされる（Windows は現在のミニアプリのアイコンも自動使用）；macOS では無視される。
 - sound はLinuxの現在のバックエンドではサポートされておらず、無視される；macOS/Windowsでは再生時にデフォルトの通知音が鳴る。
 - timeout は推奨表示秒数であり、Linuxバックエンドのみサポートされる。
-- WindowsバックエンドはバックグラウンドでPowerShell起動のバブルを非表示にし、即座に戻る。呼び出し側をブロックしない。
+- Windows バックエンドは PowerShell を起動せずにシステムの WinRT Toast を直接呼び出し、通知を送信して即座に戻る。
 :::
 
 | パラメータ | タイプ | 説明 |

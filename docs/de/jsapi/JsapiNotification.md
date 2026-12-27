@@ -14,7 +14,7 @@ Designmerkmale:
 - Benachrichtigungen sind eine „bestmögliche“ Fähigkeit. ok=True bedeutet, dass sie an den Systembenachrichtigungsservice übermittelt wurden,
 Stellt nicht dar, dass der Benutzer es unbedingt sehen wird (System-Do Not Disturb, Berechtigungsverweigerung usw. sind unsichtbar).
 - Actions werden derzeit von allen Backends nicht unterstützt; notify ignoriert diesen Parameter, getCapabilities gibt false zurück.
-- Windows verwendet derzeit die NotifyIcon-Bubble-Notification, nicht den Toast des Benachrichtigungszentrums.
+- Backends sind plattformnativ: Windows nutzt native Win10/11-Toasts (WinRT), macOS nutzt das Mitteilungszentrum (NSUserNotificationCenter), Linux nutzt libnotify (Fallback notify-send, falls die Bibliothek fehlt).
 
 ## getCapabilities() <Badge type="tip" text="Since 26.12.12.1" /> {#getCapabilities}
 
@@ -57,10 +57,10 @@ Senden einer Desktopbenachrichtigung – sofortiger Rückgabe, ohne Blockierung 
 - Eigenschaften, die von der aktuellen Backend-Architektur nicht unterstützt werden, werden heruntergestuft ignoriert und führen nicht zu einem Gesamserfolgsverlust.
 Zum Beispiel: Wenn actions auf allen aktuellen Backends nicht unterstützt wird, wird die Eingabe ebenfalls ignoriert.
 - urgency hat Werte low / normal / critical; ungültige Werte werden als normal behandelt.
-- icon ist der Pfad zum Icon – nur bei der Linux-Backend-Architektur unterstützt; andere Plattformen ignorieren ihn.
+- icon ist der Pfad zum Icon – unterstützt unter Linux und Windows (Windows nutzt außerdem automatisch das Icon der aktuellen Mini-App); unter macOS ignoriert.
 - sound wird bei der aktuellen Linux-Backend-Architektur nicht unterstützt und wird ignoriert; auf macOS/Windows wird die Standardtonanzeige abgespielt.
 - timeout ist die empfohlene Anzeigedauer in Sekunden – nur bei der Linux-Backend-Architektur unterstützt.
-- Die Windows-Backend-Architektur versteckt im Hintergrund die PowerShell-Startfenster und gibt sofort zurück, ohne den Aufrufer zu blockieren.
+- Das Windows-Backend ruft direkt den System-WinRT-Toast auf, ohne PowerShell zu starten; die Benachrichtigung wird sofort übermittelt und zurückgegeben.
 :::
 
 | Parameter | Typ | Beschreibung |

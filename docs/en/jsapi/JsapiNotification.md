@@ -14,7 +14,7 @@ Design considerations:
 - Notifications are a "best-effort" capability. ok=True indicates that it has been submitted to the system notification service,
 does not necessarily mean the user will see it (system do-not-disturb, permission denials, etc. cannot be detected).
 - actions are not supported by any current backend; notify will ignore this parameter, and getCapabilities returns false.
-- Windows currently uses NotifyIcon bubble notifications, not the notification center Toast.
+- Backends are native per platform: Windows uses native Win10/11 Toast (WinRT), macOS uses Notification Center (NSUserNotificationCenter), Linux uses libnotify (falling back to notify-send when missing).
 
 ## getCapabilities() <Badge type="tip" text="Since 26.12.12.1" /> {#getCapabilities}
 
@@ -57,10 +57,10 @@ Send a desktop notification and immediately return, without blocking for user in
 - Features that the current backend does not support will be downgraded and ignored, which does not result in overall failure.
 For example, if actions are not supported on all current backends, the input will also be ignored.
 - urgency has values low / normal / critical; invalid values are treated as normal.
-- icon is an icon path, supported only by the Linux backend; other platforms are ignored.
+- icon is an icon path, supported on Linux and Windows (Windows also uses the current mini-app icon automatically); ignored on macOS.
 - sound is not supported on the current Linux backend and is ignored; macOS/Windows play the default sound notification.
 - timeout is the recommended display duration in seconds, supported only by the Linux backend.
-- Windows backend hides the PowerShell pop-up in the background and immediately returns without blocking the caller.
+- Windows backend calls the system WinRT Toast directly without starting PowerShell; the notification is submitted and returned immediately.
 :::
 
 | Parameters | Type | Description |
