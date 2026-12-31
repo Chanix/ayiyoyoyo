@@ -399,7 +399,7 @@ Définir les étiquettes de la mini-application et écrire à nouveau dans appch
 | Paramètres | Type | Description |
 |:---|:---|:---|
 | appchip_id | string | Identifiant de mini-application |
-| tags | array | Liste d'étiquettes ; suppression des espaces, suppression des doublons ; jusqu'à 8 éléments, chacun ne dépassant pas 12 caractères |
+| tags | array | Liste d'étiquettes ; suppression des espaces, suppression des doublons ; jusqu'à 16 éléments, chacun ne dépassant pas 12 caractères |
 
 | Retour de valeur | Description |
 |:---|:---|

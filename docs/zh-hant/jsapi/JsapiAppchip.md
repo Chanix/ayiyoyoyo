@@ -399,7 +399,7 @@ console.log(result.retcode, result.stdout, result.stderr);
 | 參數 | 類型 | 說明 |
 |:---|:---|:---|
 | appchip_id | string | 小應用識別碼 |
-| tags | array | 標籤列表；自動去除空格、去重；最多 8 個，每個不超過 12 個字 |
+| tags | array | 標籤列表；自動去除空格、去重；最多 16 個，每個不超過 12 個字 |
 
 | 返回值 | 說明 |
 |:---|:---|

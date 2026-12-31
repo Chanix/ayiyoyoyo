@@ -27,7 +27,7 @@ description: "ayiyoyoyo 是本地小應用基座：把網頁和 AI 小工具變�
 - 小應用生命週期：安裝（zip / 連結）、檢查更新、故障不破壞現有檔案、升級保留資料；更新協議見[發佈與升級](/zh-hant/appchip-update)。
 - 綠色便攜：解壓即用，不寫登錄表、不依賴安裝器；遷移或備份只需複製整個目錄。
 - 跨平台：Windows / Linux / macOS；已在 macOS 12.7 Intel、deepin 23、Windows 11 實機驗證（ARM64 暫未正式支援）。
-- 標籤與分類：`appchip.json` 的 `tags` 欄位（最多 8 個，每個不超過 12 個字）；管理員分類條按「全部 / 固定 / 各標籤」篩選和計數。
+- 標籤與分類：`appchip.json` 的 `tags` 欄位（最多 16 個，每個不超過 12 個字）；管理員分類條按「全部 / 固定 / 各標籤」篩選和計數。
 - AI 創建通道（开发中）：計畫透過 CLI、範本、Agent Skill 與 MCP，讓 AI 直接創建、校驗、安裝和管理小應用，詳見 [AI 創建通道](/zh-hant/ai-create)。
 
 ## 適合誰

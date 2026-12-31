@@ -107,6 +107,6 @@ Si `update_url` est configuré, le même lien peut également être utilisé pou
 
 ## 8. Étiquettes et catégories
 
-Dans le gestionnaire, menu contextuel droit sur la mini-application → « Propriétés », vous pouvez modifier les étiquettes (jusqu'à 8 maximum, chacune ne dépassant pas 12 caractères), puis sauvegarder et réécrire dans `appchip.json`. Pour des étiquettes distribuées à long terme, écrivez-les directement dans le champ `tags` de `appchip.json` du code source de la mini-application, afin d'éviter qu'elles ne soient remplacées lors de la mise à niveau.
+Dans le gestionnaire, menu contextuel droit sur la mini-application → « Propriétés », vous pouvez modifier les étiquettes (jusqu'à 16 maximum, chacune ne dépassant pas 12 caractères), puis sauvegarder et réécrire dans `appchip.json`. Pour des étiquettes distribuées à long terme, écrivez-les directement dans le champ `tags` de `appchip.json` du code source de la mini-application, afin d'éviter qu'elles ne soient remplacées lors de la mise à niveau.
 
 

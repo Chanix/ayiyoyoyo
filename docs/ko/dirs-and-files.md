@@ -28,6 +28,9 @@ ayiyoyoyo/                top-level directory (name can be anything)
 
 최상위 디렉터리는 `C:\ayiyoyoyo`와 같은 임의의 위치에 둘 수 있습니다. 문서에서는 이 최상위 디렉터리를 `ayiyoyoyo/`로 지칭합니다.
 
+::: tip 26.12.31부터 기본적으로 미니 앱을 사전 설치하지 않으며, `appchips/`는 처음에 비어 있고 사용자가 설치하거나 만든 미니 앱만 표시됩니다.
+:::
+
 ::: tip 인스턴트 런너
 Windows의 최상위 `ayiyoyoyo.exe`는 매우 작은 인스턴트 런너로, 작업 디렉터리를 최상위 디렉터리로 설정한 뒤 `bin/`에 있는 메인 프로그램을 실행합니다.
 
@@ -58,9 +61,7 @@ ayiyoyoyo는 단일 런타임 진입점(Rust 단일 exe)을 가집니다:
 
 ```text
 appchips/
-    ├─ ayiyoyoyo-devkit/    预装：开发者工具（DevKit）
-    ├─ ayiyoyoyo-doc/       预装：文档入口
-    ├─ <appchip-id-1>/      自己装的或预装的
+    ├─ <appchip-id-1>/      自己安装或新建的小应用
     ├─ <appchip-id-2>/
     └─ ...
 ```

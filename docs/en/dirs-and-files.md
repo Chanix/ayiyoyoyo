@@ -28,6 +28,9 @@ ayiyoyoyo/                top-level directory (name can be anything)
 
 The top-level directory can be placed anywhere, for example, `C:\ayiyoyoyo`. In documentation, `ayiyoyoyo/` refers to this top-level directory.
 
+::: tip Since 26.12.31 no mini-apps are preinstalled; `appchips/` starts empty and only mini-apps installed or created by the user appear here.
+:::
+
 ::: tip Launcher
 The `ayiyoyoyo.exe` at the top level of Windows is a very small launcher; it sets the working directory to the top-level directory and then launches the main program in `bin/`.
 
@@ -58,9 +61,7 @@ All installed mini-apps are stored, with each mini-app having its own subdirecto
 
 ```text
 appchips/
-    ├─ ayiyoyoyo-devkit/    预装：开发者工具（DevKit）
-    ├─ ayiyoyoyo-doc/       预装：文档入口
-    ├─ <appchip-id-1>/      自己装的或预装的
+    ├─ <appchip-id-1>/      自己安装或新建的小应用
     ├─ <appchip-id-2>/
     └─ ...
 ```

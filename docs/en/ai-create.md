@@ -52,7 +52,7 @@ Before the AI channel is officially opened, existing creation methods are still 
 
 1. Open Mini-app Manager → `＋ 添加` → `新建小应用` to open the creation overlay;
 2. Choose "Ingest remote websites", "Ingest local websites", or "Start from Blank" in the overlay;
-3. Edit tags in the manager properties (up to 8, each no more than 12 characters);
+3. Edit tags in the manager properties (up to 16, each no more than 12 characters);
 4. Developers can refer to [Mini-app Introduction](/en/what-is-appchip), [Development Process](/en/workflow), and [JSAPI Reference](/en/jsapi).
 
 ## Acceptance Criteria (Planned)

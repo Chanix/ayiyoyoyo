@@ -27,7 +27,7 @@ In einem Satz: **Es verpackt nicht nur Webseiten, sondern ist auch eine Plattfor
 - **Lebenszyklus von Mini-Apps**: Installation (zip / Link), Überprüfung von Updates, Fehler ohne Beschädigung bestehender Dateien, Upgrades behalten Daten bei; das Update-Protokoll siehe [Veröffentlichung und Upgrade](/de/appchip-update).
 - **Grüne Mobilität**: Sofort einsatzbereit nach Entpacken, keine Registry-Einträge, kein Abhängigkeitsinstaller; Migration oder Backup erfordert nur Kopieren des gesamten Verzeichnisses.
 - **Plattformübergreifend**: Windows / Linux / macOS; in macOS 12.7 Intel, deepin 23 und Windows 11 auf echten Geräten getestet (ARM64 wird derzeit noch nicht offiziell unterstützt).
-- **Tags und Kategorisierung**: `tags`-Feld von `appchip.json` (maximal 8, jeweils bis zu 12 Zeichen); die Kategorienleiste des Managers lässt sich filtern und durchsuchen nach „Alle / Festlegen / Alle Tags“.
+- **Tags und Kategorisierung**: `tags`-Feld von `appchip.json` (maximal 16, jeweils bis zu 12 Zeichen); die Kategorienleiste des Managers lässt sich filtern und durchsuchen nach „Alle / Festlegen / Alle Tags“.
 - **Kanal für AI-Erstellung (in Entwicklung)**: Planung: Über CLI, Vorlagen, Agent-Skills und MCP soll die AI direkt Mini-Apps erstellen, validieren, installieren und verwalten; siehe [Kanal für AI-Erstellung](/de/ai-create).
 
 ## Für wen geeignet

@@ -39,9 +39,9 @@ Detailed steps and system dependencies are in [Quick Start](/en/getting-started)
 ## Upgrade and Rollback
 
 - **Mini-app Upgrade**: Right-click the mini-app in the manager → "Check for Updates"; only replace program files, keep user data intact.
-- **Base Upgrade**: Run the preinstalled Updater mini-app to upgrade automatically (single payload verification, keeps the previous version, supports rollback). For manual replacement, close ayiyoyoyo, back up `appdata/`, replace only program files/directories, and never delete `appdata/`.
+- **Base Upgrade**: in the Mini-app Manager open Settings → About → Check for Updates, then click Base Upgrade when prompted (single payload verification, previous version preserved, rollback supported). For manual replacement, close ayiyoyoyo, back up `appdata/`, replace only program files/directories, and never delete `appdata/`.
 - **Base Rollback**: Run `ayiyoyoyo.exe --rollback` (Windows top-level launcher) or `bin/ayiyoyoyo --rollback` (Linux/macOS) to switch back to the version recorded in `last-good-version.txt` or the previous available version (including legacy `bin/`).
-- The current manager does not have a "Update All" button; updates are applied one by one for each mini-app.
+- Bulk updates are in the manager Settings → Mini-apps; a single mini-app can be updated via right-click → More... → Check for Updates.
 
 ## Version and Verification
 

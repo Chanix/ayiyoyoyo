@@ -27,7 +27,7 @@ En une phrase : **Ce n'est pas seulement l'empaquetage de pages web, mais aussi 
 - **Cycle de vie des petites applications** : Installation (zip / lien), vérification des mises à jour, tolérance aux pannes sans destruction des fichiers existants, mise à niveau conservant les données ; le protocole de mise à jour se trouve dans [Publication et mise à niveau](/fr/appchip-update).
 - **Portabilité verte** : Décompresser et utiliser immédiatement, sans écrire dans le registre, sans dépendre d'un installateur ; la migration ou la sauvegarde nécessitent simplement de copier l'intégralité du répertoire.
 - **Interopérabilité multiplateformes** : Windows / Linux / macOS ; validé en conditions réelles sur macOS 12.7 Intel, deepin 23 et Windows 11 (ARM64 n'est pas encore officiellement supporté).
-- **Étiquettes et classification** : Champ `tags` de `appchip.json` (jusqu'à 8, chacun ne dépassant pas 12 caractères) ; les barres de classification du gestionnaire permettent de filtrer et compter par « Tous / Fixés / Par étiquettes ».
+- **Étiquettes et classification** : Champ `tags` de `appchip.json` (jusqu'à 16, chacun ne dépassant pas 12 caractères) ; les barres de classification du gestionnaire permettent de filtrer et compter par « Tous / Fixés / Par étiquettes ».
 - **Canal de création par l'IA (en développement)** : Planifié via CLI, modèles, Agent Skill et MCP pour que l'IA crée, valide, installe et gère directement les petites applications ; voir [Canal de création par l'IA](/fr/ai-create).
 
 ## Pour qui est-ce adapté

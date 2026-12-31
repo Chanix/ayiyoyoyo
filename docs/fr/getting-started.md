@@ -64,14 +64,16 @@ En plus de l'interface graphique, vous pouvez également spécifier le démarrag
 
 ## Présentation du gestionnaire de mini-applications
 
-Au premier démarrage, l'« gestionnaire de mini-applications » s'ouvre ; il s'agit d'une mini-application intégrée préinstallée servant à gérer les autres mini-applications :
+Au premier démarrage, le « gestionnaire de mini-applications » s’ouvre ; il s’agit d’une mini-application intégrée servant à gérer les autres mini-applications :
 
-- **Barre supérieure** : zone de recherche, tri (nom / dernière utilisation / identifiant ; croissant / décroissant), mise à jour, changement de thème, `＋ 添加`.
+Depuis 26.12.31, aucune mini-application n’est préinstallée ; au premier lancement, le gestionnaire affiche un état vide avec Nouvelle mini-application / Installer une mini-application / Documentation.
+
+- **Barre supérieure** : zone de recherche, tri (nom / dernière utilisation / identifiant ; croissant / décroissant), mise à jour, changement de thème, `设置`、`＋ 添加`.
   - Cliquez sur `＋ 添加` pour ouvrir le menu : `安装小应用` (installer depuis un lien ou un zip) et `新建小应用` (ouvrir l’interface de création).
 - **Barre de catégories** : `全部`, `固定` et les catégories taguées (avec nombre). Vous pouvez faire défiler horizontalement la barre de catégories avec le curseur ; lorsqu'une ligne ne suffit pas, des flèches gauche/droite apparaissent.
   - La zone de recherche ne filtre que dans la catégorie actuelle ; le nombre de chaque catégorie varie selon les critères de recherche.
 - **Carte de mini-application** : cliquez pour l'ouvrir ; avec le bouton droit, vous pouvez fixer/désfixer, modifier les propriétés, vérifier les mises à jour, désinstaller, etc.
-- **Fenêtre des propriétés** : vous pouvez y consulter l'information et modifier les tags pour les mini-applications ordinaires (jusqu'à 8 tags, chacun ne dépassant pas 12 caractères ; appuyez sur Entrée ou cliquez sur « Ajouter » pour enregistrer). Les mini-applications intégrées n'ont pas de fichier liste indépendant ; les tags ne sont pas modifiables.
+- **Fenêtre des propriétés** : vous pouvez y consulter l'information et modifier les tags pour les mini-applications ordinaires (jusqu'à 16 tags, chacun ne dépassant pas 12 caractères ; appuyez sur Entrée ou cliquez sur « Ajouter » pour enregistrer). Les mini-applications intégrées n'ont pas de fichier liste indépendant ; les tags ne sont pas modifiables.
 
 ## Créer la première mini-application
 
@@ -86,7 +88,7 @@ Vous pouvez également choisir « Emballer le site local » ou « Commencer à p
 
 - **Installation** : `＋ 添加` → `安装小应用`, collez l'adresse `update.json` ou un lien direct zip, ou sélectionnez un zip local.
 - **Mise à jour** : dans le gestionnaire, faites un raccourci droit sur la mini-application → « Vérifier les mises à jour » (upgrade uniquement, remplacement des fichiers du programme et conservation des données utilisateur).
-- Le gestionnaire actuel ne dispose pas de l'option « Toutes les mises à jour » ; les mises à jour sont effectuées une par une pour chaque mini-application.
+- Les mises à jour groupées se font dans le gestionnaire, Paramètres → Mini-applications ; pour une seule mini-application : clic droit → Plus... → Vérifier les mises à jour.
 
 Pour plus d'informations, consultez [Publication et upgrade](/fr/appchip-update).
 

@@ -51,7 +51,7 @@ When you only need a minimal web shell, Pake / PakePlus are often more suitable;
 Both the Rust edition of ayiyoyoyo and Tauri use Rust with the system WebView (WebView2 on Windows, WebKitGTK on Linux, WKWebView on macOS), so the window shell layer is technically similar. They solve different problems: Tauri is an application development framework, while ayiyoyoyo is a runtime and management platform for local appchips.
 
 - **Tauri**: for "building one desktop application". Each app is a Rust project with its own toolchain, Tauri configuration, commands/plugins, and per-app build, packaging, signing, and distribution.
-- **ayiyoyoyo**: for "install the base once, then dynamically install and manage small apps". An appchip is an HTML/JS directory — no compilation and no Rust required. The base provides a shared `__A`/`__C` JSAPI, manager, DevKit, install/uninstall/update/rollback, and preinstalled apps.
+- **ayiyoyoyo**: for "install the base once, then dynamically install and manage small apps". An appchip is an HTML/JS directory — no compilation and no Rust required. The base provides a shared `__A`/`__C` JSAPI, manager, DevKit, install/uninstall/update/rollback.
 
 | Dimension | Tauri | ayiyoyoyo |
 |---|---|---|

@@ -39,9 +39,9 @@ Detaillierte Schritte und Systemanforderungen siehe [Schnellstart](/de/getting-s
 ## Aufrüsten und Rollback
 
 - **Mini-App-Aufrüsten**: Rechtsklick im Manager auf die Mini-App → „Update prüfen“, ersetzen nur die Programmdateien, Benutzerdaten bleiben erhalten.
-- **Basis-Upgrade**: Die vorinstallierte „Updater“-Mini-App aktualisiert automatisch (Single-Payload-Prüfung, vorherige Version bleibt erhalten, Rollback möglich). Beim manuellen Ersetzen ayiyoyoyo schließen, `appdata/` sichern, nur Programmdateien/-ordner ersetzen und `appdata/` niemals löschen.
+- **Basis-Upgrade**: im Mini-App-Manager Einstellungen → Über → „Auf Updates prüfen“ öffnen und dann auf „Basis-Upgrade“ klicken (Single-Payload-Prüfung, vorherige Version bleibt erhalten, Rollback möglich). Beim manuellen Ersetzen ayiyoyoyo schließen, `appdata/` sichern, nur Programmdateien/-ordner ersetzen und `appdata/` niemals löschen.
 - **Basis-Rollback**: `ayiyoyoyo.exe --rollback` (Windows-Startsymbol oben) bzw. `bin/ayiyoyoyo --rollback` (Linux/macOS) ausführen, um auf die in `last-good-version.txt` notierte oder die vorherige verfügbare Version (inkl. altem `bin/`) zurückzukehren.
-- Der aktuelle Manager hat keinen „Alle Updates“-Button; Updates erfolgen bei den Mini-Apps einzeln.
+- Massen-Updates finden im Manager unter Einstellungen → Mini-Apps statt; eine einzelne Mini-App aktualisieren Sie per Rechtsklick → Mehr... → Auf Updates prüfen.
 
 ## Version und Prüfung
 

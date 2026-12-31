@@ -28,6 +28,9 @@ ayiyoyoyo/                top-level directory (name can be anything)
 
 顶层目录可以放在任意位置，例如 `C:\ayiyoyoyo`。文档中用 `ayiyoyoyo/` 代指这个顶层目录。
 
+::: tip 26.12.31 起默认不预装任何小应用，`appchips/` 初始为空；只有用户安装或新建的小应用会出现在这里。
+:::
+
 ::: tip 启动器
 Windows 顶层的 `ayiyoyoyo.exe` 是很小的启动器，它把工作目录设为顶层目录，再启动 `bin/` 里的主程序。
 
@@ -58,9 +61,7 @@ ayiyoyoyo 只有一个运行时入口（Rust 单 exe）：
 
 ```text
 appchips/
-    ├─ ayiyoyoyo-devkit/    预装：开发者工具（DevKit）
-    ├─ ayiyoyoyo-doc/       预装：文档入口
-    ├─ <appchip-id-1>/      自己装的或预装的
+    ├─ <appchip-id-1>/      自己安装或新建的小应用
     ├─ <appchip-id-2>/
     └─ ...
 ```

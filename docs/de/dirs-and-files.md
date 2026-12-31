@@ -28,6 +28,9 @@ ayiyoyoyo/                top-level directory (name can be anything)
 
 Oberste Verzeichnis kann an beliebiger Stelle platziert werden, zum Beispiel `C:\ayiyoyoyo`. In den Dokumenten wird dieses Oberste Verzeichnis mit `ayiyoyoyo/` bezeichnet.
 
+::: tip Seit 26.12.31 werden keine Mini-Apps vorinstalliert; `appchips/` ist anfangs leer und enthält nur vom Benutzer installierte oder erstellte Mini-Apps.
+:::
+
 ::: tip Initiator
 Das `ayiyoyoyo.exe` auf der Windows-Oberfläche ist ein sehr kleiner Initiator; es legt das Arbeitsverzeichnis auf das Oberste Verzeichnis fest und startet anschließend die Hauptprogramme im `bin/`.
 
@@ -58,9 +61,7 @@ Speichert alle installierten Mini-Apps; jede Mini-App ist in einem Unterordner g
 
 ```text
 appchips/
-    ├─ ayiyoyoyo-devkit/    预装：开发者工具（DevKit）
-    ├─ ayiyoyoyo-doc/       预装：文档入口
-    ├─ <appchip-id-1>/      自己装的或预装的
+    ├─ <appchip-id-1>/      自己安装或新建的小应用
     ├─ <appchip-id-2>/
     └─ ...
 ```

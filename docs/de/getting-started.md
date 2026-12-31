@@ -64,14 +64,16 @@ Neben der grafischen Benutzeroberfläche kann die Mini-App auch über die Befehl
 
 ## Kennen Sie den Mini-App-Manager
 
-Beim ersten Start öffnet sich der „Mini-App-Manager“; er ist eine vorinstallierte integrierte Mini-App zur Verwaltung anderer Mini-Apps:
+Beim ersten Start öffnet sich der „Mini-App-Manager“, eine integrierte Mini-App zur Verwaltung anderer Mini-Apps:
 
-- **Oberer Bereich**: Suchfeld, Sortierung (Name / letzte Nutzung / Kennzeichnung; zunehmend / abnehmend), Aktualisieren, Themenwechsel, `＋ 添加`.
+Seit 26.12.31 werden keine Mini-Apps vorinstalliert; beim ersten Start zeigt der Manager einen Leerzustand mit „Neue Mini-App / Mini-App installieren / Dokumentation“.
+
+- **Oberer Bereich**: Suchfeld, Sortierung (Name / letzte Nutzung / Kennzeichnung; zunehmend / abnehmend), Aktualisieren, Themenwechsel, `设置`、`＋ 添加`.
   - Durch Klicken auf `＋ 添加` wird ein Menü geöffnet: `安装小应用` (Installation über Link oder ZIP) und `新建小应用` (Erstellungsoberfläche öffnen).
 - **Kategorienleiste**: `全部`, `固定` und die jeweiligen Kategorie-Tags (mit Anzahl). Mit der Mausradtaste auf der Kategorienleiste lässt sich horizontal scrollen; wenn eine Zeile nicht vollständig angezeigt werden kann, erscheinen Pfeile nach links und rechts.
   - Das Suchfeld filtriert nur innerhalb der aktuellen Kategorie; die Anzahl der Kategorien ändert sich je nach Suchkriterien.
 - **Mini-App-Karten**: Klicken, um zu öffnen; mit der rechten Maustaste können Sie fixieren/entfernen, Eigenschaften bearbeiten, Updates prüfen, deinstallieren usw.
-- **Eigenschaftsfenster**: Hier können Sie Informationen ansehen und für normale Mini-Apps Tags bearbeiten (maximal 8, jeweils bis zu 12 Zeichen; Drücken von Enter oder Klicken auf „Hinzufügen“ zum Speichern). Integrierte Mini-Apps haben keinen eigenen Liste-Datei-File; Tags sind nicht bearbeitbar.
+- **Eigenschaftsfenster**: Hier können Sie Informationen ansehen und für normale Mini-Apps Tags bearbeiten (maximal 16, jeweils bis zu 12 Zeichen; Drücken von Enter oder Klicken auf „Hinzufügen“ zum Speichern). Integrierte Mini-Apps haben keinen eigenen Liste-Datei-File; Tags sind nicht bearbeitbar.
 
 ## Erstellen Sie die erste Mini-App
 
@@ -86,7 +88,7 @@ Sie können auch „Lokales Webpaket verpacken“ oder „von Grund auf beginnen
 
 - **Installation**: `＋ 添加` → `安装小应用`, fügen Sie die Adresse `update.json` oder den direkten Link zu einem Zip hinzu, oder wählen Sie ein lokales Zip.
 - **Aktualisierung**: Rechtsklicken Sie in dem Manager auf die Mini-App → „Überprüfen auf Updates“ (nur Aufwertung, keine Deinstallation, ersetzen Sie die Programmdateien und behalten Sie die Benutzerdaten bei).
-- Im aktuellen Manager gibt es keinen Button „Alle Updates“, Aktualisierungen erfolgen einzeln für jede Mini-App.
+- Massen-Updates finden im Manager unter Einstellungen → Mini-Apps statt; eine einzelne Mini-App aktualisieren Sie per Rechtsklick → Mehr... → Auf Updates prüfen.
 
 Weitere Informationen finden Sie in [Veröffentlichung und Aufwertung](/de/appchip-update).
 

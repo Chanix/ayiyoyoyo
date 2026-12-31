@@ -30,7 +30,7 @@ Stored in `appdata/data/<appchip-id>/` under the ayiyoyoyo directory; browser ca
 
 ### How do you use tags?
 
-- Mini-applications can write `tags` inside `appchip.json` (a string array, up to 8 items, each no more than 12 characters);
+- Mini-applications can write `tags` inside `appchip.json` (a string array, up to 16 items, each no more than 12 characters);
 - You can also edit tags in the Manager via right-click → "Properties"; after saving, they will be written back into that mini-app's `appchip.json`;
 - Categories are filtered by "All / Fixed / Each Tag" and the count is displayed; search is effective within the current category;
 - Built-in mini-apps have no separate manifest file and cannot edit tags;

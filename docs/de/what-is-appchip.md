@@ -40,7 +40,7 @@ Beschreibung der Felder:
 | `name`                              | string | $id              | Name der Mini-App                                              | 26.11.11.1 |
 | `version`                           | string | "0.0.0.1"        | Versionnummer                                                  | 26.11.11.1 |
 | `description`                       | string | ""               | Beschreibung der Mini-App                                              | 26.11.11.1 |
-| `tags`                              | array  | []               | Tagliste (maximal 8, jeweils bis zu 12 Zeichen); Manager filtern nach Tags; auch über `__A.appchip.setTags` zurückschreibbar | 26.12.27   |
+| `tags`                              | array  | []               | Tagliste (maximal 16, jeweils bis zu 12 Zeichen); Manager filtern nach Tags; auch über `__A.appchip.setTags` zurückschreibbar | 26.12.27   |
 | `author`                            | string | ""               | Autor                                                    | 26.11.11.1 |
 | `update_url`                        | string | null             | Quelladresse für Updates (update.json), Rechtsklick-Menü zeigt „Updates prüfen“     | 26.12.12.2 |
 | `url`                               | string | "/"              | Eingangsdirektive                                                | 26.11.11.1 |

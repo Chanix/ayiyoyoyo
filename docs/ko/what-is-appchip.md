@@ -40,7 +40,7 @@ layout: doc
 | `name`                              | string | $id              | 미니 앱 이름                                              | 26.11.11.1 |
 | `version`                           | string | "0.0.0.1"        | 버전 번호                                                  | 26.11.11.1 |
 | `description`                       | string | ""               | 미니 앱 설명                                              | 26.11.11.1 |
-| `tags`                              | array  | []               | 태그 목록 (최대 8개, 각각 12자 이하); 관리자는 태그별로 분류하여 필터링; `__A.appchip.setTags`를 통해 다시 기록 가능 | 26.12.27   |
+| `tags`                              | array  | []               | 태그 목록 (최대 16개, 각각 12자 이하); 관리자는 태그별로 분류하여 필터링; `__A.appchip.setTags`를 통해 다시 기록 가능 | 26.12.27   |
 | `author`                            | string | ""               | 작성자                                                    | 26.11.11.1 |
 | `update_url`                        | string | null             | 업데이트 소스 주소(update.json), 우클릭 메뉴에 「업데이트 확인」이 나타남     | 26.12.12.2 |
 | `url`                               | string | "/"              | 입구 주소                                                | 26.11.11.1 |

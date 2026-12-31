@@ -51,7 +51,7 @@ Wenn nur eine minimale Webseitenhülle benötigt wird, sind Pake / PakePlus oft 
 Sowohl die Rust-Ausgabe von ayiyoyoyo als auch Tauri nutzen Rust mit dem System-WebView (WebView2 auf Windows, WebKitGTK auf Linux, WKWebView auf macOS), sodass die Fensteroberflächen-Schicht technisch ähnlich ist. Sie lösen unterschiedliche Probleme: Tauri ist ein Framework für Anwendungsentwicklung, während ayiyoyoyo eine Runtime- und Managementplattform für lokale Appchips ist.
 
 - **Tauri**: zur „Erstellung einer einzelnen Desktop-Anwendung“. Jede Anwendung ist ein Rust-Projekt mit eigenem Toolchain, Tauri-Konfiguration, Befehlen/Plugins sowie pro-Anwendung Build-, Packaging-, Signierung- und Verteilungsprozessen.
-- **ayiyoyoyo**: zur „ einmaligen Installation der Basis, anschließend dynamischer Installation und Verwaltung kleiner Anwendungen“. Ein Appchip ist ein HTML/JS-Verzeichnis – keine Kompilierung, kein Rust erforderlich. Die Basis stellt eine gemeinsame JSAPI `__A`/`__C`, einen Manager, DevKit, sowie Funktionen zur Installation/Deinstallation/Update/Rollback und vorinstallierte Anwendungen bereit.
+- **ayiyoyoyo**: zur „ einmaligen Installation der Basis, anschließend dynamischer Installation und Verwaltung kleiner Anwendungen“. Ein Appchip ist ein HTML/JS-Verzeichnis – keine Kompilierung, kein Rust erforderlich. Die Basis stellt eine gemeinsame JSAPI `__A`/`__C`, einen Manager, DevKit, sowie Funktionen zur Installation/Deinstallation/Update/Rollback bereit.
 
 | Dimension | Tauri | ayiyoyoyo |
 |---|---|---|

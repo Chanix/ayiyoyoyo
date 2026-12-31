@@ -51,7 +51,7 @@ ayiyoyoyo 不是「更小的 Pake」。两者解决的问题有重叠，但重�
 ayiyoyoyo 的 Rust 版和 Tauri 都使用 Rust + 系统 WebView（Windows WebView2 / Linux WebKitGTK / macOS WKWebView），窗口壳这一层技术相近。但二者解决的问题不同：Tauri 是开发框架，ayiyoyoyo 是小应用运行基座（平台）。
 
 - **Tauri**：面向“开发一个桌面应用”。每个应用是一个 Rust 工程，需要 Rust 工具链、Tauri 配置、命令/插件，再逐个编译、打包、签名和分发。
-- **ayiyoyoyo**：面向“装一次基座，动态安装和管理小应用”。小应用（appchip）就是 HTML/JS 目录，不需要编译，也不接触 Rust；基座统一提供 `__A`/`__C` JSAPI、管理器、DevKit、安装/卸载/更新/回滚和预装应用。
+- **ayiyoyoyo**：面向“装一次基座，动态安装和管理小应用”。小应用（appchip）就是 HTML/JS 目录，不需要编译，也不接触 Rust；基座统一提供 `__A`/`__C` JSAPI、管理器、DevKit、安装/卸载/更新/回滚。
 
 | 维度 | Tauri | ayiyoyoyo |
 |---|---|---|

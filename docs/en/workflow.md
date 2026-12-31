@@ -107,6 +107,6 @@ If `update_url` is configured, the same link can also be used later in the Mini-
 
 ## 8. Tags and Categories
 
-In the Mini-app Manager, right-click on a mini-app → "Properties" to edit tags (up to 8, each no more than 12 characters), then save and write back to `appchip.json`. For long-term distributed tags, directly write them into the `tags` field of `appchip.json` in the mini-app source code to avoid overwriting during upgrades.
+In the Mini-app Manager, right-click on a mini-app → "Properties" to edit tags (up to 16, each no more than 12 characters), then save and write back to `appchip.json`. For long-term distributed tags, directly write them into the `tags` field of `appchip.json` in the mini-app source code to avoid overwriting during upgrades.
 
 

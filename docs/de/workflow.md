@@ -107,6 +107,6 @@ Wenn `update_url` konfiguriert ist, kann derselbe Link auch für eine spätere U
 
 ## 8. Tags und Kategorien
 
-Im Manager rechtsklicken Sie auf die Mini-App → „Eigenschaften“, um Tags zu bearbeiten (maximal 8, jeweils nicht mehr als 12 Zeichen), speichern Sie sie und schreiben Sie sie anschließend zurück in `appchip.json`. Für langfristig verteilte Tags geben Sie diese einfach direkt im Feld `tags` von `appchip.json` im Quellcode der Mini-App ein, um zu vermeiden, dass sie beim Upgrade überschrieben werden.
+Im Manager rechtsklicken Sie auf die Mini-App → „Eigenschaften“, um Tags zu bearbeiten (maximal 16, jeweils nicht mehr als 12 Zeichen), speichern Sie sie und schreiben Sie sie anschließend zurück in `appchip.json`. Für langfristig verteilte Tags geben Sie diese einfach direkt im Feld `tags` von `appchip.json` im Quellcode der Mini-App ein, um zu vermeiden, dass sie beim Upgrade überschrieben werden.
 
 

@@ -399,7 +399,7 @@ console.log(result.retcode, result.stdout, result.stderr);
 | パラメータ | タイプ | 説明 |
 |:---|:---|:---|
 | appchip_id | string | ミニアプリ識別子 |
-| tags | array | タグ一覧；自動スペース除去・重複除去；最大8個、各タグは12文字以内 |
+| tags | array | タグ一覧；自動スペース除去・重複除去；最大16個、各タグは12文字以内 |
 
 | 戻り値 | 説明 |
 |:---|:---|

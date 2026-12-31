@@ -40,7 +40,7 @@ layout: doc
 | `name`                              | string | $id              | 小應用程式名稱                                              | 26.11.11.1 |
 | `version`                           | string | "0.0.0.1"        | 版本號                                                  | 26.11.11.1 |
 | `description`                       | string | ""               | 小應用程式的描述                                              | 26.11.11.1 |
-| `tags`                              | array  | []               | 標籤清單（最多 8 個，每個不超過 12 個字）；管理員按標籤分類篩選；亦可透過 `__A.appchip.setTags` 寫回 | 26.12.27   |
+| `tags`                              | array  | []               | 標籤清單（最多 16 個，每個不超過 12 個字）；管理員按標籤分類篩選；亦可透過 `__A.appchip.setTags` 寫回 | 26.12.27   |
 | `author`                            | string | ""               | 作者                                                    | 26.11.11.1 |
 | `update_url`                        | string | null             | 更新源地址（update.json），右鍵菜單出現「檢查更新」     | 26.12.12.2 |
 | `url`                               | string | "/"              | 入口地址                                                | 26.11.11.1 |

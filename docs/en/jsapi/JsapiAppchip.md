@@ -399,7 +399,7 @@ Set the tags of the mini-app and write back to appchip.json.
 | Parameters | Type | Description |
 |:---|:---|:---|
 | appchip_id | string | Mini-app identifier |
-| tags | array | List of tags; automatically stripped of spaces and duplicates; up to 8 items, each no more than 12 characters |
+| tags | array | List of tags; automatically stripped of spaces and duplicates; up to 16 items, each no more than 12 characters |
 
 | Return value | Description |
 |:---|:---|

@@ -28,6 +28,9 @@ ayiyoyoyo/                top-level directory (name can be anything)
 
 Dossier racine peut être placé à n'importe quel endroit, par exemple `C:\ayiyoyoyo`. Dans les documents, `ayiyoyoyo/` désigne ce dossier racine.
 
+::: tip Depuis 26.12.31, aucune mini-application n’est préinstallée ; `appchips/` est vide au départ et ne contient que les mini-applications installées ou créées par l’utilisateur.
+:::
+
 ::: tip Lanceur
 Le `ayiyoyoyo.exe` au niveau du Windows racine est un très petit lanceur ; il définit le dossier de travail comme étant le dossier racine, puis lance le programme principal dans `bin/`.
 
@@ -58,9 +61,7 @@ Stockage de toutes les mini- applications installées, chaque mini-application d
 
 ```text
 appchips/
-    ├─ ayiyoyoyo-devkit/    预装：开发者工具（DevKit）
-    ├─ ayiyoyoyo-doc/       预装：文档入口
-    ├─ <appchip-id-1>/      自己装的或预装的
+    ├─ <appchip-id-1>/      自己安装或新建的小应用
     ├─ <appchip-id-2>/
     └─ ...
 ```

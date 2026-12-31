@@ -28,6 +28,9 @@ ayiyoyoyo/                top-level directory (name can be anything)
 
 トップレベルディレクトリは任意の場所に配置できます。例えば`C:\ayiyoyoyo`です。ドキュメントではこのトップレベルディレクトリを`ayiyoyoyo/`と表記します。
 
+::: tip 26.12.31 以降、ミニアプリは既定でプリインストールされません。`appchips/` は最初は空で、ユーザーがインストールまたは作成したミニアプリだけが表示されます。
+:::
+
 ::: tip 起動器
 Windowsのトップレベルにある`ayiyoyoyo.exe`は非常に小さな起動器で、作業ディレクトリをトップレベルディレクトリに設定し、その後`bin/`内のメインプログラムを起動します。
 
@@ -58,9 +61,7 @@ ayiyoyoyo は単一のランタイムエントリ（Rust 単一 exe）を持ち�
 
 ```text
 appchips/
-    ├─ ayiyoyoyo-devkit/    预装：开发者工具（DevKit）
-    ├─ ayiyoyoyo-doc/       预装：文档入口
-    ├─ <appchip-id-1>/      自己装的或预装的
+    ├─ <appchip-id-1>/      自己安装或新建的小应用
     ├─ <appchip-id-2>/
     └─ ...
 ```

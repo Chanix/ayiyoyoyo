@@ -52,7 +52,7 @@ Bis der KI-Kanal offiziell freigegeben ist, bleiben die bestehenden Erstellungsm
 
 1. Öffne den Mini-App-Manager → `＋ 添加` → `新建小应用`, um die Erstellungsoberfläche zu öffnen;
 2. Wähle in der Oberfläche „Remote-Website verpacken“, „Lokale Website verpacken“ oder „Von Grund auf neu“;
-3. Ändere die Tags im Manager-Eigenschaften-Bereich (maximal 8, jeweils maximal 12 Zeichen);
+3. Ändere die Tags im Manager-Eigenschaften-Bereich (maximal 16, jeweils maximal 12 Zeichen);
 4. Entwickler können sich an [Übersicht der Mini-App](/de/what-is-appchip), [Entwicklungsprozess](/de/workflow) und [JSAPI-Hinweise](/de/jsapi) orientieren.
 
 ## Ausführungskriterien (Plan)

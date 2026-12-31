@@ -27,7 +27,7 @@ In one sentence: **It's not just about packaging web pages—it's also the runti
 - **Mini-app Lifecycle**: Installation (zip / link), checking updates, failure without destroying existing files, upgrades preserving data; see [Release and Upgrade](/en/appchip-update) for update protocols.
 - **Green Portability**: Unzip and use immediately—no registry writes, no installer dependency; migration or backup only requires copying the entire directory.
 - **Cross-platform**: Windows / Linux / macOS; verified in real machines on macOS 12.7 Intel, deepin 23, and Windows 11 (ARM64 is not yet officially supported).
-- **Tags and Categories**: The `tags` field of `appchip.json` (up to 8 fields, each no more than 12 characters); the manager's category bar supports filtering and counting by "All / Pinned / By Tag".
+- **Tags and Categories**: The `tags` field of `appchip.json` (up to 16 tags, each no more than 12 characters); the manager's category bar supports filtering and counting by "All / Pinned / By Tag".
 - AI Creation Channel (in development): Plans to enable AI to directly create, validate, install, and manage mini-apps via CLI, templates, Agent Skills, and MCP; see [AI Creation Channel](/en/ai-create) for details.
 
 ## Who is it for

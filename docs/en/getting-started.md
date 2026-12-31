@@ -64,14 +64,16 @@ In addition to the graphical interface, you can also launch mini-apps via the co
 
 ## Get to know the Mini-app Manager
 
-The first startup will open the "Mini-app Manager"; it is a pre-installed built-in mini-app used to manage other mini-apps:
+The first startup will open the "Mini-app Manager", a built-in mini-app used to manage other mini-apps:
 
-- **Top bar**: search box, sorting (name / most recently used / identifier; ascending / descending), refresh, theme switching, `＋ 添加`.
+Since 26.12.31 no mini-apps are preinstalled; on first launch the manager shows an empty state with New Mini-app / Install Mini-app / View Docs.
+
+- **Top bar**: search box, sorting (name / most recently used / identifier; ascending / descending), refresh, theme switching, `设置`、`＋ 添加`.
   - Clicking `＋ 添加` expands a menu: `安装小应用` (install from link or zip) and `新建小应用` (open the creation overlay).
 - **Category bar**: `全部`, `固定`, and individual tag categories (with counts). Horizontal scrolling on the category bar with the mouse wheel; when a row is incomplete, left/right arrows appear.
   - The search box filters only within the current category, and the number of items in each category changes based on the search criteria.
 - **Mini-app card**: click to open; right-click can pin/unpin, edit attributes, check for updates, uninstall, etc.
-- **Attribute pop-up**: allows viewing information and editing tags for regular mini-apps (up to 8 tags, each no more than 12 characters; press Enter or click "Add" to save). Built-in mini-apps do not have an independent list file; tags are non-editable.
+- **Attribute pop-up**: allows viewing information and editing tags for regular mini-apps (up to 16 tags, each no more than 12 characters; press Enter or click "Add" to save). Built-in mini-apps do not have an independent list file; tags are non-editable.
 
 ## Create your first mini-app
 
@@ -86,7 +88,7 @@ You can also choose "Package Local Website" or "Start from Blank." After creatio
 
 - **Installation**: `＋ 添加` → `安装小应用`, paste the `update.json` address or direct link, or select a local zip file.
 - **Update**: Right-click on the mini-app in the manager → "Check for Updates" (upgrade only, replace program files and retain user data).
-- The current manager does not have a "All Updates" button; updates are applied one by one for each mini-app.
+- Bulk updates are in the manager Settings → Mini-apps; a single mini-app can be updated via right-click → More... → Check for Updates.
 
 See [Publishing and Upgrading](/en/appchip-update) for details.
 

@@ -399,7 +399,7 @@ console.log(result.retcode, result.stdout, result.stderr);
 | 매개변수 | 유형 | 설명 |
 |:---|:---|:---|
 | appchip_id | string | 미니 앱 식별자 |
-| tags | array | 태그 목록; 자동으로 공백 제거 및 중복 제거; 최대 8개, 각각 12자 이하 |
+| tags | array | 태그 목록; 자동으로 공백 제거 및 중복 제거; 최대 16개, 각각 12자 이하 |
 
 | 반환값 | 설명 |
 |:---|:---|
